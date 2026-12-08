@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    
+    <!-- PRIMARY SEO TITLE -->
+    <title>Contact Acoustific | Get Expert Acoustic Advice & Support</title>
+    
+    <!-- META DESCRIPTION -->
+    <meta name="description" content="Contact Acoustific for expert acoustic advice. Get a free consultation for your studio, office, or home project. Call +31 73 3690489 or visit our showroom in Berlicum, Netherlands.">
+    
+    <!-- META KEYWORDS -->
+    <meta name="keywords" content="contact Acoustific, acoustic consultation, soundproofing advice, acoustic panels support, studio acoustics help, office acoustics contact, Netherlands acoustic experts, Berlicum showroom">
+    
+    <!-- ROBOTS -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    
+    <!-- AUTHOR -->
+    <meta name="author" content="Acoustific">
+    <meta name="publisher" content="Acoustific">
+    
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://www.acoustific.com/Contact">
+    
+    <!-- OPEN GRAPH / FACEBOOK -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.acoustific.com/Contact">
+    <meta property="og:title" content="Contact Acoustific | Free Acoustic Consultation">
+    <meta property="og:description" content="Get in touch with Acoustific for expert acoustic advice. Free consultation for studios, offices, and home projects. Based in the Netherlands.">
+    <meta property="og:image" content="https://www.acoustific.com/images/og-contact.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Acoustific">
+    
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Acoustific | Free Acoustic Consultation">
+    <meta name="twitter:description" content="Expert acoustic advice for your studio, office, or home project. Contact us today.">
+    <meta name="twitter:image" content="https://www.acoustific.com/images/og-contact.jpg">
+    
+    <!-- GEO TAGS -->
+    <meta name="geo.region" content="NL-NB">
+    <meta name="geo.placename" content="Berlicum">
+    <meta name="geo.position" content="51.6868709;5.3934197">
+    <meta name="ICBM" content="51.6868709, 5.3934197">
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    
+    <!-- Preconnect for faster external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GSAP - Only once, minimal for hero animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    
+    <!-- Cart System -->
+    <script src="./js/cart.js" defer></script>
+    
+    <style>
+        /* Reset & base */
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Space Grotesk',sans-serif;background:#0A0A0A;color:#FFF;overflow-x:hidden;}
+        body.menu-open{overflow:hidden;}
+        
+        /* Skip to main content - Accessibility */
+        .skip-link{position:absolute;top:-40px;left:0;background:#D4AF37;color:#0A0A0A;padding:8px 16px;text-decoration:none;z-index:1001;transition:top 0.2s ease;}
+        .skip-link:focus{top:0;}
+        
+        /* Navigation */
+        nav{position:fixed;top:0;left:0;width:100%;padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,0.1);}
+        .logo-container{display:flex;align-items:center;text-decoration:none;}
+        .logo-img{height:40px;width:auto;margin-right:10px;object-fit:contain;}
+        .logo-text{font-size:1.5rem;font-weight:700;letter-spacing:2px;color:#FFF;}
+        .logo-text span{color:#D4AF37;}
+        .nav-links{display:flex;gap:2rem;align-items:center;}
+        .nav-links a{color:#FFF;text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s;}
+        .nav-links a:hover,.nav-links a.active{color:#D4AF37;}
+        .cart-icon{position:relative;margin-left:1rem;}
+        .cart-icon a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:#FFF;font-size:1.2rem;transition:all 0.3s;text-decoration:none;border-radius:50%;}
+        .cart-icon a:hover{background:#D4AF37;color:#0A0A0A;}
+        .cart-count{position:absolute;top:-8px;right:-8px;background:#D4AF37;color:#0A0A0A;font-size:0.7rem;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0A0A0A;}
+        
+        /* Hamburger Menu */
+        .hamburger{display:none;flex-direction:column;cursor:pointer;z-index:1001;padding:10px;background:transparent;border:none;}
+        .hamburger span{width:30px;height:3px;background:#D4AF37;margin:3px 0;transition:0.4s;border-radius:3px;}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px, 8px);}
+        .hamburger.active span:nth-child(2){opacity:0;}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(8px, -8px);}
+        
+        /* Side Panel Menu */
+        .side-panel{position:fixed;top:0;right:-100%;width:85%;max-width:350px;height:100vh;background:#0A0A0A;border-left:2px solid rgba(212,175,55,0.3);z-index:1000;transition:right 0.3s ease;padding:6rem 2rem 2rem;box-shadow:-5px 0 30px rgba(0,0,0,0.8);overflow-y:auto;}
+        .side-panel.active{right:0;}
+        .side-panel-overlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(0,0,0,0.7);backdrop-filter:blur(3px);z-index:999;display:none;}
+        .side-panel-overlay.active{display:block;}
+        .side-panel-links{display:flex;flex-direction:column;gap:1.5rem;}
+        .side-panel-links a{color:#FFF;text-decoration:none;font-size:1.3rem;font-weight:500;padding:1rem;border-bottom:1px solid rgba(212,175,55,0.2);transition:all 0.3s;}
+        .side-panel-links a:hover,.side-panel-links a.active{color:#D4AF37;border-bottom-color:#D4AF37;padding-left:1.5rem;}
+        .side-panel .cart-icon{margin:2rem 0 0;display:flex;justify-content:center;}
+        .side-panel .cart-icon a{width:50px;height:50px;font-size:1.5rem;}
+        .side-panel .cart-count{top:-5px;right:-5px;}
+        
+        /* Hero Section - Now with sound wave animation for ALL devices */
+        .hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:transparent;overflow:hidden;}
+        
+        /* Sound Wave Canvas - Active for all devices (desktop + mobile) */
+        #sound-wave-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block;}
+        
+        .hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(45deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);z-index:1;}
+        .hero-content{position:relative;z-index:2;max-width:1000px;margin:0 2rem;}
+        .hero-badge{display:inline-block;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:#D4AF37;padding:0.5rem 1rem;font-size:0.8rem;letter-spacing:2px;margin-bottom:2rem;opacity:0;animation:fadeInUp 0.5s ease forwards 0.2s;}
+        .hero-title{font-size:clamp(2rem,6vw,4rem);font-weight:700;margin-bottom:1.5rem;color:#FFF;line-height:1.2;}
+        .hero-title span{color:#D4AF37;}
+        .hero-description{color:#CCC;font-size:1.1rem;line-height:1.5;max-width:700px;margin:0 auto 2rem;opacity:0;animation:fadeInUp 0.5s ease forwards 0.6s;}
+        .hero-cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeInUp 0.5s ease forwards 0.8s;}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+        
+        .cta-button-primary{display:inline-block;padding:1rem 2rem;background:#D4AF37;border:2px solid #D4AF37;color:#0A0A0A;text-decoration:none;font-size:0.9rem;font-weight:600;letter-spacing:1px;transition:all 0.3s;cursor:pointer;}
+        .cta-button-primary:hover{background:transparent;color:#D4AF37;transform:translateY(-2px);}
+        .cta-button-tertiary{display:inline-block;padding:1rem 2rem;background:transparent;border:2px solid #D4AF37;color:#D4AF37;text-decoration:none;font-size:0.9rem;font-weight:600;letter-spacing:1px;transition:all 0.3s;cursor:pointer;}
+        .cta-button-tertiary:hover{background:#D4AF37;color:#0A0A0A;transform:translateY(-2px);}
+        
+        /* Trust Badges */
+        .trust-badges{background:#050505;padding:2rem 4rem;border-bottom:1px solid rgba(212,175,55,0.1);overflow-x:auto;-webkit-overflow-scrolling:touch;}
+        .trust-badges-container{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:1.5rem;min-width:min-content;}
+        .trust-badge{display:flex;align-items:center;gap:1rem;color:#AAA;white-space:nowrap;transition:transform 0.3s;}
+        .trust-badge:hover{transform:translateY(-3px);}
+        .trust-badge i{color:#D4AF37;font-size:1.5rem;}
+        
+        /* Sections - CSS scroll reveal */
+        section{padding:6rem 4rem;position:relative;background:#0A0A0A;opacity:0;transform:translateY(30px);transition:opacity 0.6s, transform 0.6s;}
+        section.visible{opacity:1;transform:translateY(0);}
+        .section-header{text-align:center;max-width:800px;margin:0 auto 4rem;}
+        .section-subtitle{color:#D4AF37;font-size:0.9rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;}
+        .section-title{font-size:clamp(2rem,4vw,3rem);font-weight:600;margin-bottom:1.5rem;}
+        .section-description{color:#AAA;font-size:1.1rem;line-height:1.6;}
+        
+        /* Contact Grid */
+        .contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start;}
+        .contact-info{display:flex;flex-direction:column;gap:2rem;}
+        .info-card{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.1);padding:2rem;transition:all 0.3s;}
+        .info-card:hover{border-color:#D4AF37;transform:translateY(-5px);box-shadow:0 20px 30px rgba(0,0,0,0.3);}
+        .info-icon{width:60px;height:60px;background:rgba(212,175,55,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;}
+        .info-icon i{font-size:1.5rem;color:#D4AF37;}
+        .info-card h3{font-size:1.3rem;margin-bottom:1rem;}
+        .info-card p{color:#CCC;line-height:1.8;margin-bottom:0.5rem;}
+        .info-card a{color:#D4AF37;text-decoration:none;transition:color 0.3s;}
+        .info-card a:hover{color:#FFF;}
+        .info-detail{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(212,175,55,0.1);}
+        .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;}
+        .hours-item{color:#AAA;font-size:0.9rem;}
+        .hours-item span{color:#D4AF37;font-weight:600;}
+        
+        /* Contact Form */
+        .contact-form-container{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.1);padding:3rem;}
+        .form-group{margin-bottom:1.5rem;}
+        .form-group label{display:block;color:#FFF;margin-bottom:0.5rem;font-size:0.9rem;font-weight:500;}
+        .form-group label .required{color:#D4AF37;}
+        .form-control{width:100%;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(212,175,55,0.2);color:#D4AF37;font-family:'Space Grotesk',sans-serif;font-size:1rem;transition:all 0.3s;}
+        .form-control:focus{outline:none;border-color:#D4AF37;background:rgba(212,175,55,0.05);}
+        textarea.form-control{resize:vertical;min-height:150px;}
+        .phone-input-group{display:flex;gap:0.5rem;}
+        .phone-input-group select{width:120px;flex-shrink:0;background:rgba(255,255,255,0.03);border:1px solid rgba(212,175,55,0.2);color:#D4AF37;padding:1rem;cursor:pointer;}
+        .phone-input-group select option{background:#0A0A0A;color:#D4AF37;}
+        .phone-input-group input{flex:1;}
+        .radio-group{margin-bottom:1.5rem;}
+        .radio-group label.radio-label{display:inline-flex;align-items:center;gap:0.5rem;color:#CCC;cursor:pointer;margin-right:2rem;}
+        .radio-group label.radio-label input[type="radio"]{width:auto;margin:0;accent-color:#D4AF37;}
+        .checkbox-group{display:flex;align-items:flex-start;gap:1rem;margin:2rem 0;}
+        .checkbox-group input{width:20px;height:20px;margin-top:0.2rem;accent-color:#D4AF37;}
+        .checkbox-group label{color:#AAA;font-size:0.9rem;line-height:1.5;}
+        .checkbox-group a{color:#D4AF37;text-decoration:none;}
+        .submit-btn{background:#D4AF37;border:2px solid #D4AF37;color:#0A0A0A;padding:1.2rem;font-size:1rem;font-weight:600;letter-spacing:1px;cursor:pointer;transition:all 0.3s;width:100%;font-family:'Space Grotesk',sans-serif;}
+        .submit-btn:hover{background:transparent;color:#D4AF37;}
+        .error-message{color:#D4AF37;font-size:0.85rem;margin-top:0.3rem;display:none;}
+        .error-message.show{display:block;}
+        .success-message{background:rgba(212,175,55,0.1);border:1px solid #D4AF37;padding:2rem;text-align:center;margin-bottom:2rem;display:none;animation:fadeInUp 0.5s ease;}
+        .success-message.show{display:block;}
+        .success-message i{font-size:3rem;color:#D4AF37;margin-bottom:1rem;}
+        
+        /* Map Section */
+        .map-section{padding:0 4rem 6rem;}
+        .map-container{border:1px solid rgba(212,175,55,0.2);height:450px;position:relative;overflow:hidden;}
+        .map-container iframe{width:100%;height:100%;border:0;filter:grayscale(100%) invert(90%) hue-rotate(180deg);}
+        
+        /* FAQ Section */
+        .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem;}
+        .faq-item{background:rgba(255,255,255,0.02);border:1px solid rgba(212,175,55,0.1);padding:2rem;transition:all 0.3s;}
+        .faq-item:hover{border-color:#D4AF37;background:rgba(212,175,55,0.05);}
+        .faq-item h3{font-size:1.1rem;margin-bottom:1rem;color:#D4AF37;}
+        .faq-item p{color:#AAA;line-height:1.6;font-size:0.95rem;}
+        
+        /* Footer */
+        footer{background:#050505;padding:4rem 4rem 2rem;border-top:1px solid rgba(212,175,55,0.1);}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:4rem;margin-bottom:4rem;}
+        .footer-about p{color:#AAA;line-height:1.6;margin:1.5rem 0;}
+        .footer-links h4{color:#D4AF37;margin-bottom:1.5rem;}
+        .footer-links a{display:block;color:#AAA;text-decoration:none;margin-bottom:0.8rem;transition:all 0.3s;}
+        .footer-links a:hover{color:#D4AF37;transform:translateX(5px);display:inline-block;}
+        .social-links{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;}
+        .social-links a{width:40px;height:40px;border:1px solid rgba(212,175,55,0.3);display:flex;align-items:center;justify-content:center;transition:all 0.3s;color:#AAA;text-decoration:none;border-radius:50%;}
+        .social-links a:hover{background:#D4AF37;border-color:#D4AF37;color:#0A0A0A;transform:translateY(-3px);}
+        .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(212,175,55,0.1);color:#666;}
+        .footer-bottom a{color:#D4AF37;text-decoration:none;}
+        
+        /* Floating CTA - Phone only */
+        .floating-cta{position:fixed;bottom:2rem;right:2rem;z-index:99;}
+        .floating-phone{background:#D4AF37;color:#0A0A0A;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 20px rgba(0,0,0,0.3);transition:transform 0.3s;}
+        .floating-phone:hover{transform:scale(1.1);background:#c4a02e;}
+        
+        @keyframes spin{to{transform:rotate(360deg);}}
+        .loading-spinner{display:inline-block;width:20px;height:20px;border:3px solid rgba(212,175,55,0.3);border-radius:50%;border-top-color:#D4AF37;animation:spin 1s ease-in-out infinite;margin-right:8px;vertical-align:middle;}
+        
+        @media (max-width:1024px){
+            .contact-grid{grid-template-columns:1fr;gap:3rem;}
+            .faq-grid{grid-template-columns:1fr;}
+            .footer-grid{grid-template-columns:1fr 1fr;}
+            .nav-links{display:flex;}
+            .hamburger{display:none;}
+        }
+        @media (max-width:768px){
+            nav{padding:1rem 2rem;}
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            section{padding:4rem 2rem;}
+            .map-section{padding:0 2rem 4rem;}
+            .hours-grid{grid-template-columns:1fr;}
+            .contact-form-container{padding:2rem;}
+            .phone-input-group{flex-direction:column;}
+            .phone-input-group select{width:100%;}
+            .footer-grid{grid-template-columns:1fr;gap:2rem;}
+            .floating-cta{bottom:1rem;right:1rem;}
+            .floating-phone{width:50px;height:50px;font-size:1.2rem;}
+        }
+        @media (max-width:480px){
+            .logo-text{font-size:1.2rem;}
+            .logo-img{height:30px;}
+            .hero-cta-group{flex-direction:column;gap:0.8rem;}
+            .cta-button-primary,.cta-button-tertiary{width:100%;text-align:center;padding:0.8rem 1.5rem;font-size:0.85rem;}
+            .trust-badges-container{justify-content:center;}
+            .radio-group label.radio-label{display:flex;margin-bottom:0.5rem;}
+        }
+    </style>
+</head>
+<body>
+    <!-- SKIP TO MAIN CONTENT - Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Side Panel Overlay -->
+    <div class="side-panel-overlay" id="sidePanelOverlay" aria-hidden="true"></div>
+    
+    <!-- Side Panel Menu -->
+    <div class="side-panel" id="sidePanel" role="dialog" aria-label="Mobile navigation menu" aria-hidden="true">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <!-- ✅ Projects link toegevoegd -->
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact" class="active">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav aria-label="Main navigation">
+        <a href="/Home" class="logo-container" aria-label="Acoustific - Home">
+            <img src="./images/logo.png" alt="Acoustific Logo - Premium Acoustic Solutions" class="logo-img" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <!-- ✅ Projects link toegevoegd -->
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact" class="active">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </nav>
+    
+    <!-- Hero Section - STATIC H1 (no Typed.js for SEO) -->
+    <section class="hero" id="hero-section" aria-label="Hero section">
+        <canvas id="sound-wave-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">🇳🇱 BASED IN THE NETHERLANDS</div>
+            <!-- STATIC H1 - Better for SEO than Typed.js -->
+            <h1 class="hero-title">Start Your<span> Acoustic Journey</span></h1>
+            <p class="hero-description">Reach out and discover how our advanced panels can enhance your environment. Get expert advice for your studio, office, or home project.</p>
+            <div class="hero-cta-group">
+                <a href="#contact" class="cta-button-primary">REQUEST PROJECT SUPPORT</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Badges -->
+    <div class="trust-badges" aria-label="Product certifications and features">
+        <div class="trust-badges-container">
+            <div class="trust-badge"><i class="fas fa-fire-extinguisher" aria-hidden="true"></i><span>Class A Fire Rated</span></div>
+            <div class="trust-badge"><i class="fas fa-leaf" aria-hidden="true"></i><span>PET Recycled Materials</span></div>
+            <div class="trust-badge"><i class="fas fa-chart-line" aria-hidden="true"></i><span>NRC 0.95 Performance</span></div>
+            <div class="trust-badge"><i class="fas fa-certificate" aria-hidden="true"></i><span>CE Certified</span></div>
+            <div class="trust-badge"><i class="fas fa-paint-brush" aria-hidden="true"></i><span>42 RAL Colors</span></div>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT - Accessibility target -->
+    <main id="main-content">
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3>Visit Our Showroom</h3>
+                        <p>Nederhof 3Q</p>
+                        <p>5258 CB Berlicum</p>
+                        <p>The Netherlands</p>
+                        <div class="info-detail"><p><i class="fas fa-clock" style="color: #D4AF37; margin-right: 0.5rem;" aria-hidden="true"></i> Showroom by appointment only</p></div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon" aria-hidden="true"><i class="fas fa-phone"></i></div>
+                        <h3>Call Us</h3>
+                        <p><a href="tel:+31733690489" aria-label="Call +31 73 369 0489">+31 73 369 0489</a></p>
+                        <div class="info-detail"><p>Available Mon-Fri, 9:00 - 17:00</p></div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon" aria-hidden="true"><i class="fas fa-envelope"></i></div>
+                        <h3>Email Us</h3>
+                        <p><a href="mailto:info@acoustific.com" aria-label="Email info@acoustific.com">info@acoustific.com</a></p>
+                        <div class="info-detail"><p>Response within 24 hours</p></div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon" aria-hidden="true"><i class="fas fa-building"></i></div>
+                        <h3>Business Information</h3>
+                        <p>Chamber of Commerce: 89607341</p>
+                        <p>VAT: NL865123456B01</p>
+                        <div class="hours-grid">
+                            <div class="hours-item"><span>Mon - Thu</span><br>9:00 - 17:00</div>
+                            <div class="hours-item"><span>Friday</span><br>9:00 - 16:00</div>
+                            <div class="hours-item"><span>Saturday</span><br>Closed</div>
+                            <div class="hours-item"><span>Sunday</span><br>Closed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <div class="success-message" id="successMessage" role="alert">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        <h3>Message Sent!</h3>
+                        <p>Thank you for contacting Acoustific. We'll get back to you within 24 hours.</p>
+                    </div>
+                    
+                    <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Send Us a Message</h3>
+                    <p style="color: #AAAAAA; margin-bottom: 2rem;">Ready to improve your acoustics? Tell us about your project.</p>
+                    
+                    <form id="contactForm" enctype="multipart/form-data">
+                        <div class="form-group radio-group">
+                            <label style="display: block; margin-bottom: 0.5rem; color: #D4AF37;">I am a: <span class="required">*</span></label>
+                            <label class="radio-label"><input type="radio" name="customerType" value="business" onchange="toggleCustomerType()" required> Business / Professional</label>
+                            <label class="radio-label"><input type="radio" name="customerType" value="personal" onchange="toggleCustomerType()" required> Personal Project</label>
+                            <label class="radio-label"><input type="radio" name="customerType" value="general" onchange="toggleCustomerType()" required> General Contact / Other</label>
+                        </div>
+                        
+                        <div id="businessFields" style="display: none;">
+                            <div class="form-group radio-group">
+                                <label style="display: block; margin-bottom: 0.5rem; color: #D4AF37;">Company location: <span class="required">*</span></label>
+                                <label class="radio-label"><input type="radio" name="companyLocation" value="nl" onchange="toggleCompanyLocation()"> Dutch company</label>
+                                <label class="radio-label"><input type="radio" name="companyLocation" value="foreign" onchange="toggleCompanyLocation()"> Foreign company</label>
+                            </div>
+                            <div id="nlFields" style="display: none;">
+                                <div class="form-group"><input type="text" class="form-control" placeholder="BTW-ID (VAT Number)" id="vat"></div>
+                                <div class="form-group"><input type="text" class="form-control" placeholder="KVK nummer (Chamber of Commerce)" id="kvk"></div>
+                            </div>
+                            <div id="foreignFields" style="display: none;">
+                                <div class="form-group"><input type="text" class="form-control" placeholder="Business ID" id="businessId"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group"><input type="text" class="form-control" placeholder="Name / Company *" id="name" required></div>
+                        <div class="form-group"><input type="email" class="form-control" placeholder="Email *" id="email" required></div>
+                        
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; color: #D4AF37;">Phone</label>
+                            <div class="phone-input-group">
+                                <select id="countryCode" aria-label="Country code">
+                                    <option value="+1">+1 (USA/Canada)</option>
+                                    <option value="+31" selected>+31 (Netherlands)</option>
+                                    <option value="+32">+32 (Belgium)</option>
+                                    <option value="+33">+33 (France)</option>
+                                    <option value="+44">+44 (UK)</option>
+                                    <option value="+49">+49 (Germany)</option>
+                                </select>
+                                <input type="tel" class="form-control" placeholder="Phone number" id="phone">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select class="form-control" id="projectType" aria-label="Project type">
+                                <option value="">Project type</option>
+                                <option value="architect">Architect / Design firm</option>
+                                <option value="construction">Construction project</option>
+                                <option value="studio">Studio / Music</option>
+                                <option value="office">Office / Hospitality</option>
+                                <option value="residential">Residential</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group"><textarea class="form-control" rows="4" placeholder="Tell us about your project..." id="message" required></textarea></div>
+                        
+                        <div class="form-group" id="cadGroup">
+                            <label style="display: block; margin-bottom: 0.5rem; color: #D4AF37;">CAD Drawings (required for Business/Personal):</label>
+                            <input type="file" class="form-control" accept=".dwg,.dxf,.pdf,.zip" id="cadUpload">
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="techdocs">
+                            <label for="techdocs">Send me technical documentation (BIM/CAD)</label>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="privacy" required>
+                            <label for="privacy">I agree to the <a href="#">Privacy Policy</a> and consent to Acoustific processing my data to respond to my inquiry. <span class="required">*</span></label>
+                        </div>
+                        
+                        <div id="formError" class="error-message" role="alert"></div>
+                        
+                        <button type="submit" class="submit-btn" id="submitBtn">SEND MESSAGE <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Map Section -->
+        <div class="map-section">
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2475.8514!2d5.3934197!3d51.6868709!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c6d8b3a3a3a3a3%3A0x123456789abcdef!2sNederhof%203Q%2C%205251%20JS%20Berlicum%2C%20Netherlands!5e0!3m2!1sen!2snl!4v1700000000000!5m2!1sen!2snl" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Acoustific showroom location in Berlicum, Netherlands" aria-label="Google Maps showing Acoustific showroom location at Nederhof 3Q, Berlicum"></iframe>
+            </div>
+        </div>
+        
+        <!-- FAQ Section -->
+        <section style="background: #050505;">
+            <div class="section-header">
+                <div class="section-subtitle">QUICK ANSWERS</div>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-description">Find quick answers to common questions about our products and services.</p>
+            </div>
+            
+            <div class="faq-grid">
+                <div class="faq-item"><h3>Do you ship internationally?</h3><p>Yes, we ship throughout Europe. For international orders outside EU, please contact us for a custom shipping quote.</p></div>
+                <div class="faq-item"><h3>Can I order samples?</h3><p>Absolutely! We offer free samples to trade partners. For consumers, samples are available at a small fee (refundable with first order).</p></div>
+                <div class="faq-item"><h3>What are your lead times?</h3><p>Standard products ship within 24 hours. Custom orders typically take 4-5 business days for production, plus shipping.</p></div>
+                <div class="faq-item"><h3>Do you offer installation?</h3><p>We can recommend certified installers in your area. For large projects, we also offer on-site consultation and installation supervision.</p></div>
+                <div class="faq-item"><h3>Can you create custom designs?</h3><p>Yes! We specialize in custom acoustic solutions. Any shape, any color, any size. Contact us with your requirements.</p></div>
+                <div class="faq-item"><h3>What payment methods do you accept?</h3><p>We accept bank transfers, credit cards, and iDEAL for Dutch customers. For B2B partners, we offer invoice payment terms.</p></div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about"><h3 style="color: #D4AF37;">ACOUSTIFIC</h3><p>Science-based acoustic solutions. Designed in the Netherlands, tested according to European standards.</p><p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p></div>
+            <div class="footer-links"><h4>Products</h4><a href="/Products">Absorption Panels</a><a href="/Products">Bass Traps</a><a href="/Products">Diffusers</a><a href="/Products">Ceiling Panels</a><a href="/Products">Art Panels</a><a href="/Products">Bundles</a></div>
+            <div class="footer-links"><h4>Company</h4><a href="/About-us">About Us</a><a href="/Contact">Contact</a><a href="/Blog">Blog</a><a href="/Collaborate">Collaborate</a><a href="/Affiliate-Page">Affiliate</a></div>
+            <div class="footer-contact"><h4>Contact</h4><p>Nederhof 3Q, Berlicum</p><p>+31 73 3690489</p><p>info@acoustific.com</p><div class="social-links"><a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a><a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a><a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></div></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Acoustific. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p></div>
+    </footer>
+    
+    <!-- Floating CTA - Phone only -->
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone" aria-label="Call Acoustific at +31 73 3690489"><i class="fas fa-phone" aria-hidden="true"></i></a>
+    </div>
+    
+    <!-- SCHEMA.ORG STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contact Acoustific",
+      "description": "Contact Acoustific for expert acoustic advice. Free consultation for studios, offices, and home projects.",
+      "url": "https://www.acoustific.com/Contact",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Acoustific",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Nederhof 3Q",
+          "addressLocality": "Berlicum",
+          "addressCountry": "NL",
+          "postalCode": "5251 JS"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+31733690489",
+          "contactType": "customer service",
+          "email": "info@acoustific.com",
+          "availableLanguage": ["English", "Dutch"]
+        }
+      }
+    }
+    </script>
+    
+    <script>
+        // Sound wave animation - Now for ALL devices (desktop + mobile)
+        let soundWaveAnimationId = null;
+        function initSoundWaves() {
+            const canvas = document.getElementById('sound-wave-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            const waves = [];
+            const waveCount = 6;
+            for (let i = 0; i < waveCount; i++) {
+                waves.push({
+                    amplitude: 25 + Math.random() * 30,
+                    frequency: 0.002 + Math.random() * 0.002,
+                    speed: 0.015 + Math.random() * 0.02,
+                    color: `rgba(212, 175, 55, ${0.1 + Math.random() * 0.15})`,
+                    lineWidth: 1.5 + Math.random() * 2,
+                    yOffset: (height / (waveCount + 1)) * (i + 1)
+                });
+            }
+            let time = 0;
+            function drawWaves() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, width, height);
+                const gradient = ctx.createLinearGradient(0, 0, 0, height);
+                gradient.addColorStop(0, 'rgba(10, 10, 10, 0.8)');
+                gradient.addColorStop(1, 'rgba(20, 20, 20, 0.9)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                waves.forEach(wave => {
+                    ctx.beginPath();
+                    ctx.strokeStyle = wave.color;
+                    ctx.lineWidth = wave.lineWidth;
+                    for (let x = 0; x < width; x += 8) {
+                        const y = wave.yOffset + Math.sin(x * wave.frequency + time * wave.speed) * wave.amplitude;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                });
+                time += 0.08;
+                soundWaveAnimationId = requestAnimationFrame(drawWaves);
+            }
+            drawWaves();
+        }
+        
+        // Intersection Observer for scroll animations
+        function initScrollReveal() {
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+            }, { threshold: 0.1, rootMargin: '50px' });
+            sections.forEach(section => observer.observe(section));
+        }
+        
+        // Cart count update
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const total = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = total);
+            } catch(e) {
+                console.warn('Cart data corrupt, resetting');
+                localStorage.removeItem('acoustificCart');
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = '0');
+            }
+        }
+        
+        // Mobile menu
+        function initMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const sidePanel = document.getElementById('sidePanel');
+            const overlay = document.getElementById('sidePanelOverlay');
+            if (!hamburger || !sidePanel || !overlay) return;
+            function toggleMenu() {
+                const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.classList.toggle('active');
+                sidePanel.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+                hamburger.setAttribute('aria-expanded', !isExpanded);
+                sidePanel.setAttribute('aria-hidden', isExpanded);
+            }
+            function closeMenu() {
+                hamburger.classList.remove('active');
+                sidePanel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                sidePanel.setAttribute('aria-hidden', 'true');
+            }
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', closeMenu);
+            document.querySelectorAll('.side-panel-links a').forEach(link => link.addEventListener('click', closeMenu));
+        }
+        
+        // Smooth scroll
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
+                });
+            });
+        }
+        
+        // Form handlers
+        function toggleCustomerType() {
+            const businessRadio = document.querySelector('input[name="customerType"][value="business"]');
+            const personalRadio = document.querySelector('input[name="customerType"][value="personal"]');
+            const generalRadio = document.querySelector('input[name="customerType"][value="general"]');
+            const businessFields = document.getElementById('businessFields');
+            const cadGroup = document.getElementById('cadGroup');
+            const cadUpload = document.getElementById('cadUpload');
+            const companyLocationRadios = document.querySelectorAll('input[name="companyLocation"]');
+            
+            if (businessRadio?.checked) {
+                businessFields.style.display = 'block';
+                cadGroup.style.display = 'block';
+                if (cadUpload) cadUpload.required = true;
+                companyLocationRadios.forEach(radio => radio.setAttribute('required', ''));
+            } else if (personalRadio?.checked) {
+                businessFields.style.display = 'none';
+                cadGroup.style.display = 'block';
+                if (cadUpload) cadUpload.required = true;
+                companyLocationRadios.forEach(radio => radio.removeAttribute('required'));
+                document.getElementById('nlFields').style.display = 'none';
+                document.getElementById('foreignFields').style.display = 'none';
+            } else if (generalRadio?.checked) {
+                businessFields.style.display = 'none';
+                cadGroup.style.display = 'none';
+                if (cadUpload) cadUpload.required = false;
+                companyLocationRadios.forEach(radio => radio.removeAttribute('required'));
+            } else {
+                businessFields.style.display = 'none';
+                cadGroup.style.display = 'block';
+                if (cadUpload) cadUpload.required = false;
+            }
+        }
+        
+        function toggleCompanyLocation() {
+            const nlRadio = document.querySelector('input[name="companyLocation"][value="nl"]');
+            const foreignRadio = document.querySelector('input[name="companyLocation"][value="foreign"]');
+            const nlFields = document.getElementById('nlFields');
+            const foreignFields = document.getElementById('foreignFields');
+            
+            if (nlRadio?.checked) {
+                nlFields.style.display = 'block';
+                foreignFields.style.display = 'none';
+            } else if (foreignRadio?.checked) {
+                nlFields.style.display = 'none';
+                foreignFields.style.display = 'block';
+            } else {
+                nlFields.style.display = 'none';
+                foreignFields.style.display = 'none';
+            }
+        }
+        
+        // ==================== FORM HANDLER - SENDS TO SERVER ====================
+        function initFormHandler() {
+            const form = document.getElementById('contactForm');
+            if (!form) return;
+            
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const errorDiv = document.getElementById('formError');
+                const successMessage = document.getElementById('successMessage');
+                const submitBtn = document.getElementById('submitBtn');
+                const originalBtnText = submitBtn.innerHTML;
+                
+                errorDiv.classList.remove('show');
+                errorDiv.textContent = '';
+                
+                // Get form values
+                const name = document.getElementById('name')?.value.trim() || '';
+                const email = document.getElementById('email')?.value.trim() || '';
+                const phone = document.getElementById('phone')?.value.trim() || '';
+                const projectType = document.getElementById('projectType')?.value || '';
+                const message = document.getElementById('message')?.value.trim() || '';
+                const privacy = document.getElementById('privacy')?.checked || false;
+                const techdocs = document.getElementById('techdocs')?.checked || false;
+                const cadFile = document.getElementById('cadUpload')?.files[0] || null;
+                
+                // Get customer type
+                const customerTypeRadio = document.querySelector('input[name="customerType"]:checked');
+                const customerType = customerTypeRadio ? customerTypeRadio.value : '';
+                
+                // Get business fields if applicable
+                let companyLocation = '';
+                let vat = '';
+                let kvk = '';
+                let businessId = '';
+                
+                if (customerType === 'business') {
+                    const locationRadio = document.querySelector('input[name="companyLocation"]:checked');
+                    companyLocation = locationRadio ? locationRadio.value : '';
+                    if (companyLocation === 'nl') {
+                        vat = document.getElementById('vat')?.value.trim() || '';
+                        kvk = document.getElementById('kvk')?.value.trim() || '';
+                    } else if (companyLocation === 'foreign') {
+                        businessId = document.getElementById('businessId')?.value.trim() || '';
+                    }
+                }
+                
+                // Validation
+                if (!name) { errorDiv.textContent = 'Name is required.'; errorDiv.classList.add('show'); return; }
+                if (!email) { errorDiv.textContent = 'Email address is required.'; errorDiv.classList.add('show'); return; }
+                if (!email.includes('@')) { errorDiv.textContent = 'Please enter a valid email address.'; errorDiv.classList.add('show'); return; }
+                if (!message) { errorDiv.textContent = 'Message is required.'; errorDiv.classList.add('show'); return; }
+                if (!privacy) { errorDiv.textContent = 'You must agree to the privacy policy.'; errorDiv.classList.add('show'); return; }
+                
+                if (customerType === 'business') {
+                    if (!companyLocation) { errorDiv.textContent = 'Please select your company location.'; errorDiv.classList.add('show'); return; }
+                    if (companyLocation === 'nl' && (!vat || !kvk)) { errorDiv.textContent = 'Please fill in both BTW-ID and KVK number.'; errorDiv.classList.add('show'); return; }
+                    if (companyLocation === 'foreign' && !businessId) { errorDiv.textContent = 'Please fill in your Business ID.'; errorDiv.classList.add('show'); return; }
+                }
+                
+                // Check CAD file for Business/Personal
+                if ((customerType === 'business' || customerType === 'personal') && !cadFile) {
+                    errorDiv.textContent = 'Please upload your CAD drawings.';
+                    errorDiv.classList.add('show');
+                    return;
+                }
+                
+                // Show loading
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="loading-spinner"></span> Sending...';
+                
+                try {
+                    const fullName = name;
+                    const formData = new FormData();
+                    formData.append('name', fullName);
+                    formData.append('email', email);
+                    formData.append('phone', phone || '');
+                    formData.append('customerType', customerType);
+                    formData.append('companyLocation', companyLocation);
+                    formData.append('vat', vat);
+                    formData.append('kvk', kvk);
+                    formData.append('businessId', businessId);
+                    formData.append('projectType', projectType);
+                    formData.append('message', message);
+                    formData.append('techdocs', techdocs);
+                    formData.append('product', 'General Contact');
+                    
+                    if (cadFile) {
+                        formData.append('cadFile', cadFile);
+                    }
+                    
+                    console.log('📤 Sending contact form to server...');
+                    
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const result = await response.json();
+                    console.log('📥 Server response:', result);
+                    
+                    if (result.success) {
+                        successMessage.classList.add('show');
+                        form.reset();
+                        toggleCustomerType();
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(() => successMessage.classList.remove('show'), 5000);
+                    } else {
+                        errorDiv.textContent = result.error || 'Something went wrong. Please try again.';
+                        errorDiv.classList.add('show');
+                    }
+                } catch (error) {
+                    console.error('❌ Error:', error);
+                    errorDiv.textContent = 'Cannot reach server. Please try again later.';
+                    errorDiv.classList.add('show');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                }
+            });
+        }
+        
+        // Cleanup
+        function cleanup() {
+            if (soundWaveAnimationId) {
+                cancelAnimationFrame(soundWaveAnimationId);
+            }
+        }
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize sound waves for ALL devices (desktop + mobile)
+            initSoundWaves();
+            initScrollReveal();
+            initMobileMenu();
+            initSmoothScroll();
+            initFormHandler();
+            updateCartCount();
+            window.addEventListener('storage', updateCartCount);
+            window.addEventListener('beforeunload', cleanup);
+        });
+    </script>
+</body>
+</html>

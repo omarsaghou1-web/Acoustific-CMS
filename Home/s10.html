@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Acoustific S10 | Mini Acoustic Panel | Envizol Technology</title>
+    <!-- Google Fonts, Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="8x8" href="./images/favicon-fixed.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-16x16.png">
+    
+    <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+ fbq('init', '1875620603350045'); 
+fbq('track', 'PageView');
+</script>
+<noscript>
+ <img height="1" width="1" 
+src="https://www.facebook.com/tr?id=1875620603350045&ev=PageView
+&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    <!-- Geen Three.js importmap meer nodig -->
+    <!-- Cart System -->
+    <script src="./js/cart.js" defer></script>
+    <style>
+        /* Reset & base */
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Space Grotesk',sans-serif;background:#0A0A0A;color:#FFF;overflow-x:hidden;}
+        body.menu-open{overflow:hidden;}
+        
+        /* Navigation */
+        nav{position:fixed;top:0;left:0;width:100%;padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,0.1);}
+        .logo-container{display:flex;align-items:center;text-decoration:none;}
+        .logo-img{height:40px;width:auto;margin-right:10px;object-fit:contain;}
+        .logo-text{font-size:1.5rem;font-weight:700;letter-spacing:2px;color:#FFF;}
+        .logo-text span{color:#D4AF37;}
+        .nav-links{display:flex;gap:2rem;align-items:center;}
+        .nav-links a{color:#FFF;text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s;}
+        .nav-links a:hover,.nav-links a.active{color:#D4AF37;}
+        
+        /* Hamburger Menu - Alleen zichtbaar op mobiel */
+        .hamburger{display:none;flex-direction:column;cursor:pointer;z-index:1001;padding:10px;}
+        .hamburger span{width:30px;height:3px;background:#D4AF37;margin:3px 0;transition:0.4s;border-radius:3px;}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px, 8px);}
+        .hamburger.active span:nth-child(2){opacity:0;}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(8px, -8px);}
+        
+        /* Side Panel Menu - Alleen voor mobiel */
+        .side-panel{position:fixed;top:0;right:-100%;width:85%;max-width:350px;height:100vh;background:#0A0A0A;border-left:2px solid rgba(212,175,55,0.3);z-index:1000;transition:right 0.3s ease;padding:6rem 2rem 2rem;box-shadow:-5px 0 30px rgba(0,0,0,0.8);overflow-y:auto;}
+        .side-panel.active{right:0;}
+        .side-panel-overlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(0,0,0,0.7);backdrop-filter:blur(3px);z-index:999;display:none;}
+        .side-panel-overlay.active{display:block;}
+        .side-panel-links{display:flex;flex-direction:column;gap:1.5rem;}
+        .side-panel-links a{color:#FFF;text-decoration:none;font-size:1.3rem;font-weight:500;padding:1rem;border-bottom:1px solid rgba(212,175,55,0.2);transition:all 0.3s;}
+        .side-panel-links a:hover,.side-panel-links a.active{color:#D4AF37;border-bottom-color:#D4AF37;padding-left:1.5rem;}
+        .side-panel .cart-icon{margin:2rem 0 0;display:flex;justify-content:center;}
+        .side-panel .cart-icon a{width:50px;height:50px;font-size:1.5rem;}
+        .side-panel .cart-count{top:-5px;right:-5px;}
+        
+        /* Cart Icon */
+        .cart-icon{position:relative;margin-left:1rem;}
+        .cart-icon a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:#FFF;font-size:1.2rem;transition:all 0.3s;text-decoration:none;border-radius:50%;}
+        .cart-icon a:hover{background:#D4AF37;color:#0A0A0A;}
+        .cart-count{position:absolute;top:-8px;right:-8px;background:#D4AF37;color:#0A0A0A;font-size:0.7rem;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0A0A0A;}
+        
+        /* Breadcrumb */
+        .breadcrumb{padding:7rem 4rem 1rem 4rem;background:#0A0A0A;}
+        .breadcrumb-container{max-width:1400px;margin:0 auto;}
+        .breadcrumb a{color:#AAA;text-decoration:none;font-size:0.9rem;}
+        .breadcrumb a:hover{color:#D4AF37;}
+        .breadcrumb span{color:#D4AF37;}
+        .breadcrumb i{color:#666;font-size:0.7rem;margin:0 0.8rem;}
+        
+        /* Product detail grid */
+        .product-detail{max-width:1400px;margin:2rem auto 4rem;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+        
+        /* Photo slider */
+        .product-gallery{background:#111;border:1px solid rgba(212,175,55,0.2);border-radius:16px;overflow:hidden;position:relative;}
+        .slider-main{width:100%;aspect-ratio:1/1;position:relative;background:#0A0A0A;}
+        .slider-main img{width:100%;height:100%;object-fit:cover;display:block;}
+        .slider-thumbnails{display:flex;gap:0.8rem;padding:1rem;background:#111;border-top:1px solid rgba(212,175,55,0.2);overflow-x:auto;}
+        .thumb{width:80px;height:80px;object-fit:cover;border:2px solid transparent;cursor:pointer;opacity:0.7;transition:all 0.2s;border-radius:8px;}
+        .thumb:hover{opacity:1;}
+        .thumb.active{border-color:#D4AF37;opacity:1;}
+        .slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#D4AF37;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;border:1px solid rgba(212,175,55,0.3);transition:0.2s;}
+        .slider-btn:hover{background:#D4AF37;color:#0A0A0A;}
+        .prev{left:1rem;}
+        .next{right:1rem;}
+        
+        /* Product info */
+        .product-info{padding:1rem 0;}
+        .product-category{color:#D4AF37;font-size:0.9rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;}
+        .product-info h1{font-size:clamp(2.2rem,4vw,3rem);font-weight:700;margin-bottom:0.5rem;}
+        .product-rating{display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;}
+        .stars{color:#D4AF37;font-size:1rem;}
+        .rating-text{color:#AAA;font-size:0.9rem;}
+        .price-container{display:flex;align-items:center;gap:1rem;margin:1rem 0;}
+        .current-price{font-size:2.5rem;font-weight:700;color:#D4AF37;}
+        .old-price{font-size:1.5rem;color:#666;text-decoration:line-through;}
+        .discount-badge{background:#D4AF37;color:#0A0A0A;padding:0.3rem 0.8rem;font-weight:600;}
+        .product-description{color:#CCC;line-height:1.8;margin-bottom:1rem;}
+        .sales-counter{background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);padding:0.8rem 1rem;margin:1.5rem 0;display:flex;align-items:center;gap:0.8rem;color:#D4AF37;}
+        .key-features{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.5rem 0;background:#111;padding:1.5rem;border:1px solid rgba(212,175,55,0.2);}
+        .key-feature{display:flex;align-items:center;gap:0.8rem;}
+        .key-feature i{color:#D4AF37;}
+        .abfuser-explanation{background:#111;border-left:4px solid #D4AF37;padding:1.5rem;margin:1.5rem 0;}
+        .explanation-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+        
+        /* OPTIONS WITH IMAGES - STRICTLY SEPARATED */
+        .options-title {
+            color: #D4AF37;
+            font-size: 1.1rem;
+            margin: 1.5rem 0 0.8rem 0;
+            font-weight: 600;
+        }
+        
+        /* Wood options - ONLY brown tones */
+        .wood-options {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1rem 0 1.5rem 0;
+        }
+        .wood-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.8rem;
+            border-radius: 16px;
+            background: #1A1A1A;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            width: 100px;
+        }
+        .wood-option:hover {
+            background: #2A2A2A;
+            border-color: rgba(212,175,55,0.5);
+        }
+        .wood-option.active {
+            border-color: #D4AF37;
+            background: #2A2A2A;
+            box-shadow: 0 0 15px rgba(212,175,55,0.3);
+        }
+        .wood-option img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #333;
+        }
+        .wood-option span {
+            color: #FFF;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* Color grid */
+        .color-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .color-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 12px;
+            background: #1A1A1A;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            width: 85px;
+        }
+        .color-option:hover {
+            background: #2A2A2A;
+            border-color: rgba(212,175,55,0.5);
+        }
+        .color-option.active {
+            border-color: #D4AF37;
+            background: #2A2A2A;
+        }
+        .color-option img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        .color-option span {
+            color: #FFF;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        .color-option small {
+            color: #D4AF37;
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+        
+        /* Color filtering */
+        .color-option.hidden-by-wood {
+            display: none !important;
+        }
+        
+        .quantity-selector{display:flex;align-items:center;gap:1rem;margin:1.5rem 0;}
+        .quantity-btn{width:40px;height:40px;background:transparent;border:1px solid rgba(212,175,55,0.3);color:#D4AF37;font-size:1.2rem;cursor:pointer;}
+        .quantity-btn:hover{background:#D4AF37;color:#0A0A0A;}
+        .quantity-input{width:60px;text-align:center;background:transparent;border:1px solid rgba(212,175,55,0.3);color:#FFF;padding:0.5rem;}
+        .action-buttons{display:flex;gap:1rem;margin-bottom:1rem;}
+        .add-to-cart-btn{flex:2;background:#D4AF37;border:2px solid #D4AF37;color:#0A0A0A;padding:1.2rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.8rem;}
+        .add-to-cart-btn:hover{background:transparent;color:#D4AF37;}
+        .buy-now-btn{flex:1;background:transparent;border:2px solid #D4AF37;color:#D4AF37;padding:1.2rem;font-weight:600;cursor:pointer;}
+        .product-meta{padding-top:0.5rem;}
+        .meta-item{display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;color:#AAA;}
+        .meta-item i{color:#D4AF37;width:20px;}
+        
+        /* Tabs */
+        .tabs-section{max-width:1400px;margin:0 auto 4rem;padding:0 4rem;}
+        .tabs{display:flex;gap:2rem;border-bottom:1px solid rgba(212,175,55,0.2);margin-bottom:2rem;}
+        .tab{padding:1rem 0;color:#AAA;cursor:pointer;position:relative;}
+        .tab:hover{color:#D4AF37;}
+        .tab.active{color:#D4AF37;}
+        .tab.active::after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:#D4AF37;}
+        .tab-content{display:none;padding:2rem 0;color:#CCC;line-height:1.8;}
+        .tab-content.active{display:block;}
+        
+        /* MEDIA GRID - Alleen video (3D verwijderd) */
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 kolom voor video */
+            gap: 2rem;
+            margin: 2rem 0 3rem 0;
+        }
+        
+        /* VIDEO CONTAINER */
+        .video-container {
+            width: 100%;
+            aspect-ratio: 16/9; /* wijdere verhouding voor video */
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2px solid #D4AF37;
+            background: #000;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+            position: relative;
+            margin: 0 auto;
+            max-width: 900px;
+        }
+        
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+        
+        .video-badge {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .play-hint {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(212,175,55,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #D4AF37;
+            color: #fff;
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        /* MOBILE FALLBACK - alleen video */
+        .mobile-fallback-grid {
+            display: none;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .mobile-fallback-item {
+            width: 100%;
+            text-align: center;
+        }
+        
+        .mobile-fallback-item video {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+            border: 2px solid #D4AF37;
+            background: #000;
+            display: block;
+        }
+        
+        .fallback-caption {
+            margin-top: 1rem;
+            color: #D4AF37;
+            font-size: 0.9rem;
+        }
+        
+        .video-direct-link {
+            text-align: center;
+            margin: 0.5rem 0 1rem 0;
+        }
+        
+        .video-direct-link a {
+            color: #D4AF37;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid #D4AF37;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+        }
+        
+        .video-direct-link a:hover {
+            background: #D4AF37;
+            color: #0A0A0A;
+        }
+        
+        @media (max-width: 1024px) {
+            .media-grid { gap: 1rem; }
+        }
+        
+        @media (max-width: 768px) {
+            .media-grid { display: none; }
+            .mobile-fallback-grid { display: grid; }
+        }
+        
+        /* Chart */
+        .chart-container-modern {
+            background: linear-gradient(145deg, #0f0f0f 0%, #1a1a1a 100%);
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(212,175,55,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            height: 432px;
+            position: relative;
+        }
+        #acousticChart {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+        .chart-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.5rem; color: #D4AF37; font-size: 1.5rem;
+        }
+    
+        /* Description content */
+        .description-content h3{color:#D4AF37; margin:2rem 0 1rem;}
+        .description-content p{color:#CCC; margin-bottom:1rem;}
+        .use-cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin:2rem 0;}
+        .use-case{background:#111;border:1px solid rgba(212,175,55,0.2);padding:1.5rem;}
+        .why-choose{background:#111;border:1px solid #D4AF37;padding:2rem;margin:2rem 0;}
+        
+        /* Consultation Form */
+        .consultation-section{
+            max-width:1400px;
+            margin:4rem auto;
+            padding:0 4rem;
+        }
+        .consultation-container{
+            background:#111;
+            border:1px solid rgba(212,175,55,0.2);
+            border-radius:24px;
+            padding:3rem;
+            text-align:center;
+        }
+        .consultation-title {
+            color: #D4AF37;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .consultation-subtitle {
+            color: #AAA;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .consultation-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            color: #D4AF37;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-label .required {
+            color: #FF4444;
+            margin-left: 0.2rem;
+        }
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: #1A1A1A;
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 12px;
+            color: #FFF;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 10px rgba(212,175,55,0.3);
+        }
+        .form-select option {
+            background: #1A1A1A;
+            color: #FFF;
+        }
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .file-upload-area {
+            border: 2px dashed #D4AF37;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            background: rgba(212,175,55,0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+        .file-upload-area:hover {
+            background: rgba(212,175,55,0.1);
+            border-color: #FFD700;
+        }
+        .file-upload-area i {
+            font-size: 2rem;
+            color: #D4AF37;
+            margin-bottom: 0.5rem;
+        }
+        .file-info {
+            font-size: 0.9rem;
+            color: #AAA;
+            margin-top: 0.5rem;
+        }
+        .selected-file {
+            background: rgba(212,175,55,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #D4AF37;
+            margin-top: 0.5rem;
+        }
+        .selected-file i { font-size: 1rem; }
+        .remove-file {
+            color: #FF4444;
+            cursor: pointer;
+            margin-left: 0.5rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .submit-btn {
+            background: #D4AF37;
+            border: none;
+            color: #0A0A0A;
+            padding: 1.2rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .submit-btn:hover {
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212,175,55,0.3);
+        }
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .form-message {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            display: none;
+        }
+        .form-message.success {
+            background: rgba(0,255,0,0.1);
+            border: 1px solid #00FF00;
+            color: #00FF00;
+            display: block;
+        }
+        .form-message.error {
+            background: rgba(255,0,0,0.1);
+            border: 1px solid #FF4444;
+            color: #FF4444;
+            display: block;
+        }
+        
+        /* Cross-sell */
+        .cross-sell{max-width:1400px;margin:4rem auto;padding:0 4rem;}
+        .cross-sell h2{color:#D4AF37; font-size:2rem; margin-bottom:2rem; text-align:center;}
+        .cross-sell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;}
+        .suggested-product{
+            background:#111;
+            border:1px solid rgba(212,175,55,0.2);
+            border-radius:24px;
+            padding:2rem 1.5rem;
+            text-align:center;
+            transition:all 0.3s ease;
+            cursor:pointer;
+            text-decoration:none;
+            color:#FFF;
+            display:block;
+            box-shadow:0 10px 20px rgba(0,0,0,0.3);
+        }
+        .suggested-product:hover{
+            transform:translateY(-10px);
+            border-color:#D4AF37;
+            box-shadow:0 20px 40px rgba(212,175,55,0.2);
+            background:#1A1A1A;
+        }
+        .suggested-product img{
+            width:100%;
+            border-radius:16px;
+            margin-bottom:1.5rem;
+            border:1px solid rgba(212,175,55,0.2);
+            transition:transform 0.3s;
+        }
+        .suggested-product:hover img{ transform:scale(1.02); }
+        .suggested-product h4{ font-size:1.4rem; margin-bottom:0.5rem; color:#D4AF37; }
+        .suggested-product p{ color:#AAA; font-size:0.95rem; margin-bottom:1rem; }
+        .suggested-product .price{ font-size:1.8rem; font-weight:700; color:#D4AF37; margin:1rem 0; }
+        .add-both-btn{
+            background:transparent;
+            border:2px solid #D4AF37;
+            color:#D4AF37;
+            padding:1rem;
+            width:100%;
+            border-radius:60px;
+            font-weight:600;
+            font-size:1rem;
+            cursor:pointer;
+            transition:all 0.3s;
+            margin-top:1rem;
+        }
+        .add-both-btn:hover{ background:#D4AF37; color:#0A0A0A; }
+        
+        footer{background:#050505;padding:2rem;text-align:center;border-top:1px solid #D4AF37;}
+        .floating-cta{position:fixed;bottom:2rem;right:2rem;z-index:99;display:flex;flex-direction:column;gap:1rem;}
+        .floating-whatsapp{background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;}
+        .floating-phone{background:#D4AF37;color:#0A0A0A;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;}
+        
+        @media (max-width:1024px){
+            .product-detail{grid-template-columns:1fr;}
+            .cross-sell-grid{grid-template-columns:repeat(2,1fr);}
+            .form-row{grid-template-columns:1fr;}
+            .nav-links{display:flex;}
+            .hamburger{display:none;}
+        }
+        @media (max-width:768px){
+            nav{padding:1rem 2rem;}
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            .cross-sell-grid{grid-template-columns:1fr;}
+            .product-detail{padding:0 2rem;}
+            .tabs-section{padding:0 2rem;}
+            .consultation-section{padding:0 2rem;}
+            .cross-sell{padding:0 2rem;}
+            .use-cases-grid{grid-template-columns:1fr;}
+            .floating-cta{bottom:1rem;right:1rem;}
+            .floating-whatsapp,.floating-phone{width:50px;height:50px;font-size:1.2rem;}
+            .chart-container-modern{padding:1rem;height:350px;}
+            .chart-header{font-size:1.2rem;}
+        }
+        @media (max-width:480px){
+            .logo-text{font-size:1.2rem;}
+            .logo-img{height:30px;}
+            .action-buttons{flex-direction:column;}
+            .add-to-cart-btn,.buy-now-btn{width:100%;}
+            .wood-options{justify-content:center;}
+            .color-grid{justify-content:center;}
+            .tabs{gap:1rem;justify-content:center;}
+            .tab{padding:0.5rem 0;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Side Panel Overlay -->
+    <div class="side-panel-overlay" id="sidePanelOverlay"></div>
+    
+    <!-- Side Panel Menu -->
+    <div class="side-panel" id="sidePanel">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-Us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products" class="active">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Blog">Blogs</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <a href="/Home" class="logo-container">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-Us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products" class="active">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Blog">Blogs</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="/Home">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="/Products">Products</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="/Products#panels">Acoustic Panels</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>S10 Mini Panel</span>
+        </div>
+    </div>
+    
+    <!-- Product detail -->
+    <section class="product-detail">
+        <div class="product-gallery">
+            <div class="slider-main">
+                <img loading="lazy" id="mainImage" src="./images/s10.webp" alt="S10 Mini Acoustic Panel" onerror="this.src='https://via.placeholder.com/800x800?text=S10+Mini+Panel'">
+                <div class="slider-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></div>
+                <div class="slider-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="slider-thumbnails" id="thumbContainer">
+                <img loading="lazy" src="./images/s10.webp" class="thumb active" onerror="this.src='https://via.placeholder.com/150x150?text=Angle'">
+                <img loading="lazy" src="./images/s10bluemini.webp" class="thumb" onerror="this.src='https://via.placeholder.com/150x150?text=Close-up'">
+                <img loading="lazy" src="./images/s10redmini.webp" class="thumb" onerror="this.src='https://via.placeholder.com/150x150?text=In+Room'">
+            </div>
+        </div>
+        
+        <div class="product-info">
+            <div class="product-category">ACOUSTIC PANELS • MINI</div>
+            <h1>S10 Mini Acoustic Panel</h1>
+            <div class="product-rating">
+                <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <span class="rating-text">5.00 out of 5 (8 customer reviews)</span>
+            </div>
+            <div class="price-container">
+                <span class="current-price">€63,00</span>
+                <span class="old-price">€210,00</span>
+                <span class="discount-badge">-19%</span>
+            </div>
+            <p class="product-description">The S10 Mini Acoustic Panel delivers professional-grade sound absorption in a compact size. Perfect for home studios, gaming rooms, and offices where space is premium but sound quality matters.</p>
+            <div class="sales-counter"><i class="fas fa-fire"></i> 43 Items sold in last 30 days</div>
+            
+            <!-- WOOD OPTIONS -->
+            <div class="options-title"><i class="fas fa-tree"></i> Wood finishes</div>
+            <div class="wood-options">
+                <div class="wood-option active" data-wood="chocolate">
+                    <img loading="lazy" src="./images/chocolate.webp" alt="Chocolate wood" onerror="this.src='https://via.placeholder.com/70x70?text=Chocolate'">
+                    <span>Chocolate</span>
+                </div>
+                <div class="wood-option" data-wood="havana">
+                    <img loading="lazy" src="./images/havana.webp" alt="Havana wood" onerror="this.src='https://via.placeholder.com/70x70?text=Havana'">
+                    <span>Havana</span>
+                </div>
+            </div>
+            
+            <!-- COLOR OPTIONS - ALLEEN DE GESPECIFICEERDE KLEUREN -->
+            <div class="options-title"><i class="fas fa-palette"></i> Colors</div>
+            <div class="color-grid" id="colorGrid">
+                <!-- CHOCOLATE groep -->
+                <div class="color-option" data-color="anthracite" data-wood-group="chocolate">
+                    <img loading="lazy" src="./images/anthracite.jpg" alt="Anthracite" onerror="this.src='https://via.placeholder.com/60x60?text=Anthracite'">
+                    <span>Anthracite</span>
+                </div>
+                <div class="color-option" data-color="dark-blue" data-wood-group="chocolate">
+                    <img loading="lazy" src="./images/Dark blue.webp" alt="Dark Blue" onerror="this.src='https://via.placeholder.com/60x60?text=Dark+Blue'">
+                    <span>Dark Blue</span>
+                </div>
+                <div class="color-option" data-color="fig" data-wood-group="chocolate">
+                    <img loading="lazy" src="./images/Fig.webp" alt="Fig" onerror="this.src='https://via.placeholder.com/60x60?text=Fig'">
+                    <span>Fig</span>
+                </div>
+                <div class="color-option" data-color="wine" data-wood-group="chocolate">
+                    <img loading="lazy" src="./images/wine.webp" alt="Wine" onerror="this.src='https://via.placeholder.com/60x60?text=Wine'">
+                    <span>Wine</span>
+                </div>
+                
+                <!-- HAVANA groep -->
+                <div class="color-option" data-color="artichoke" data-wood-group="havana">
+                    <img loading="lazy" src="./images/artichoke.webp" alt="Artichoke" onerror="this.src='https://via.placeholder.com/60x60?text=Artichoke'">
+                    <span>Artichoke</span>
+                </div>
+                <div class="color-option" data-color="graphite-grey" data-wood-group="havana">
+                    <img loading="lazy" src="./images/Graphite Grey.webp" alt="Graphite Grey" onerror="this.src='https://via.placeholder.com/60x60?text=Graphite'">
+                    <span>Graphite Grey</span>
+                </div>
+                <div class="color-option" data-color="indigo" data-wood-group="havana">
+                    <img loading="lazy" src="./images/indigo.webp" alt="Indigo" onerror="this.src='https://via.placeholder.com/60x60?text=Indigo'">
+                    <span>Indigo</span>
+                </div>
+                <div class="color-option" data-color="olive" data-wood-group="havana">
+                    <img loading="lazy" src="./images/Olive.webp" alt="Olive" onerror="this.src='https://via.placeholder.com/60x60?text=Olive'">
+                    <span>Olive</span>
+                </div>
+            </div>
+            
+            <div class="key-features">
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>24mm thickness</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>Broadband absorption</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>No glass wool</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>Colors + 2 wood</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>Easy mounting</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>Class A fire rating</span></div>
+            </div>
+            <div class="abfuser-explanation">
+                <h4>Why S10 Mini?</h4>
+                <div class="explanation-grid">
+                    <div class="explanation-item"><strong>Compact size</strong><p>Perfect for smaller spaces and tight layouts.</p></div>
+                    <div class="explanation-item"><strong>Professional absorption</strong><p>Broadband performance from 500Hz and up.</p></div>
+                </div>
+            </div>
+            <div class="quantity-selector">
+                <span>S10 Mini quantity</span>
+                <button class="quantity-btn" id="decreaseQty">-</button>
+                <input type="text" class="quantity-input" id="quantity" value="1" readonly>
+                <button class="quantity-btn" id="increaseQty">+</button>
+            </div>
+            <div class="action-buttons">
+                <button class="add-to-cart-btn" id="addToCartBtn">
+                    <i class="fas fa-shopping-cart"></i> Add to cart
+                </button>
+                <button class="buy-now-btn" id="buyNowBtn">
+                    Buy now
+                </button>
+            </div>
+            <div class="product-meta">
+                <div class="meta-item"><i class="fas fa-barcode"></i><span>SKU: S10-MINI-24</span></div>
+                <div class="meta-item"><i class="fas fa-folder"></i><span>Categories: Acoustic Panels, Mini Panels, Home Studio</span></div>
+                <div class="meta-item"><i class="fas fa-share-alt"></i><span>Share:</span> <i class="fab fa-facebook"></i> <i class="fab fa-twitter"></i></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tabs Section -->
+    <section class="tabs-section">
+        <div class="tabs">
+            <div class="tab active" data-tab="description">Description</div>
+            <div class="tab" data-tab="additional">Additional information</div>
+            <div class="tab" data-tab="reviews">Reviews (8)</div>
+        </div>
+        
+        <div class="tab-content active" id="description">
+            <div class="description-content">
+                <h3>S10 Mini Acoustic Panel</h3>
+                <h4 style="color:#D4AF37;">Professional Sound Absorption in a Compact Format</h4>
+                <p>The S10 Mini Acoustic Panel delivers the same high-quality sound absorption as our full-size panels, but in a compact 600x600mm size. Perfect for home studios, gaming rooms, home offices, and any space where you need to tame reflections without overwhelming the room.</p>
+                
+                <!-- DESKTOP MEDIA GRID - alleen video (geen 3D) -->
+                <div class="media-grid" id="desktopMediaGrid">
+                    <div class="video-container">
+                        <video controls playsinline webkit-playsinline preload="metadata" poster="https://via.placeholder.com/600x600?text=S10+Mini+Video">
+                            <source src="./images/S10Video.mp4" type="video/mp4">
+                            <source src="./images/S10Video.mp4" type="video/webm">
+                            <p>Uw browser ondersteunt geen video. <a href="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" style="color:#D4AF37;">Download de video</a>.</p>
+                        </video>
+                        <div class="play-hint"><i class="fas fa-play"></i> watch demo</div>
+                        <div class="video-badge"><i class="fas fa-film"></i> S10 Mini in action</div>
+                    </div>
+                </div>
+                
+                <div class="video-direct-link">
+                    <a href="./images/S10Video.mp4" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-download"></i> Download demo video
+                    </a>
+                </div>
+                
+                <div class="mobile-fallback-grid" id="mobileFallbackGrid">
+                    <div class="mobile-fallback-item">
+                        <video controls playsinline webkit-playsinline preload="metadata" poster="https://via.placeholder.com/500x500?text=S10+Mini+Video">
+                            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                            <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/webm">
+                            <p>Uw browser ondersteunt geen video.</p>
+                        </video>
+                        <div class="fallback-caption"><i class="fas fa-film"></i> S10 Mini Demonstration</div>
+                    </div>
+                </div>
+                
+                <h3>Key benefits</h3>
+                <ul>
+                    <li><strong>Professional broadband absorption:</strong> Effectively reduces mid and high-frequency reflections for clearer sound.</li>
+                    <li><strong>Compact 600x600mm size:</strong> Fits perfectly in smaller spaces, on walls or ceilings.</li>
+                    <li><strong>Safe, durable materials:</strong> Made with high-density PET acoustic material, no irritating glass wool.</li>
+                    <li><strong>Modern design:</strong> Clean, minimalist look that blends with any interior.</li>
+                    <li><strong>Easy installation:</strong> Includes mounting hardware for quick wall or ceiling mounting.</li>
+                </ul>
+                
+                <h3>Where to use S10 Mini Panels</h3>
+                <div class="use-cases-grid">
+                    <div class="use-case"><h4>Home Studios</h4><p>Perfect for vocal booths, mixing corners, and first reflection points.</p></div>
+                    <div class="use-case"><h4>Gaming Rooms</h4><p>Reduce echo and improve voice chat clarity.</p></div>
+                    <div class="use-case"><h4>Home Offices</h4><p>Create a quiet, professional environment for calls and meetings.</p></div>
+                    <div class="use-case"><h4>Small Rehearsal Rooms</h4><p>Tame harsh reflections without deadening the room.</p></div>
+                </div>
+                
+                <div class="chart-container-modern">
+                    <div class="chart-header">
+                        <span><i class="fas fa-chart-line"></i> Acoustic Performance (Envizol Core)</span>
+                        <span style="font-size:1rem;">Absorption coefficients</span>
+                    </div>
+                    <canvas id="acousticChart"></canvas>
+                    <p style="text-align:center; margin-top:1rem; color:#D4AF37; font-size:0.9rem;">* S10 Mini - 24mm thickness • Class A absorber</p>
+                </div>
+                
+                <div class="why-choose">
+                    <h4>Why choose S10 Mini?</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Professional acoustic performance in a compact size</li>
+                        <li><i class="fas fa-check-circle"></i> Multiple colors and wood finishes to match your space</li>
+                        <li><i class="fas fa-check-circle"></i> Safe, non-irritating materials - no glass wool</li>
+                        <li><i class="fas fa-check-circle"></i> 5-year warranty on acoustic performance</li>
+                    </ul>
+                </div>
+                
+                <p style="color:#D4AF37; font-size:1.2rem; text-align:center;">Transform your space with professional acoustics – the S10 Mini delivers big sound in a small package.</p>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="additional">
+            <table class="info-table" style="width:100%; border-collapse:collapse;">
+                <tr><td style="padding:0.8rem; border-bottom:1px solid #333; color:#D4AF37;">Material</td><td style="padding:0.8rem; border-bottom:1px solid #333; color:#CCC;">High-density PET with Envizol technology (no glass wool)</td></tr>
+                <tr><td style="padding:0.8rem; border-bottom:1px solid #333; color:#D4AF37;">Dimensions</td><td style="padding:0.8rem; border-bottom:1px solid #333; color:#CCC;">600 x 600 x 24 mm</td></tr>
+                <tr><td style="padding:0.8rem; border-bottom:1px solid #333; color:#D4AF37;">Weight</td><td style="padding:0.8rem; border-bottom:1px solid #333; color:#CCC;">1.8 kg per panel</td></tr>
+                <tr><td style="padding:0.8rem; border-bottom:1px solid #333; color:#D4AF37;">Colors</td><td style="padding:0.8rem; border-bottom:1px solid #333; color:#CCC;">Anthracite, Dark Blue, Fig, Wine (Chocolate) / Artichoke, Graphite Grey, Indigo, Olive (Havana)</td></tr>
+                <tr><td style="padding:0.8rem; border-bottom:1px solid #333; color:#D4AF37;">Fire rating</td><td style="padding:0.8rem; border-bottom:1px solid #333; color:#CCC;">Class A (EN 13501-1)</td></tr>
+                <tr><td style="padding:0.8rem; border-bottom:1px solid #333; color:#D4AF37;">Absorption class</td><td style="padding:0.8rem; border-bottom:1px solid #333; color:#CCC;">Class A (ISO 11654)</td></tr>
+                <tr><td style="padding:0.8rem; border-bottom:1px solid #333; color:#D4AF37;">Mounting</td><td style="padding:0.8rem; border-bottom:1px solid #333; color:#CCC;">Included hardware for wall/ceiling</td></tr>
+                <tr><td style="padding:0.8rem; color:#D4AF37;">Coverage</td><td style="padding:0.8rem; color:#CCC;">0.36 m² per panel</td></tr>
+             </table>
+        </div>
+        
+        <div class="tab-content" id="reviews">
+            <div class="reviews-summary" style="margin-bottom:2rem;">
+                <div class="average-rating" style="text-align:center;">
+                    <div class="average-number" style="font-size:3rem; color:#D4AF37;">5.0</div>
+                    <div style="margin:0.5rem 0;"><i class="fas fa-star" style="color:#D4AF37;"></i><i class="fas fa-star" style="color:#D4AF37;"></i><i class="fas fa-star" style="color:#D4AF37;"></i><i class="fas fa-star" style="color:#D4AF37;"></i><i class="fas fa-star" style="color:#D4AF37;"></i></div>
+                    <div style="color:#AAA;">Based on 8 reviews</div>
+                </div>
+            </div>
+            <div class="review-card" style="background:#111; padding:1.5rem; border-radius:12px; margin-bottom:1rem;"><p><strong style="color:#D4AF37;">Mark V.</strong> ★★★★★</p><p style="color:#CCC;">Perfect for my home studio! Put four of these on the walls and the difference is amazing. No more slap echo.</p></div>
+            <div class="review-card" style="background:#111; padding:1.5rem; border-radius:12px; margin-bottom:1rem;"><p><strong style="color:#D4AF37;">Lisa K.</strong> ★★★★★</p><p style="color:#CCC;">Great quality panels. The Havana wood finish looks beautiful in my office.</p></div>
+            <div class="review-card" style="background:#111; padding:1.5rem; border-radius:12px; margin-bottom:1rem;"><p><strong style="color:#D4AF37;">Thomas R.</strong> ★★★★★</p><p style="color:#CCC;">Easy to install and they work exactly as advertised. Highly recommend.</p></div>
+        </div>
+    </section>
+    
+    <!-- CONSULTATION FORM -->
+    <section class="consultation-section">
+        <div class="consultation-container">
+            <div class="consultation-title">
+                <i class="fas fa-envelope"></i>
+                <span>Professional Acoustic Consultation</span>
+            </div>
+            <div class="consultation-subtitle">
+                Submit your room photo and we will advise you on the optimal placement of S10 Mini panels for your specific space.
+            </div>
+            <form class="consultation-form" id="consultationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="firstName" required placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" class="form-input" id="lastName" required placeholder="Doe">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" class="form-input" id="email" required placeholder="john.doe@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number <span class="required">*</span></label>
+                    <input type="tel" class="form-input" id="phone" required placeholder="+31 6 12345678">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="roomType">Room Type <span class="required">*</span></label>
+                    <select class="form-select" id="roomType" required>
+                        <option value="" disabled selected>Select your room type</option>
+                        <option value="studio">Recording / Mixing Studio</option>
+                        <option value="gaming">Gaming Room</option>
+                        <option value="office">Home Office</option>
+                        <option value="living">Living Room</option>
+                        <option value="podcast">Podcast Room</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="message">Additional Information <span class="required">*</span></label>
+                    <textarea class="form-textarea" id="message" required placeholder="Tell us about your room dimensions, current acoustic issues, or any specific requirements..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Room Photo <span class="required">*</span></label>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click or drag to upload a photo of your room</p>
+                        <p class="file-info">JPG, PNG up to 10MB (required)</p>
+                        <input type="file" id="roomPhoto" accept="image/*" required style="display:none;">
+                    </div>
+                    <div id="fileInfo" style="display: none;"></div>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Submit Consultation Request
+                    </button>
+                </div>
+                <div id="formMessage" class="form-message"></div>
+                <p style="color:#AAA; font-size:0.8rem; text-align:center; margin-top:1rem;">
+                    <i class="fas fa-lock"></i> Your information is secure and will only be used to contact you about your consultation.
+                </p>
+            </form>
+        </div>
+    </section>
+    
+    <!-- CROSS-SELL -->
+    <section class="cross-sell">
+        <h2>Complete your <span style="color:#D4AF37;">acoustic setup</span></h2>
+        <div class="cross-sell-grid">
+            <div class="suggested-product" onclick="window.location.href='/abfusers'">
+                <img loading="lazy" src="./images/Artboard-1-copy-8-1200x1372.webp" alt="Abfuser" onerror="this.src='https://via.placeholder.com/300x300?text=Abfuser'">
+                <h4>Acoustific Abfusers</h4>
+                <p>Absorption + diffusion hybrid</p>
+                <div class="price">€84,00</div>
+                <button class="add-both-btn" onclick="event.stopPropagation(); addCrossSellToCart('Acoustific Abfusers', 84, 'Abfusers');"><i class="fas fa-cart-plus"></i> Add to cart</button>
+            </div>
+            <div class="suggested-product" onclick="window.location.href='/s20-bass-trap'">
+                <img loading="lazy" src="./images/BassTraps.webp" alt="Bass trap" onerror="this.src='https://via.placeholder.com/300x300?text=Bass+Trap'">
+                <h4>S20 Bass Trap</h4>
+                <p>Low frequency control • Corner solution</p>
+                <div class="price">€182,00</div>
+                <button class="add-both-btn" onclick="event.stopPropagation(); addCrossSellToCart('S20 Bass Trap', 182, 'Bass Traps');"><i class="fas fa-cart-plus"></i> Add to cart</button>
+            </div>
+            <div class="suggested-product" onclick="window.location.href='/ceiling-panels'">
+                <img loading="lazy" src="./images/Ceiling.webp" alt="Ceiling panel" onerror="this.src='https://via.placeholder.com/300x300?text=Ceiling'">
+                <h4>Cloud Ceiling Panels</h4>
+                <p>600x600mm • Suspension system</p>
+                <div class="price">€24,50</div>
+                <button class="add-both-btn" onclick="event.stopPropagation(); addCrossSellToCart('Cloud Ceiling Panels', 24.5, 'Ceiling Panels');"><i class="fas fa-cart-plus"></i> Add to cart</button>
+            </div>
+        </div>
+    </section>
+    
+    <footer>© Acoustific – all rights reserved</footer>
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone"><i class="fas fa-phone"></i></a>
+        <a href="#" class="floating-whatsapp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    
+    <script>
+        // Product specific functions
+        function getSelectedOptions() {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const selectedWood = document.querySelector('.wood-option.active span')?.textContent || 'Chocolate';
+            const selectedColor = document.querySelector('.color-option.active span')?.textContent || 'Anthracite';
+            return { quantity, wood: selectedWood, color: selectedColor };
+        }
+
+        function addS10MiniToCart() {
+            try {
+                const options = getSelectedOptions();
+                const product = {
+                    id: 's10-mini-' + Date.now(),
+                    name: 'S10 Mini Acoustic Panel',
+                    category: 'Acoustic Panels',
+                    price: 63.00,
+                    quantity: options.quantity,
+                    color: options.color,
+                    wood: options.wood,
+                    size: '600x600x24mm',
+                    image: 'fa-square',
+                    sku: 'S10-MINI-24',
+                    cartItemId: Date.now() + '-' + Math.random().toString(36).substr(2, 9)
+                };
+                let cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                cart.push(product);
+                localStorage.setItem('acoustificCart', JSON.stringify(cart));
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+                
+                const addBtn = document.getElementById('addToCartBtn');
+                if (addBtn) {
+                    const originalText = addBtn.innerHTML;
+                    addBtn.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    setTimeout(() => { addBtn.innerHTML = originalText; }, 2000);
+                }
+                return true;
+            } catch(e) {
+                console.error('Error adding to cart:', e);
+                alert('Could not add item to cart. Please try again.');
+                return false;
+            }
+        }
+
+        function buyS10MiniNow() {
+            if (addS10MiniToCart()) {
+                setTimeout(() => { window.location.href = '/Cart'; }, 500);
+            }
+        }
+
+        function addCrossSellToCart(productName, price, category) {
+            try {
+                const product = {
+                    id: productName.toLowerCase().replace(/\s+/g, '-') + '-' + Date.now(),
+                    name: productName,
+                    category: category,
+                    price: price,
+                    quantity: 1,
+                    color: 'Default',
+                    wood: 'Standard',
+                    size: 'Standard',
+                    image: 'fa-cube',
+                    cartItemId: Date.now() + '-' + Math.random().toString(36).substr(2, 9)
+                };
+                let cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                cart.push(product);
+                localStorage.setItem('acoustificCart', JSON.stringify(cart));
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+                return true;
+            } catch(e) {
+                console.error('Error adding cross-sell to cart:', e);
+                return false;
+            }
+        }
+
+        document.getElementById('addToCartBtn')?.addEventListener('click', addS10MiniToCart);
+        document.getElementById('buyNowBtn')?.addEventListener('click', buyS10MiniNow);
+
+        // Wood finish filtering for colors
+        function updateColorOptionsByWood(selectedWoodText) {
+            const allColorOptions = document.querySelectorAll('.color-option');
+            let firstVisibleColor = null;
+            
+            allColorOptions.forEach(option => {
+                const woodGroup = option.getAttribute('data-wood-group');
+                
+                if (selectedWoodText === 'Chocolate') {
+                    // Bij Chocolate: alleen tonen als wood-group 'chocolate' is
+                    const isVisible = (woodGroup === 'chocolate');
+                    if (isVisible) {
+                        option.classList.remove('hidden-by-wood');
+                        if (!firstVisibleColor) firstVisibleColor = option;
+                    } else {
+                        option.classList.add('hidden-by-wood');
+                        option.classList.remove('active');
+                    }
+                } 
+                else if (selectedWoodText === 'Havana') {
+                    // Bij Havana: alleen tonen als wood-group 'havana' is
+                    const isVisible = (woodGroup === 'havana');
+                    if (isVisible) {
+                        option.classList.remove('hidden-by-wood');
+                        if (!firstVisibleColor) firstVisibleColor = option;
+                    } else {
+                        option.classList.add('hidden-by-wood');
+                        option.classList.remove('active');
+                    }
+                }
+            });
+            
+            // Zorg dat er altijd een actieve kleur is
+            const hasActiveColor = Array.from(allColorOptions).some(opt => opt.classList.contains('active') && !opt.classList.contains('hidden-by-wood'));
+            if (!hasActiveColor && firstVisibleColor) {
+                firstVisibleColor.classList.add('active');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+            } catch(e) { console.warn('Cart error:', e); }
+            
+            // Mobile menu
+            const hamburger = document.getElementById('hamburger');
+            const sidePanel = document.getElementById('sidePanel');
+            const overlay = document.getElementById('sidePanelOverlay');
+            if (hamburger && sidePanel && overlay) {
+                function toggleMenu() {
+                    hamburger.classList.toggle('active');
+                    sidePanel.classList.toggle('active');
+                    overlay.classList.toggle('active');
+                    document.body.classList.toggle('menu-open');
+                }
+                function closeMenu() {
+                    hamburger.classList.remove('active');
+                    sidePanel.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                }
+                hamburger.addEventListener('click', toggleMenu);
+                overlay.addEventListener('click', closeMenu);
+                document.querySelectorAll('.side-panel-links a').forEach(link => link.addEventListener('click', closeMenu));
+            }
+            
+            // Wood option selection with color filtering
+            document.querySelectorAll('.wood-option').forEach(wood => {
+                wood.addEventListener('click', function() {
+                    document.querySelectorAll('.wood-option').forEach(w => w.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const selectedWoodText = this.querySelector('span')?.textContent || 'Chocolate';
+                    updateColorOptionsByWood(selectedWoodText);
+                });
+            });
+            
+            // Color option selection
+            document.querySelectorAll('.color-option').forEach(color => {
+                color.addEventListener('click', function() {
+                    document.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Initial call to set correct colors based on default wood (Chocolate)
+            const defaultWoodText = document.querySelector('.wood-option.active span')?.textContent || 'Chocolate';
+            updateColorOptionsByWood(defaultWoodText);
+        });
+    </script>
+
+    <!-- Chart (geen 3D meer) -->
+    <script>
+        // Chart
+        const ctx = document.getElementById('acousticChart')?.getContext('2d');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['100', '125', '160', '200', '250', '315', '400', '500', '630', '800', '1000', '1250', '1600', '2000', '2500', '3150', '4000', '5000', '6000', '6300'],
+                    datasets: [
+                        { label: '24mm (S10 Mini)', data: [0.08, 0.10, 0.12, 0.18, 0.25, 0.35, 0.48, 0.62, 0.75, 0.85, 0.91, 0.94, 0.96, 0.97, 0.98, 0.98, 0.97, 0.95, 0.92, 0.88], borderColor: '#D4AF37', backgroundColor: 'rgba(212,175,55,0.1)', borderWidth: 3, pointRadius: 5, tension: 0.2 },
+                        { label: '40mm (Abfuser)', data: [0.12, 0.09, 0.10, 0.17, 0.16, 0.15, 0.28, 0.33, 0.43, 0.58, 0.70, 0.83, 0.88, 0.92, 0.98, 0.99, 0.98, 0.96, 0.92, 0.84], borderColor: '#FFD966', backgroundColor: 'transparent', borderDash: [5, 3], borderWidth: 3, pointRadius: 5, tension: 0.2 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#CCC' } } }, scales: { x: { grid: { color: '#333' }, ticks: { color: '#AAA' } }, y: { grid: { color: '#333' }, ticks: { color: '#AAA' }, min: 0, max: 1 } } }
+            });
+        }
+        
+        // Photo slider
+        const mainImg = document.getElementById('mainImage');
+        const thumbs = document.querySelectorAll('.thumb');
+        const prev = document.getElementById('prevBtn');
+        const next = document.getElementById('nextBtn');
+        if (thumbs.length && mainImg) {
+            let ci = 0;
+            const s = Array.from(thumbs).map(t => t.src);
+            function u(i) { mainImg.src = s[i]; thumbs.forEach((t, idx) => t.classList.toggle('active', idx === i)); ci = i; }
+            thumbs.forEach((t, i) => t.addEventListener('click', () => u(i)));
+            prev?.addEventListener('click', () => { let i = (ci - 1 + s.length) % s.length; u(i); });
+            next?.addEventListener('click', () => { let i = (ci + 1) % s.length; u(i); });
+        }
+        
+        // Tabs
+        document.querySelectorAll('.tab').forEach(t => {
+            t.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                t.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(t.dataset.tab).classList.add('active');
+            });
+        });
+        
+        // Quantity
+        document.getElementById('decreaseQty')?.addEventListener('click', () => { let q = document.getElementById('quantity'); if (+q.value > 1) q.value = +q.value - 1; });
+        document.getElementById('increaseQty')?.addEventListener('click', () => { let q = document.getElementById('quantity'); q.value = +q.value + 1; });
+        
+        // Consultation form
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('roomPhoto');
+        const fileInfo = document.getElementById('fileInfo');
+        let selectedFile = null;
+        
+        if (fileUploadArea && fileInput) {
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+            fileUploadArea.addEventListener('dragover', (e) => { e.preventDefault(); fileUploadArea.style.background = 'rgba(212,175,55,0.15)'; });
+            fileUploadArea.addEventListener('dragleave', () => { fileUploadArea.style.background = 'rgba(212,175,55,0.05)'; });
+            fileUploadArea.addEventListener('drop', (e) => { e.preventDefault(); fileUploadArea.style.background = 'rgba(212,175,55,0.05)'; if (e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]); });
+            fileInput.addEventListener('change', (e) => { if (e.target.files[0]) handleFileSelect(e.target.files[0]); });
+        }
+        
+        function handleFileSelect(file) {
+            if (!file.type.startsWith('image/')) { alert('Please select an image file (JPG or PNG)'); return; }
+            if (file.size > 10 * 1024 * 1024) { alert('File size must be less than 10MB'); return; }
+            selectedFile = file;
+            if (fileInfo) {
+                fileInfo.style.display = 'block';
+                fileInfo.innerHTML = `<div class="selected-file"><i class="fas fa-image"></i><span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span><span class="remove-file" onclick="window.removeFile()"><i class="fas fa-times"></i></span></div>`;
+            }
+        }
+        
+        window.removeFile = function() {
+            selectedFile = null;
+            if (fileInput) fileInput.value = '';
+            if (fileInfo) { fileInfo.style.display = 'none'; fileInfo.innerHTML = ''; }
+        };
+        
+        function showFormMessage(message, type) {
+            const formMessage = document.getElementById('formMessage');
+            if (formMessage) {
+                formMessage.textContent = message;
+                formMessage.className = `form-message ${type}`;
+                formMessage.style.display = 'block';
+                if (type === 'success') setTimeout(() => { formMessage.style.display = 'none'; }, 5000);
+            }
+        }
+        
+        function isValidEmail(email) { return email.includes('@') && email.includes('.'); }
+        
+        const form = document.getElementById('consultationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const firstName = document.getElementById('firstName')?.value.trim();
+                const lastName = document.getElementById('lastName')?.value.trim();
+                const email = document.getElementById('email')?.value.trim();
+                const phone = document.getElementById('phone')?.value.trim();
+                const roomType = document.getElementById('roomType')?.value;
+                const message = document.getElementById('message')?.value.trim();
+                
+                if (!firstName) { showFormMessage('First name is required.', 'error'); return; }
+                if (!lastName) { showFormMessage('Last name is required.', 'error'); return; }
+                if (!email) { showFormMessage('Email address is required.', 'error'); return; }
+                if (!isValidEmail(email)) { showFormMessage('Please enter a valid email address.', 'error'); return; }
+                if (!phone) { showFormMessage('Phone number is required.', 'error'); return; }
+                if (!roomType) { showFormMessage('Please select your room type.', 'error'); return; }
+                if (!message) { showFormMessage('Please provide additional information about your space.', 'error'); return; }
+                if (!selectedFile) { showFormMessage('Please upload a photo of your room.', 'error'); return; }
+                
+                if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...'; }
+                
+                try {
+                    const fullName = firstName + ' ' + lastName;
+                    const formData = new FormData();
+                    formData.append('name', fullName);
+                    formData.append('email', email);
+                    formData.append('phone', phone);
+                    formData.append('customerType', 'personal');
+                    formData.append('projectType', roomType);
+                    formData.append('message', message);
+                    formData.append('product', 'S10 Mini Acoustic Panel');
+                    if (selectedFile) formData.append('cadFile', selectedFile);
+                    
+                    const response = await fetch('/api/contact', { method: 'POST', body: formData });
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        showFormMessage('Thank you for your consultation request! Our acoustic specialists will contact you within 24 hours.', 'success');
+                        form.reset();
+                        window.removeFile();
+                    } else { showFormMessage('Something went wrong. Please try again.', 'error'); }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showFormMessage('Cannot reach server. Please try again later.', 'error');
+                } finally {
+                    if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Consultation Request'; }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

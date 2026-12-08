@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acoustific Art Panels | Custom Printed Acoustic Panels</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Custom printed acoustic art panels from Acoustific. Upload your artwork for unique sound-absorbing wall art. Perfect for offices, studios, and home. NRC 0.95, Class A fire rated.">
+    <meta name="keywords" content="art panels, acoustic art panels, custom printed acoustic panels, sound absorbing art, acoustic wall art, printed acoustic panels">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.acoustific.com/artpanels">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://www.acoustific.com/artpanels">
+    <meta property="og:title" content="Acoustic Art Panels | Custom Printed Sound Absorbers">
+    <meta property="og:description" content="Custom printed acoustic art panels that combine sound absorption with stunning visuals. Upload your artwork today!">
+    <meta property="og:image" content="https://www.acoustific.com/images/Art.webp">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-16x16.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+    
+    <!-- Cart System -->
+    <script src="./js/cart.js" defer></script>
+    
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Space Grotesk',sans-serif;background:#0A0A0A;color:#FFF;overflow-x:hidden;}
+        body.menu-open{overflow:hidden;}
+        
+        nav{position:fixed;top:0;left:0;width:100%;padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,0.1);}
+        .logo-container{display:flex;align-items:center;text-decoration:none;}
+        .logo-img{height:40px;width:auto;margin-right:10px;object-fit:contain;}
+        .logo-text{font-size:1.5rem;font-weight:700;letter-spacing:2px;color:#FFF;}
+        .logo-text span{color:#D4AF37;}
+        
+        .nav-links{display:flex;gap:2rem;align-items:center;}
+        .nav-links a{color:#FFF;text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s;}
+        .nav-links a:hover,.nav-links a.active{color:#D4AF37;}
+        .cart-icon{position:relative;margin-left:1rem;}
+        .cart-icon a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:#FFF;font-size:1.2rem;transition:all 0.3s;text-decoration:none;border-radius:50%;}
+        .cart-icon a:hover{background:#D4AF37;color:#0A0A0A;}
+        .cart-count{position:absolute;top:-8px;right:-8px;background:#D4AF37;color:#0A0A0A;font-size:0.7rem;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0A0A0A;}
+        
+        .hamburger{display:none;flex-direction:column;cursor:pointer;z-index:1001;padding:10px;background:transparent;border:none;}
+        .hamburger span{width:30px;height:3px;background:#D4AF37;margin:3px 0;transition:0.4s;border-radius:3px;}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px, 8px);}
+        .hamburger.active span:nth-child(2){opacity:0;}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(8px, -8px);}
+        
+        .side-panel{position:fixed;top:0;right:-100%;width:85%;max-width:350px;height:100vh;background:#0A0A0A;border-left:2px solid rgba(212,175,55,0.3);z-index:1000;transition:right 0.3s ease;padding:6rem 2rem 2rem;box-shadow:-5px 0 30px rgba(0,0,0,0.8);overflow-y:auto;}
+        .side-panel.active{right:0;}
+        .side-panel-overlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(0,0,0,0.7);backdrop-filter:blur(3px);z-index:999;display:none;}
+        .side-panel-overlay.active{display:block;}
+        .side-panel-links{display:flex;flex-direction:column;gap:1.5rem;}
+        .side-panel-links a{color:#FFF;text-decoration:none;font-size:1.3rem;font-weight:500;padding:1rem;border-bottom:1px solid rgba(212,175,55,0.2);transition:all 0.3s;}
+        .side-panel-links a:hover,.side-panel-links a.active{color:#D4AF37;border-bottom-color:#D4AF37;padding-left:1.5rem;}
+        .side-panel .cart-icon{margin:2rem 0 0;display:flex;justify-content:center;}
+        .side-panel .cart-icon a{width:50px;height:50px;font-size:1.5rem;}
+        
+        .breadcrumb{padding:7rem 4rem 1rem 4rem;background:#0A0A0A;}
+        .breadcrumb-container{max-width:1400px;margin:0 auto;}
+        .breadcrumb a{color:#AAA;text-decoration:none;font-size:0.9rem;}
+        .breadcrumb a:hover{color:#D4AF37;}
+        .breadcrumb span{color:#D4AF37;}
+        .breadcrumb i{color:#666;font-size:0.7rem;margin:0 0.8rem;}
+        
+        .product-detail{max-width:1400px;margin:2rem auto 4rem;padding:0 4rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+        
+        .product-gallery{background:#111;border:1px solid rgba(212,175,55,0.2);border-radius:16px;overflow:hidden;position:relative;}
+        .slider-main{width:100%;aspect-ratio:1/1;position:relative;background:#0A0A0A;}
+        .slider-main img{width:100%;height:100%;object-fit:cover;display:block;}
+        .slider-thumbnails{display:flex;gap:0.8rem;padding:1rem;background:#111;border-top:1px solid rgba(212,175,55,0.2);overflow-x:auto;}
+        .thumb{width:80px;height:80px;object-fit:cover;border:2px solid transparent;cursor:pointer;opacity:0.7;transition:all 0.2s;border-radius:8px;}
+        .thumb:hover{opacity:1;}
+        .thumb.active{border-color:#D4AF37;opacity:1;}
+        .slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.6);color:#D4AF37;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10;border:1px solid rgba(212,175,55,0.3);transition:0.2s;}
+        .slider-btn:hover{background:#D4AF37;color:#0A0A0A;}
+        .prev{left:1rem;}
+        .next{right:1rem;}
+        
+        .product-info{padding:1rem 0;}
+        .product-category{color:#D4AF37;font-size:0.9rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.5rem;}
+        .product-info h1{font-size:clamp(2.2rem,4vw,3rem);font-weight:700;margin-bottom:0.5rem;}
+        .product-rating{display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;flex-wrap:wrap;}
+        .stars{color:#D4AF37;font-size:1rem;}
+        .rating-text{color:#AAA;font-size:0.9rem;}
+        .price-container{display:flex;align-items:center;gap:1rem;margin:1rem 0;flex-wrap:wrap;}
+        .current-price{font-size:2.5rem;font-weight:700;color:#D4AF37;}
+        .old-price{font-size:1.5rem;color:#666;text-decoration:line-through;}
+        .discount-badge{background:#D4AF37;color:#0A0A0A;padding:0.3rem 0.8rem;font-weight:600;border-radius:30px;}
+        .product-description{color:#CCC;line-height:1.8;margin-bottom:1rem;}
+        .sales-counter{background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);padding:0.8rem 1rem;margin:1.5rem 0;display:flex;align-items:center;gap:0.8rem;color:#D4AF37;flex-wrap:wrap;border-radius:12px;}
+        .key-features{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.5rem 0;background:#111;padding:1.5rem;border:1px solid rgba(212,175,55,0.2);border-radius:16px;}
+        .key-feature{display:flex;align-items:center;gap:0.8rem;}
+        .key-feature i{color:#D4AF37;}
+        .abfuser-explanation{background:#111;border-left:4px solid #D4AF37;padding:1.5rem;margin:1.5rem 0;border-radius:0 16px 16px 0;}
+        .explanation-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+        
+        .options-title{color:#D4AF37;font-size:1.1rem;margin:1.5rem 0 0.8rem 0;font-weight:600;}
+        
+        .wood-options{display:flex;gap:1.5rem;margin:1rem 0 1.5rem 0;flex-wrap:wrap;}
+        .wood-option{display:flex;flex-direction:column;align-items:center;gap:0.5rem;cursor:pointer;padding:0.8rem;border-radius:16px;background:#1A1A1A;border:2px solid transparent;transition:all 0.2s;width:100px;}
+        .wood-option:hover{background:#2A2A2A;border-color:rgba(212,175,55,0.5);}
+        .wood-option.active{border-color:#D4AF37;background:#2A2A2A;box-shadow:0 0 15px rgba(212,175,55,0.3);}
+        .wood-option img{width:70px;height:70px;object-fit:cover;border-radius:12px;border:1px solid #333;}
+        .wood-option span{color:#FFF;font-size:0.9rem;font-weight:500;text-align:center;}
+        
+        /* Color Grid - ALLEEN GESPECIFICEERDE KLEUREN */
+        .color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;margin:1rem 0 1.5rem 0;}
+        .color-item{display:flex;flex-direction:column;align-items:center;gap:0.3rem;cursor:pointer;padding:0.5rem;border-radius:12px;background:#1A1A1A;border:2px solid transparent;transition:all 0.2s;}
+        .color-item:hover{background:#2A2A2A;border-color:rgba(212,175,55,0.5);transform:translateY(-2px);}
+        .color-item.active{border-color:#D4AF37;background:#2A2A2A;}
+        .color-swatch{width:60px;height:60px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);margin-bottom:0.2rem;background-size:cover;background-position:center;}
+        .color-label{color:#FFF;font-size:0.7rem;text-align:center;font-weight:500;}
+        .color-count{color:#D4AF37;font-size:0.6rem;opacity:0.8;}
+        
+        /* Color filtering - verberg kleuren */
+        .color-item.hidden-by-wood {
+            display: none !important;
+        }
+        
+        .quantity-selector{display:flex;align-items:center;gap:1rem;margin:1.5rem 0;flex-wrap:wrap;}
+        .quantity-btn{width:40px;height:40px;background:transparent;border:1px solid rgba(212,175,55,0.3);color:#D4AF37;font-size:1.2rem;cursor:pointer;border-radius:8px;}
+        .quantity-btn:hover{background:#D4AF37;color:#0A0A0A;}
+        .quantity-input{width:60px;text-align:center;background:transparent;border:1px solid rgba(212,175,55,0.3);color:#FFF;padding:0.5rem;border-radius:8px;}
+        .action-buttons{display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;}
+        .add-to-cart-btn{flex:2;background:#D4AF37;border:2px solid #D4AF37;color:#0A0A0A;padding:1.2rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.8rem;border-radius:12px;font-family:inherit;font-size:1rem;}
+        .add-to-cart-btn:hover{background:transparent;color:#D4AF37;}
+        .buy-now-btn{flex:1;background:transparent;border:2px solid #D4AF37;color:#D4AF37;padding:1.2rem;font-weight:600;cursor:pointer;border-radius:12px;font-family:inherit;font-size:1rem;}
+        .buy-now-btn:hover{background:#D4AF37;color:#0A0A0A;}
+        .action-links{display:flex;gap:2rem;margin:1.5rem 0;padding-bottom:1.5rem;border-bottom:1px solid rgba(212,175,55,0.2);flex-wrap:wrap;}
+        .action-link{color:#AAA;text-decoration:none;display:flex;align-items:center;gap:0.5rem;}
+        .action-link:hover{color:#D4AF37;}
+        .product-meta{padding-top:0.5rem;}
+        .meta-item{display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;color:#AAA;flex-wrap:wrap;}
+        .meta-item i{color:#D4AF37;width:20px;}
+        
+        .tabs-section{max-width:1400px;margin:0 auto 4rem;padding:0 4rem;}
+        .tabs{display:flex;gap:2rem;border-bottom:1px solid rgba(212,175,55,0.2);margin-bottom:2rem;flex-wrap:wrap;}
+        .tab{padding:1rem 0;color:#AAA;cursor:pointer;position:relative;}
+        .tab:hover{color:#D4AF37;}
+        .tab.active{color:#D4AF37;}
+        .tab.active::after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:#D4AF37;}
+        .tab-content{display:none;padding:2rem 0;color:#CCC;line-height:1.8;}
+        .tab-content.active{display:block;}
+        
+        .image-text-section{display:flex;gap:2rem;margin:2rem 0;align-items:center;flex-wrap:wrap;}
+        .image-text-section .image-side{flex:1;min-width:250px;}
+        .image-text-section .image-side img{width:100%;border-radius:24px;border:2px solid #D4AF37;box-shadow:0 15px 30px rgba(0,0,0,0.7);}
+        .image-text-section .text-side{flex:1;min-width:250px;}
+        .image-text-section:first-of-type .image-side { flex: 1.5; }
+        .image-text-section:first-of-type .text-side { flex: 1; }
+        .image-text-section:last-of-type .image-side { flex: 1; }
+        .image-text-section:last-of-type .text-side { flex: 1; }
+        
+        .feature-item{display:flex;gap:1rem;margin-bottom:1rem;}
+        .feature-item i{color:#D4AF37;font-size:1.2rem;margin-top:0.2rem;}
+        .testimonial-box{background:#111;border-left:4px solid #D4AF37;padding:1.2rem;border-radius:0 12px 12px 0;margin-top:1rem;}
+        .image-badge{text-align:center;margin-top:0.8rem;}
+        .image-badge span{background:rgba(212,175,55,0.2);padding:0.3rem 1rem;border-radius:40px;border:1px solid #D4AF37;color:#D4AF37;font-size:0.8rem;}
+        
+        .chart-container-modern{background:linear-gradient(145deg, #0f0f0f 0%, #1a1a1a 100%);border-radius:32px;padding:2rem;margin:3rem 0;border:1px solid rgba(212,175,55,0.3);box-shadow:0 20px 40px rgba(0,0,0,0.8);width:100%;position:relative;}
+        .chart-wrapper{position:relative;width:100%;height:400px;}
+        #acousticChart{width:100% !important;height:100% !important;display:block;}
+        .chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;color:#D4AF37;font-size:1.5rem;flex-wrap:wrap;gap:1rem;}
+        .chart-legend{display:flex;gap:2rem;margin-top:1rem;flex-wrap:wrap;justify-content:center;}
+        .legend-item{display:flex;align-items:center;gap:0.5rem;color:#CCC;font-size:0.9rem;}
+        .legend-color{width:20px;height:3px;border-radius:2px;}
+        .legend-color.art{background:#D4AF37;}
+        .legend-color.standard{background:#FFD966;border-bottom:2px dashed #FFD966;}
+        
+        @media (max-width:1024px){.chart-wrapper{height:350px;}.color-grid{grid-template-columns:repeat(3,1fr);}}
+        @media (max-width:768px){.chart-container-modern{padding:1.5rem;}.chart-wrapper{height:300px;}.chart-header{font-size:1.3rem;flex-direction:column;text-align:center;}.color-grid{grid-template-columns:repeat(2,1fr);}}
+        @media (max-width:480px){.chart-container-modern{padding:1rem;border-radius:20px;}.chart-wrapper{height:250px;}.chart-header{font-size:1.1rem;margin-bottom:1rem;}.color-grid{grid-template-columns:1fr;}}
+        
+        .description-content{max-width:1000px;margin:0 auto;}
+        .description-content h3{color:#D4AF37;margin:2rem 0 1rem;}
+        .description-content h4{color:#D4AF37;margin:1.5rem 0 1rem;}
+        .description-content p{color:#CCC;margin-bottom:1rem;}
+        .description-content ul{margin-left:2rem;margin-bottom:1.5rem;}
+        .description-content li{margin-bottom:0.5rem;}
+        .use-cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin:2rem 0;}
+        .use-case{background:#111;border:1px solid rgba(212,175,55,0.2);padding:1.5rem;border-radius:16px;}
+        .use-case h4{color:#D4AF37;margin-bottom:0.5rem;}
+        .why-choose{background:#111;border:1px solid #D4AF37;padding:2rem;margin:2rem 0;border-radius:16px;}
+        
+        .consultation-section{max-width:1400px;margin:4rem auto;padding:0 4rem;}
+        .consultation-container{background:#111;border:1px solid rgba(212,175,55,0.2);border-radius:24px;padding:3rem;text-align:center;}
+        .consultation-title{color:#D4AF37;font-size:2rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;}
+        .consultation-subtitle{color:#AAA;font-size:1.1rem;margin-bottom:2rem;max-width:700px;margin-left:auto;margin-right:auto;}
+        .consultation-form{max-width:600px;margin:0 auto;text-align:left;}
+        .form-group{margin-bottom:1.5rem;}
+        .form-label{display:block;color:#D4AF37;margin-bottom:0.5rem;font-weight:500;}
+        .form-label .required{color:#FF4444;margin-left:0.2rem;font-size:1rem;}
+        .form-input,.form-textarea,.form-select{width:100%;padding:1rem;background:#1A1A1A;border:1px solid rgba(212,175,55,0.3);border-radius:12px;color:#FFF;font-family:'Space Grotesk',sans-serif;font-size:1rem;transition:all 0.3s;}
+        .form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:#D4AF37;box-shadow:0 0 10px rgba(212,175,55,0.3);}
+        .form-select option{background:#1A1A1A;color:#FFF;}
+        .form-textarea{min-height:120px;resize:vertical;}
+        .file-upload-area{border:2px dashed #D4AF37;border-radius:12px;padding:2rem;text-align:center;background:rgba(212,175,55,0.05);cursor:pointer;transition:all 0.3s;margin-bottom:1rem;}
+        .file-upload-area:hover{background:rgba(212,175,55,0.1);border-color:#FFD700;}
+        .file-upload-area i{font-size:2rem;color:#D4AF37;margin-bottom:0.5rem;}
+        .file-info{font-size:0.9rem;color:#AAA;margin-top:0.5rem;}
+        .selected-file{background:rgba(212,175,55,0.1);padding:0.5rem 1rem;border-radius:30px;display:inline-flex;align-items:center;gap:0.5rem;color:#D4AF37;margin-top:0.5rem;flex-wrap:wrap;}
+        .selected-file i{font-size:1rem;}
+        .remove-file{color:#FF4444;cursor:pointer;margin-left:0.5rem;}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+        .submit-btn{background:#D4AF37;border:none;color:#0A0A0A;padding:1.2rem 2rem;font-size:1.1rem;font-weight:600;border-radius:60px;cursor:pointer;width:100%;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:0.8rem;margin-top:1rem;font-family:inherit;}
+        .submit-btn:hover{background:transparent;border:2px solid #D4AF37;color:#D4AF37;transform:translateY(-2px);box-shadow:0 5px 15px rgba(212,175,55,0.3);}
+        .submit-btn:disabled{opacity:0.5;cursor:not-allowed;}
+        .form-message{padding:1rem;border-radius:12px;margin-top:1rem;display:none;}
+        .form-message.success{background:rgba(0,255,0,0.1);border:1px solid #00FF00;color:#00FF00;display:block;}
+        .form-message.error{background:rgba(255,0,0,0.1);border:1px solid #FF4444;color:#FF4444;display:block;}
+        
+        .cross-sell{max-width:1400px;margin:4rem auto;padding:0 4rem;}
+        .cross-sell h2{color:#D4AF37;font-size:2rem;margin-bottom:2rem;text-align:center;}
+        .cross-sell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;}
+        .suggested-product{background:#111;border:1px solid rgba(212,175,55,0.2);border-radius:24px;padding:2rem 1.5rem;text-align:center;transition:all 0.3s ease;cursor:pointer;text-decoration:none;color:#FFF;display:flex;flex-direction:column;height:100%;min-height:480px;box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+        .suggested-product:hover{transform:translateY(-10px);border-color:#D4AF37;box-shadow:0 20px 40px rgba(212,175,55,0.2);background:#1A1A1A;}
+        .suggested-product img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;margin-bottom:1.5rem;border:1px solid rgba(212,175,55,0.2);transition:transform 0.3s;}
+        .suggested-product:hover img{transform:scale(1.02);}
+        .suggested-product h4{font-size:1.4rem;margin-bottom:0.75rem;color:#D4AF37;line-height:1.3;}
+        .suggested-product p{color:#AAA;font-size:0.95rem;margin-bottom:1rem;line-height:1.5;flex-grow:1;}
+        .suggested-product .price{font-size:1.8rem;font-weight:700;color:#D4AF37;margin:1rem 0 1.5rem;}
+        .add-both-btn{background:transparent;border:2px solid #D4AF37;color:#D4AF37;padding:1rem 1.5rem;width:100%;border-radius:60px;font-weight:600;font-size:1rem;cursor:pointer;transition:all 0.3s;margin-top:auto;font-family:inherit;}
+        .add-both-btn:hover{background:#D4AF37;color:#0A0A0A;}
+        
+        .info-table tr{border-bottom:1px solid rgba(212,175,55,0.2);}
+        .info-table td{padding:1rem 0;}
+        .info-table td:first-child{font-weight:600;color:#D4AF37;width:200px;}
+        
+        footer{background:#050505;padding:4rem 4rem 2rem;border-top:1px solid rgba(212,175,55,0.1);margin-top:4rem;}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:4rem;margin-bottom:4rem;}
+        .footer-about p{color:#AAA;margin:1rem 0;}
+        .footer-links h4{color:#D4AF37;margin-bottom:1.5rem;}
+        .footer-links a{display:block;color:#AAA;text-decoration:none;margin-bottom:0.8rem;transition:color 0.3s;}
+        .footer-links a:hover{color:#D4AF37;}
+        .social-links{display:flex;gap:1rem;margin-top:1.5rem;}
+        .social-links a{width:40px;height:40px;border:1px solid rgba(212,175,55,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#AAA;transition:all 0.3s;text-decoration:none;}
+        .social-links a:hover{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37;}
+        .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(212,175,55,0.1);color:#666;}
+        .footer-bottom a{color:#D4AF37;text-decoration:none;}
+        
+        .floating-cta{position:fixed;bottom:2rem;right:2rem;z-index:99;}
+        .floating-phone{background:#D4AF37;color:#0A0A0A;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform 0.3s;box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+        .floating-phone:hover{transform:scale(1.1);background:#c4a02e;}
+        
+        @media (max-width:1024px){
+            .product-detail{grid-template-columns:1fr;}
+            .cross-sell-grid{grid-template-columns:repeat(2,1fr);}
+            .form-row{grid-template-columns:1fr;}
+            .nav-links{display:flex;}
+            .hamburger{display:none;}
+            .footer-grid{grid-template-columns:1fr 1fr;}
+            .suggested-product{min-height:440px;}
+        }
+        @media (max-width:768px){
+            nav{padding:1rem 2rem;}
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            .breadcrumb{padding:5rem 2rem 1rem 2rem;}
+            .product-detail{padding:0 2rem;}
+            .tabs-section{padding:0 2rem;}
+            .consultation-section{padding:0 2rem;}
+            .cross-sell{padding:0 2rem;}
+            .cross-sell-grid{grid-template-columns:1fr;}
+            .use-cases-grid{grid-template-columns:1fr;}
+            .key-features{grid-template-columns:1fr;}
+            .action-links{gap:1rem;justify-content:center;}
+            .floating-cta{bottom:1rem;right:1rem;}
+            .floating-phone{width:50px;height:50px;font-size:1.2rem;}
+            .footer-grid{grid-template-columns:1fr;gap:2rem;}
+            .image-text-section:first-of-type .image-side,
+            .image-text-section:first-of-type .text-side,
+            .image-text-section:last-of-type .image-side,
+            .image-text-section:last-of-type .text-side { flex: 1; }
+            .suggested-product{min-height:auto;padding:1.5rem;}
+        }
+        @media (max-width:480px){
+            .logo-text{font-size:1.2rem;}
+            .logo-img{height:30px;}
+            .product-rating{flex-direction:column;align-items:flex-start;}
+            .price-container{flex-direction:column;align-items:flex-start;}
+            .action-buttons{flex-direction:column;}
+            .add-to-cart-btn,.buy-now-btn{width:100%;}
+            .quantity-selector{justify-content:center;}
+            .tabs{gap:1rem;justify-content:center;}
+            .tab{padding:0.5rem 0;}
+            .wood-options{justify-content:center;}
+            .explanation-grid{grid-template-columns:1fr;}
+            .suggested-product{padding:1.2rem;}
+            .suggested-product h4{font-size:1.2rem;}
+            .suggested-product .price{font-size:1.5rem;}
+        }
+    </style>
+</head>
+<body>
+    <div class="side-panel-overlay" id="sidePanelOverlay"></div>
+    
+    <div class="side-panel" id="sidePanel">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products" class="active">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <nav>
+        <a href="/Home" class="logo-container">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products" class="active">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon"><a href="/Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="navCartCount">0</span></a></div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+    
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="/Home">Home</a><i class="fas fa-chevron-right"></i>
+            <a href="/Products">Products</a><i class="fas fa-chevron-right"></i>
+            <span>Art Panels</span>
+        </div>
+    </div>
+    
+    <section class="product-detail">
+        <div class="product-gallery">
+            <div class="slider-main">
+                <img loading="lazy" id="mainImage" src="./images/Art.webp" alt="Art Panel" width="800" height="800" onerror="this.src='https://via.placeholder.com/800x800?text=Art+Panel'">
+                <div class="slider-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></div>
+                <div class="slider-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></div>
+            </div>
+            <div class="slider-thumbnails" id="thumbContainer">
+                <img loading="lazy" src="./images/artpaneel1.webp" class="thumb active" width="80" height="80" onerror="this.src='https://via.placeholder.com/150x150?text=Design+1'">
+                <img loading="lazy" src="./images/ArtPan11.webp" class="thumb" width="80" height="80" onerror="this.src='https://via.placeholder.com/150x150?text=Design+4'">
+                <img loading="lazy" src="./images/Evolver.webp" class="thumb" width="80" height="80" onerror="this.src='https://via.placeholder.com/150x150?text=Design+3'">
+                <img loading="lazy" src="./images/ArtPan22.webp" class="thumb" width="80" height="80" onerror="this.src='https://via.placeholder.com/150x150?text=Design+2'">
+            </div>
+        </div>
+        
+        <div class="product-info">
+            <div class="product-category">ART PANELS • CUSTOM PRINT</div>
+            <h1>Art Panels</h1>
+            <div class="product-rating"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><span class="rating-text">5.00 out of 5 (1 customer review)</span></div>
+            <div class="price-container"><span class="current-price">€69,99</span><span class="old-price">€99,00</span><span class="discount-badge">-29%</span></div>
+            <p class="product-description">Decorate and improve your acoustics with Art Panels. Choose from stunning designs or customize with your own artwork for a unique, functional addition to any space.</p>
+            <div class="sales-counter"><i class="fas fa-fire"></i> 19 Items sold in last 15 minutes</div>
+          
+            <div class="options-title"><i class="fas fa-tree"></i> Wood Color</div>
+            <div class="wood-options">
+                <div class="wood-option active" data-wood="chocolate">
+                    <img loading="lazy" src="./images/chocolate.webp" alt="Chocolate wood" width="70" height="70" onerror="this.src='https://via.placeholder.com/70x70?text=Chocolate'">
+                    <span>Chocolate</span>
+                </div>
+                <div class="wood-option" data-wood="havana">
+                    <img loading="lazy" src="./images/havana.webp" alt="Havana wood" width="70" height="70" onerror="this.src='https://via.placeholder.com/70x70?text=Havana'">
+                    <span>Havana</span>
+                </div>
+            </div>
+            
+            <!-- Color Options - ALLEEN GESPECIFICEERDE KLEUREN (geen "all" kleuren) -->
+            <div class="options-title"><i class="fas fa-palette"></i> Filter By Color</div>
+            <div class="color-grid" id="colorGrid">
+                <!-- CHOCOLATE groep -->
+                <div class="color-item active" data-color="anthracite" data-wood-group="chocolate">
+                    <div class="color-swatch" style="background-image: url('./images/anthracite.jpg'); background-size: cover;"></div>
+                    <span class="color-label">Anthracite</span>
+                    <span class="color-count">(4)</span>
+                </div>
+                <div class="color-item" data-color="dark-blue" data-wood-group="chocolate">
+                    <div class="color-swatch" style="background-image: url('./images/Dark blue.webp'); background-size: cover;"></div>
+                    <span class="color-label">Dark Blue</span>
+                    <span class="color-count">(4)</span>
+                </div>
+                <div class="color-item" data-color="fig" data-wood-group="chocolate">
+                    <div class="color-swatch" style="background-image: url('./images/Fig.webp'); background-size: cover;"></div>
+                    <span class="color-label">Fig</span>
+                    <span class="color-count">(4)</span>
+                </div>
+                <div class="color-item" data-color="wine" data-wood-group="chocolate">
+                    <div class="color-swatch" style="background-image: url('./images/wine.webp'); background-size: cover;"></div>
+                    <span class="color-label">Wine</span>
+                    <span class="color-count">(4)</span>
+                </div>
+                
+                <!-- HAVANA groep -->
+                <div class="color-item" data-color="artichoke" data-wood-group="havana">
+                    <div class="color-swatch" style="background-image: url('./images/artichoke.webp'); background-size: cover;"></div>
+                    <span class="color-label">Artichoke</span>
+                    <span class="color-count">(4)</span>
+                </div>
+                <div class="color-item" data-color="graphite-grey" data-wood-group="havana">
+                    <div class="color-swatch" style="background-image: url('./images/Graphite Grey.webp'); background-size: cover;"></div>
+                    <span class="color-label">Graphite Grey</span>
+                    <span class="color-count">(4)</span>
+                </div>
+                <div class="color-item" data-color="indigo" data-wood-group="havana">
+                    <div class="color-swatch" style="background-image: url('./images/indigo.webp'); background-size: cover;"></div>
+                    <span class="color-label">Indigo</span>
+                    <span class="color-count">(4)</span>
+                </div>
+                <div class="color-item" data-color="olive" data-wood-group="havana">
+                    <div class="color-swatch" style="background-image: url('./images/Olive.webp'); background-size: cover;"></div>
+                    <span class="color-label">Olive</span>
+                    <span class="color-count">(4)</span>
+                </div>
+            </div>
+            
+            <div class="key-features">
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>Acoustics + design</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>Custom print options</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>Improved speech clarity</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>No glass wool</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>For home & business</span></div>
+                <div class="key-feature"><i class="fas fa-check-circle"></i><span>Class A fire rated</span></div>
+            </div>
+            
+            <div class="abfuser-explanation">
+                <h4>What makes Art Panels different?</h4>
+                <div class="explanation-grid">
+                    <div class="explanation-item"><strong>Real acoustic performance</strong><p>Not just decorative - absorbs sound effectively.</p></div>
+                    <div class="explanation-item"><strong>Custom printing</strong><p>Your artwork, logo or photo printed directly.</p></div>
+                </div>
+            </div>
+            
+            <div class="quantity-selector"><span>Art Panels quantity</span><button class="quantity-btn" id="decreaseQty">-</button><input type="text" class="quantity-input" id="quantity" value="1" readonly><button class="quantity-btn" id="increaseQty">+</button></div>
+            <div class="action-buttons">
+                <button class="add-to-cart-btn" id="addToCartBtn"><i class="fas fa-shopping-cart"></i> Add to cart</button>
+                <button class="buy-now-btn" id="buyNowBtn">Buy now</button>
+            </div>
+            
+            <div class="action-links">
+                <a href="#" class="action-link"><i class="fas fa-balance-scale"></i> Add to compare</a>
+                <a href="#" class="action-link"><i class="far fa-heart"></i> Add to wishlist</a>
+            </div>
+            
+            <div class="product-meta">
+                <div class="meta-item"><i class="fas fa-barcode"></i><span>SKU: ART-24</span></div>
+                <div class="meta-item"><i class="fas fa-folder"></i><span>Categories: Art Panels, For home, Hospitality, Meeting rooms and waiting areas, Podcast and working from home</span></div>
+                <div class="meta-item"><i class="fas fa-share-alt"></i><span>Share:</span> <i class="fab fa-facebook"></i> <i class="fab fa-twitter"></i> <i class="fab fa-linkedin"></i></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="tabs-section">
+        <div class="tabs"><div class="tab active" data-tab="description">Description</div><div class="tab" data-tab="additional">Additional information</div><div class="tab" data-tab="reviews">Reviews (1)</div></div>
+        
+        <div class="tab-content active" id="description">
+            <div class="description-content">
+                <h3>Acoustic Art Panels</h3>
+                <h4 style="color:#D4AF37;">Custom Printed Sound Absorbers for Stylish Interiors</h4>
+                <p>Acoustific Acoustic Art Panels combine high‑performance sound absorption with custom printed designs. You get the acoustic comfort of professional panels and the look of premium wall art. Perfect for offices, meeting rooms, restaurants, studios and living rooms where you want to reduce echo without sacrificing style.</p>
+                
+                <div class="image-text-section">
+                    <div class="image-side">
+                        <img loading="lazy" src="./images/artpanelroom.webp" alt="Custom printed acoustic panel" width="600" height="500" onerror="this.src='https://via.placeholder.com/600x500?text=Custom+Print'">
+                        <div class="image-badge"><span><i class="fas fa-print"></i> Custom printing</span></div>
+                    </div>
+                    <div class="text-side">
+                        <h4 style="color: #D4AF37; margin-bottom: 1rem; font-size: 1.5rem;">Your Artwork, Printed on Acoustic Panels</h4>
+                        <div class="feature-item"><i class="fas fa-check-circle" style="color: #D4AF37;"></i><div><strong style="color: #D4AF37;">High-resolution UV printing</strong><p style="color: #CCC; margin: 0;">Vibrant colors that won't fade over time, even in direct sunlight.</p></div></div>
+                        <div class="feature-item"><i class="fas fa-check-circle" style="color: #D4AF37;"></i><div><strong style="color: #D4AF37;">Any design you want</strong><p style="color: #CCC; margin: 0;">Upload your logo, artwork, photography, or choose from our collection.</p></div></div>
+                        <div class="feature-item"><i class="fas fa-check-circle" style="color: #D4AF37;"></i><div><strong style="color: #D4AF37;">Acoustically transparent</strong><p style="color: #CCC; margin: 0;">The print layer lets sound pass through to the absorber behind it.</p></div></div>
+                        <div class="testimonial-box"><p style="color: #D4AF37; margin: 0; font-style: italic;">"We printed our company logo on these panels. They look professional and the office acoustics improved dramatically."</p><p style="color: #AAA; margin-top: 0.5rem;">— Any Style For Any Creativity</p></div>
+                    </div>
+                </div>
+                
+                <div class="image-text-section" style="margin: 3rem 0;">
+                    <div class="image-side">
+                        <img loading="lazy" src="./images/artpaneel2.webp" alt="Art panel in restaurant interior" width="500" height="500" onerror="this.src='https://via.placeholder.com/500x500?text=Art+Panel+Interior'">
+                        <div class="image-badge"><span><i class="fas fa-building"></i> Commercial & residential</span></div>
+                    </div>
+                    <div class="text-side">
+                        <h4 style="color: #D4AF37; margin-bottom: 1rem; font-size: 1.5rem;">Perfect for Any Space</h4>
+                        <div class="feature-item"><i class="fas fa-check-circle" style="color: #D4AF37;"></i><div><strong style="color: #D4AF37;">Offices & meeting rooms</strong><p style="color: #CCC; margin: 0;">Add brand identity while improving speech intelligibility.</p></div></div>
+                        <div class="feature-item"><i class="fas fa-check-circle" style="color: #D4AF37;"></i><div><strong style="color: #D4AF37;">Restaurants & hotels</strong><p style="color: #CCC; margin: 0;">Create atmosphere and reduce noise levels for better guest experience.</p></div></div>
+                        <div class="feature-item"><i class="fas fa-check-circle" style="color: #D4AF37;"></i><div><strong style="color: #D4AF37;">Home studios & living rooms</strong><p style="color: #CCC; margin: 0;">Control reflections while displaying your favorite artwork.</p></div></div>
+                        <div class="testimonial-box"><p style="color: #D4AF37; margin: 0; font-style: italic;">"These panels are a game-changer. Beautiful artwork AND better acoustics. Our restaurant guests love the atmosphere."</p><p style="color: #AAA; margin-top: 0.5rem;">— Any Design Pattern</p></div>
+                    </div>
+                </div>
+                
+                <h3>Key benefits</h3>
+                <ul>
+                    <li><strong>Acoustics + design in one panel:</strong> Absorbs disturbing reflections while adding visual impact to your wall.</li>
+                    <li><strong>Custom print options:</strong> Print your logo, branding, artwork or photos directly onto the acoustic surface.</li>
+                    <li><strong>Improved speech clarity:</strong> Reduces echo so conversations, calls and presentations sound clear and relaxed.</li>
+                    <li><strong>Ideal for business and home:</strong> Great for offices, restaurants, hotels, studios, home cinemas and home offices.</li>
+                    <li><strong>Safe, durable materials:</strong> Acoustic core without glass wool, combined with high‑quality print that doesn't block sound.</li>
+                </ul>
+                
+                <h3>What makes Acoustific Art Panels different?</h3>
+                <p>Our Art Panels are built from real acoustic material, not just decorative canvases. The printed layer is designed to let sound pass through to the absorber behind it, so you keep both the visual quality and the acoustic performance. This makes them ideal when you need:</p>
+                <ul>
+                    <li>Better acoustics, but don't like the look of plain panels</li>
+                    <li>Branding or artwork integrated into your acoustic treatment</li>
+                    <li>A solution that fits interior design concepts from architects and designers</li>
+                </ul>
+                
+                <h3>Where to use Acoustic Art Panels</h3>
+                <div class="use-cases-grid">
+                    <div class="use-case"><h4>Offices & meeting rooms</h4><p>Add your brand identity to the walls while improving speech intelligibility.</p></div>
+                    <div class="use-case"><h4>Restaurants, cafés & hotels</h4><p>Reduce noise levels and create a pleasant atmosphere with art that matches your concept.</p></div>
+                    <div class="use-case"><h4>Studios & podcast rooms</h4><p>Control reflections and make your space look great on camera.</p></div>
+                    <div class="use-case"><h4>Home cinemas & living rooms</h4><p>Better sound and stylish prints that fit your interior.</p></div>
+                </div>
+                
+                <div class="chart-container-modern">
+                    <div class="chart-header">
+                        <span><i class="fas fa-chart-line"></i> Acoustic Performance</span>
+                        <span>Absorption coefficients</span>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="acousticChart"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item"><div class="legend-color art"></div><span>Art Panel (24mm)</span></div>
+                        <div class="legend-item"><div class="legend-color standard"></div><span>Standard panel</span></div>
+                    </div>
+                    <p style="text-align:center; margin-top:1rem; color:#D4AF37; font-size:0.9rem;">* Test results according to EN ISO 354</p>
+                </div>
+                
+                <h3>Acoustic performance</h3>
+                <p>Acoustic Art Panels are designed to absorb mid and high frequencies – the range where echo and harsh reflections are most annoying. In many rooms, just a few well‑placed panels can:</p>
+                <ul>
+                    <li>Lower reverberation time</li>
+                    <li>Make speech more intelligible</li>
+                    <li>Reduce fatigue from long meetings or busy environments</li>
+                </ul>
+                <p>If you don't have artwork yet, we can advise on suitable images and layouts for your space.</p>
+                <p>Art Panels are supplied with mounting options for easy wall installation. They are lightweight and can be mounted in most spaces without special construction work. Installation service in the Netherlands and Belgium is available on request.</p>
+                
+                <div class="why-choose">
+                    <h4>Why choose Acoustific Acoustic Art Panels?</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Real acoustic performance with high‑quality printing</li>
+                        <li><i class="fas fa-check-circle"></i> Safe materials and durable construction</li>
+                        <li><i class="fas fa-check-circle"></i> Suitable for both commercial and residential projects</li>
+                        <li><i class="fas fa-check-circle"></i> Fast delivery and personal advice on layout and design</li>
+                    </ul>
+                </div>
+                
+                <p style="color:#D4AF37; font-size:1.2rem; text-align:center;">Turn your walls into functional art with Acoustific Acoustic Art Panels – where beautiful design and comfortable acoustics meet.</p>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="additional">
+            <table class="info-table" style="width:100%; border-collapse:collapse;">
+                <tr><td style="padding:1rem 0;"><strong>Product Type</strong>\(<td style="padding:1rem 0;">Acoustic Art Panel (Custom Printed)</div>\)</tr>
+                <tr><td style="padding:1rem 0;"><strong>Material</strong>\(<td style="padding:1rem 0;">High-density PET with Envizol technology (no glass wool)</div>\)</tr>
+                <tr><td style="padding:1rem 0;"><strong>Dimensions</strong>\(<td style="padding:1rem 0;">600 x 600 x 24 mm (custom sizes available)</div>\)</tr>
+                <tr><td style="padding:1rem 0;"><strong>Weight</strong>\(<td style="padding:1rem 0;">2.1 kg per panel</div>\)</tr>
+                <tr><td style="padding:1rem 0;"><strong>Wood finishes</strong>\(<td style="padding:1rem 0;">Chocolate, Havana</div>\)</tr>
+                <tr><td style="padding:1rem 0;"><strong>Color options</strong>\(<td style="padding:1rem 0;">Chocolate: Anthracite, Dark Blue, Fig, Wine / Havana: Artichoke, Graphite Grey, Indigo, Olive</div>\)</tr>
+                <tr><td style="padding:1rem 0;"><strong>Fire rating</strong>\(<td style="padding:1rem 0;">Class A (EN 13501-1)</div>\)</tr>
+                <tr><td style="padding:1rem 0;"><strong>Mounting</strong>\(<td style="padding:1rem 0;">Included hardware for wall mounting</div>\)</tr>
+            8d>
+        </div>
+        
+        <div class="tab-content" id="reviews">
+            <div class="reviews-summary" style="margin-bottom:2rem;">
+                <div class="average-rating" style="text-align:center;">
+                    <div class="average-number" style="font-size:3rem; color:#D4AF37;">5.0</div>
+                    <div class="stars" style="margin:0.5rem 0;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <div>Based on 1 review</div>
+                </div>
+            </div>
+            <div class="review-card" style="background:#111; border:1px solid rgba(212,175,55,0.2); border-radius:16px; padding:1.5rem;">
+                <div class="review-stars" style="color:#D4AF37; margin-bottom:0.5rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text" style="color:#CCC; margin-bottom:1rem;">"Excellent! The printed design looks amazing and the room acoustics improved significantly. Perfect for my home office."</p>
+                <div class="review-author" style="color:#D4AF37; font-weight:600;">Anna de Wit</div>
+                <div class="review-source" style="color:#AAA; font-size:0.9rem;">Interior Designer</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="consultation-section">
+        <div class="consultation-container">
+            <div class="consultation-title"><i class="fas fa-paint-brush"></i><span>Custom Art Panel Consultation</span></div>
+            <div class="consultation-subtitle">Upload your artwork or describe your vision. Our design team will help you create the perfect acoustic art panels for your space.</div>
+            <form class="consultation-form" id="consultationForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group"><label class="form-label" for="firstName">First Name <span class="required">*</span></label><input type="text" class="form-input" id="firstName" name="firstName" required placeholder="John"></div>
+                    <div class="form-group"><label class="form-label" for="lastName">Last Name <span class="required">*</span></label><input type="text" class="form-input" id="lastName" name="lastName" required placeholder="Doe"></div>
+                </div>
+                <div class="form-group"><label class="form-label" for="email">Email Address <span class="required">*</span></label><input type="email" class="form-input" id="email" name="email" required placeholder="john.doe@example.com"></div>
+                <div class="form-group"><label class="form-label" for="phone">Phone Number <span class="required">*</span></label><input type="tel" class="form-input" id="phone" name="phone" required placeholder="+31 6 12345678"></div>
+                <div class="form-group"><label class="form-label" for="projectType">Project Type <span class="required">*</span></label><select class="form-input" id="projectType" name="projectType" required><option value="" disabled selected>Select your project type</option><option value="office">Office / Corporate</option><option value="hospitality">Restaurant / Hotel</option><option value="studio">Studio / Podcast</option><option value="home">Home / Personal</option><option value="other">Other</option></select></div>
+                <div class="form-group"><label class="form-label" for="message">Project Details <span class="required">*</span></label><textarea class="form-textarea" id="message" name="message" required placeholder="Describe your design ideas, preferred colors, panel quantities, and any specific requirements..."></textarea></div>
+                <div class="form-group">
+                    <label class="form-label">Upload artwork <span class="required">*</span></label>
+                    <div class="file-upload-area" id="fileUploadArea"><i class="fas fa-cloud-upload-alt"></i><p>Click or drag to upload your artwork</p><p class="file-info">JPG, PNG, PDF, AI • Max 10MB (required)</p><input type="file" id="artworkFile" accept="image/*,.pdf,.ai" required style="display:none;"></div>
+                    <div id="fileInfo" style="display: none;"></div>
+                </div>
+                <div class="form-group"><div style="display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0;"><input type="checkbox" id="privacyConsent" name="privacyConsent" required style="width: 20px; height: 20px; accent-color: #D4AF37;"><label for="privacyConsent" style="color: #AAA; font-size: 0.9rem;">I agree to the <a href="/privacy" style="color: #D4AF37;">privacy policy</a> and consent to being contacted about my project <span class="required">*</span></label></div></div>
+                <div class="form-group"><button type="submit" class="submit-btn" id="submitBtn"><i class="fas fa-paper-plane"></i> Request Art Panel Consultation</button></div>
+                <div id="formMessage" class="form-message"></div>
+                <p style="color:#AAA; font-size:0.8rem; text-align:center; margin-top:1rem;"><i class="fas fa-lock"></i> Fields marked with <span class="required">*</span> are required</p>
+            </form>
+        </div>
+    </section>
+    
+    <section class="cross-sell">
+        <h2>Complete your <span style="color:#D4AF37;">acoustic setup</span></h2>
+        <div class="cross-sell-grid">
+            <a href="/abfusers" class="suggested-product" style="text-decoration: none;">
+                <img loading="lazy" src="./images/Artboard-1-copy-8-1200x1372.webp" alt="Abfuser" width="300" height="300" onerror="this.src='https://via.placeholder.com/300x300?text=Abfuser'">
+                <h4>Acoustific Abfusers</h4>
+                <p>Absorption + diffusion hybrid panel for balanced sound control.</p>
+                <div class="price">€84,00</div>
+                <button class="add-both-btn" onclick="event.stopPropagation(); addCrossSellToCart('Acoustific Abfusers', 84, 'Abfusers'); return false;"><i class="fas fa-cart-plus"></i> Add to cart</button>
+            </a>
+            <a href="/s20-bass-trap" class="suggested-product" style="text-decoration: none;">
+                <img loading="lazy" src="./images/BassTraps.webp" alt="Bass trap" width="300" height="300" onerror="this.src='https://via.placeholder.com/300x300?text=Bass+Trap'">
+                <h4>S20 Bass Trap</h4>
+                <p>Low frequency control • Corner solution for deep bass absorption.</p>
+                <div class="price">€182,00</div>
+                <button class="add-both-btn" onclick="event.stopPropagation(); addCrossSellToCart('S20 Bass Trap', 182, 'Bass Traps'); return false;"><i class="fas fa-cart-plus"></i> Add to cart</button>
+            </a>
+            <a href="/ceiling-panels" class="suggested-product" style="text-decoration: none;">
+                <img loading="lazy" src="./images/Ceiling.webp" alt="Ceiling panel" width="300" height="300" onerror="this.src='https://via.placeholder.com/300x300?text=Ceiling'">
+                <h4>Cloud Ceiling Panels</h4>
+                <p>600x600mm • Suspension system for overhead sound absorption.</p>
+                <div class="price">€24,50</div>
+                <button class="add-both-btn" onclick="event.stopPropagation(); addCrossSellToCart('Cloud Ceiling Panels', 24.5, 'Ceiling Panels'); return false;"><i class="fas fa-cart-plus"></i> Add to cart</button>
+            </a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about"><h3 style="color: #D4AF37;">ACOUSTIFIC</h3><p>Science-based acoustic solutions. Designed in the Netherlands, tested according to European standards.</p><p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p></div>
+            <div class="footer-links"><h4>Products</h4><a href="/Products">Absorption Panels</a><a href="/artpanels">Art Panels</a><a href="/abfusers">Abfusers</a><a href="/s20-bass-trap">Bass Traps</a><a href="/ceiling-panels">Ceiling Panels</a></div>
+            <div class="footer-links"><h4>Company</h4><a href="/About-us">About Us</a><a href="/Contact">Contact</a><a href="/Collaborate">Collaborate</a></div>
+            <div class="footer-contact"><h4>Contact</h4><p>Nederhof 3Q, Berlicum</p><p>+31 73 3690489</p><p>info@acoustific.com</p><div class="social-links"><a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></div></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Acoustific. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p></div>
+    </footer>
+    
+    <div class="floating-cta"><a href="tel:+31733690489" class="floating-phone" aria-label="Call Acoustific"><i class="fas fa-phone"></i></a></div>
+    
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Product","name":"Acoustic Art Panel","description":"Custom printed acoustic art panels that combine sound absorption with stunning visuals.","sku":"ART-24","brand":{"@type":"Brand","name":"Acoustific"},"offers":{"@type":"Offer","price":"69.99","priceCurrency":"EUR","availability":"https://schema.org/InStock"}}
+    </script>
+    
+    <script>
+        let currentWood = 'Chocolate';
+        let currentColor = 'Anthracite';
+        
+        function getSelectedOptions() {
+            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+            return { quantity: quantity, wood: currentWood, color: currentColor };
+        }
+        
+        function addArtPanelToCart() {
+            try {
+                const options = getSelectedOptions();
+                const product = {
+                    id: 'art-panel-24-' + Date.now(),
+                    name: 'Acoustic Art Panel',
+                    category: 'Art Panels',
+                    price: 69.99,
+                    quantity: options.quantity,
+                    color: options.color,
+                    wood: options.wood,
+                    size: '600x600x24mm',
+                    sku: 'ART-24',
+                    cartItemId: Date.now() + '-' + Math.random().toString(36).substr(2, 9)
+                };
+                let cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                cart.push(product);
+                localStorage.setItem('acoustificCart', JSON.stringify(cart));
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+                const addBtn = document.getElementById('addToCartBtn');
+                if (addBtn) {
+                    const originalText = addBtn.innerHTML;
+                    addBtn.innerHTML = '<i class="fas fa-check"></i> Added!';
+                    setTimeout(() => { addBtn.innerHTML = originalText; }, 2000);
+                }
+                return true;
+            } catch(e) { alert('Could not add item to cart.'); return false; }
+        }
+        
+        function buyArtPanelNow() { if (addArtPanelToCart()) setTimeout(() => { window.location.href = '/Cart'; }, 500); }
+        
+        window.addCrossSellToCart = function(productName, price, category) {
+            try {
+                const product = {
+                    id: productName.toLowerCase().replace(/\s+/g, '-') + '-' + Date.now(),
+                    name: productName,
+                    category: category,
+                    price: price,
+                    quantity: 1,
+                    cartItemId: Date.now() + '-' + Math.random().toString(36).substr(2, 9)
+                };
+                let cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                cart.push(product);
+                localStorage.setItem('acoustificCart', JSON.stringify(cart));
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+                return true;
+            } catch(e) { return false; }
+        };
+        
+        // Wood finish filtering for colors
+        function updateColorOptionsByWood(selectedWoodText) {
+            const allColorItems = document.querySelectorAll('.color-item');
+            let firstVisibleColor = null;
+            
+            allColorItems.forEach(item => {
+                const woodGroup = item.getAttribute('data-wood-group');
+                
+                if (selectedWoodText === 'Chocolate') {
+                    const isVisible = (woodGroup === 'chocolate');
+                    if (isVisible) {
+                        item.classList.remove('hidden-by-wood');
+                        if (!firstVisibleColor) firstVisibleColor = item;
+                    } else {
+                        item.classList.add('hidden-by-wood');
+                        item.classList.remove('active');
+                    }
+                } 
+                else if (selectedWoodText === 'Havana') {
+                    const isVisible = (woodGroup === 'havana');
+                    if (isVisible) {
+                        item.classList.remove('hidden-by-wood');
+                        if (!firstVisibleColor) firstVisibleColor = item;
+                    } else {
+                        item.classList.add('hidden-by-wood');
+                        item.classList.remove('active');
+                    }
+                }
+            });
+            
+            const hasActiveColor = Array.from(allColorItems).some(item => item.classList.contains('active') && !item.classList.contains('hidden-by-wood'));
+            if (!hasActiveColor && firstVisibleColor) {
+                firstVisibleColor.classList.add('active');
+                const colorLabel = firstVisibleColor.querySelector('.color-label');
+                if (colorLabel) currentColor = colorLabel.textContent;
+            }
+        }
+        
+        document.getElementById('addToCartBtn')?.addEventListener('click', addArtPanelToCart);
+        document.getElementById('buyNowBtn')?.addEventListener('click', buyArtPanelNow);
+        
+        const hamburger = document.getElementById('hamburger');
+        const sidePanel = document.getElementById('sidePanel');
+        const overlay = document.getElementById('sidePanelOverlay');
+        function toggleMenu() { hamburger.classList.toggle('active'); sidePanel.classList.toggle('active'); overlay.classList.toggle('active'); document.body.classList.toggle('menu-open'); }
+        function closeMenu() { hamburger.classList.remove('active'); sidePanel.classList.remove('active'); overlay.classList.remove('active'); document.body.classList.remove('menu-open'); }
+        if (hamburger) hamburger.addEventListener('click', toggleMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+        document.querySelectorAll('.side-panel-links a').forEach(link => link.addEventListener('click', closeMenu));
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+            } catch(e) {}
+            
+            document.querySelectorAll('.wood-option').forEach(wood => {
+                wood.addEventListener('click', function() {
+                    document.querySelectorAll('.wood-option').forEach(w => w.classList.remove('active'));
+                    this.classList.add('active');
+                    const woodSpan = this.querySelector('span');
+                    if (woodSpan) {
+                        currentWood = woodSpan.textContent;
+                        updateColorOptionsByWood(currentWood);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.color-item').forEach(color => {
+                color.addEventListener('click', function() {
+                    document.querySelectorAll('.color-item').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    const colorLabel = this.querySelector('.color-label');
+                    if (colorLabel) currentColor = colorLabel.textContent;
+                });
+            });
+            
+            // Initial filtering
+            const defaultWoodText = document.querySelector('.wood-option.active span')?.textContent || 'Chocolate';
+            updateColorOptionsByWood(defaultWoodText);
+        });
+    </script>
+    
+    <script type="module">
+        const ctx = document.getElementById('acousticChart')?.getContext('2d');
+        if(ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['125', '250', '500', '1000', '2000', '4000'],
+                    datasets: [{ label: 'Art Panel (24mm)', data: [0.12, 0.25, 0.62, 0.91, 0.97, 0.88], borderColor: '#D4AF37', borderWidth: 3, tension: 0.2, pointBackgroundColor: '#D4AF37' }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 1.0 } }, plugins: { legend: { display: false } } }
+            });
+        }
+        
+        const mainImg = document.getElementById('mainImage'); 
+        const thumbs = document.querySelectorAll('.thumb'); 
+        const prev=document.getElementById('prevBtn'); 
+        const next=document.getElementById('nextBtn');
+        if(thumbs.length && mainImg) { 
+            let ci=0; const s=Array.from(thumbs).map(t=>t.src); 
+            function u(i){ if(s[i]) { mainImg.src=s[i]; thumbs.forEach((t,idx)=>t.classList.toggle('active',idx===i)); ci=i; } } 
+            thumbs.forEach((t,i)=>t.addEventListener('click',()=>u(i))); 
+            if(prev) prev.addEventListener('click',()=>{ u((ci-1+s.length)%s.length); }); 
+            if(next) next.addEventListener('click',()=>{ u((ci+1)%s.length); }); 
+        }
+        
+        document.querySelectorAll('.tab').forEach(t=>{ t.addEventListener('click',()=>{ document.querySelectorAll('.tab').forEach(tab=>tab.classList.remove('active')); t.classList.add('active'); document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active')); document.getElementById(t.dataset.tab).classList.add('active'); }); });
+        
+        const decBtn = document.getElementById('decreaseQty');
+        const incBtn = document.getElementById('increaseQty');
+        const qtyInput = document.getElementById('quantity');
+        if(decBtn && incBtn && qtyInput) {
+            decBtn.addEventListener('click',()=>{ let q=parseInt(qtyInput.value); if(q>1) qtyInput.value=q-1; });
+            incBtn.addEventListener('click',()=>{ let q=parseInt(qtyInput.value); qtyInput.value=q+1; });
+        }
+    </script>
+    
+    <script>
+    (function() {
+        const form = document.getElementById('consultationForm');
+        if (!form) return;
+        
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('artworkFile');
+        const fileInfo = document.getElementById('fileInfo');
+        let selectedFile = null;
+        
+        if (fileUploadArea && fileInput) {
+            fileUploadArea.addEventListener('click', () => fileInput.click());
+            fileUploadArea.addEventListener('dragover', (e) => { e.preventDefault(); fileUploadArea.style.background = 'rgba(212,175,55,0.15)'; });
+            fileUploadArea.addEventListener('dragleave', () => { fileUploadArea.style.background = 'rgba(212,175,55,0.05)'; });
+            fileUploadArea.addEventListener('drop', (e) => { e.preventDefault(); fileUploadArea.style.background = 'rgba(212,175,55,0.05)'; if (e.dataTransfer.files[0]) handleFileSelect(e.dataTransfer.files[0]); });
+            fileInput.addEventListener('change', (e) => { if (e.target.files[0]) handleFileSelect(e.target.files[0]); });
+        }
+        
+        function handleFileSelect(file) {
+            if (file.size > 10 * 1024 * 1024) { alert('File size must be less than 10MB'); return; }
+            selectedFile = file;
+            if (fileInfo) {
+                fileInfo.style.display = 'block';
+                fileInfo.innerHTML = `<div class="selected-file"><i class="fas fa-file"></i><span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span><span class="remove-file" onclick="window.removeFile()"><i class="fas fa-times"></i></span></div>`;
+            }
+        }
+        
+        window.removeFile = function() { selectedFile = null; if (fileInput) fileInput.value = ''; if (fileInfo) { fileInfo.style.display = 'none'; fileInfo.innerHTML = ''; } };
+        
+        function showFormMessage(message, type) {
+            const formMessage = document.getElementById('formMessage');
+            if (formMessage) { formMessage.textContent = message; formMessage.className = `form-message ${type}`; formMessage.style.display = 'block'; if (type === 'success') setTimeout(() => formMessage.style.display = 'none', 5000); }
+        }
+        
+        const submitBtn = document.getElementById('submitBtn');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName')?.value.trim();
+            const lastName = document.getElementById('lastName')?.value.trim();
+            const email = document.getElementById('email')?.value.trim();
+            const phone = document.getElementById('phone')?.value.trim();
+            const projectType = document.getElementById('projectType')?.value;
+            const message = document.getElementById('message')?.value.trim();
+            
+            if (!firstName || !lastName || !email || !phone || !projectType || !message || !selectedFile) {
+                showFormMessage('Please fill in all required fields', 'error');
+                return;
+            }
+            if (!email.includes('@')) { showFormMessage('Valid email required', 'error'); return; }
+            const privacyConsent = document.getElementById('privacyConsent');
+            if (!privacyConsent?.checked) { showFormMessage('You must agree to the privacy policy.', 'error'); return; }
+            
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...'; }
+            try {
+                const formData = new FormData();
+                formData.append('name', firstName + ' ' + lastName);
+                formData.append('email', email);
+                formData.append('phone', phone);
+                formData.append('projectType', projectType);
+                formData.append('message', message);
+                formData.append('product', 'Acoustic Art Panel');
+                formData.append('cadFile', selectedFile);
+                
+                const response = await fetch('/api/contact', { method: 'POST', body: formData });
+                const result = await response.json();
+                if (result.success) {
+                    showFormMessage('Thank you! Our design team will contact you within 24 hours.', 'success');
+                    form.reset();
+                    window.removeFile();
+                } else { showFormMessage('Something went wrong. Please try again.', 'error'); }
+            } catch (error) { showFormMessage('Server error. Please try again later.', 'error'); }
+            finally { if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Request Art Panel Consultation'; } }
+        });
+    })();
+    </script>
+</body>
+</html>

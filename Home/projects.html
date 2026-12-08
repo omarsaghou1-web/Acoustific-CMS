@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Projects | Acoustific - Our Acoustic Installations</title>
+    <meta name="description" content="Explore our acoustic projects – real installations in studios, offices, restaurants, and homes. See how Acoustific panels transform spaces.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Acoustific">
+    <meta name="publisher" content="Acoustific">
+    <link rel="canonical" href="https://www.acoustific.com/Projects">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.acoustific.com/Projects">
+    <meta property="og:title" content="Projects | Acoustific - Acoustic Installations">
+    <meta property="og:description" content="See our acoustic panels in action – real projects for studios, offices, restaurants, and homes.">
+    <meta property="og:image" content="https://www.acoustific.com/images/og-projects.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Acoustific">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Acoustific Projects">
+    <meta name="twitter:description" content="Real acoustic installations – studios, offices, restaurants, and more.">
+    <meta name="twitter:image" content="https://www.acoustific.com/images/og-projects.jpg">
+    <meta name="geo.region" content="NL-NB">
+    <meta name="geo.placename" content="Berlicum">
+    <meta name="geo.position" content="51.6868709;5.3934197">
+    <meta name="ICBM" content="51.6868709, 5.3934197">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Space Grotesk',sans-serif;background:#0A0A0A;color:#FFF;overflow-x:hidden}
+        body.menu-open{overflow:hidden}
+        html{scroll-behavior:smooth}
+        .skip-link{position:absolute;top:-40px;left:0;background:#D4AF37;color:#0A0A0A;padding:8px 16px;text-decoration:none;z-index:1001;transition:top .2s ease}
+        .skip-link:focus{top:0}
+        nav{position:fixed;top:0;left:0;width:100%;padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(10,10,10,.95);border-bottom:1px solid rgba(212,175,55,.1)}
+        .logo-container{display:flex;align-items:center;text-decoration:none}
+        .logo-img{height:40px;width:auto;margin-right:10px;object-fit:contain}
+        .logo-text{font-size:1.5rem;font-weight:700;letter-spacing:2px;color:#FFF;text-decoration:none}
+        .logo-text span{color:#D4AF37}
+        .nav-links{display:flex;gap:2rem;align-items:center}
+        .nav-links a{color:#FFF;text-decoration:none;font-size:.9rem;font-weight:500;transition:color .3s ease}
+        .nav-links a:hover,.nav-links a.active{color:#D4AF37}
+        .cart-icon{position:relative;margin-left:1rem}
+        .cart-icon a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);color:#FFF;font-size:1.2rem;transition:all .3s ease;text-decoration:none;border-radius:50%}
+        .cart-icon a:hover{background:#D4AF37;border-color:#D4AF37;color:#0A0A0A}
+        .cart-count{position:absolute;top:-8px;right:-8px;background:#D4AF37;color:#0A0A0A;font-size:.7rem;font-weight:600;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0A0A0A}
+        .hamburger{display:none;flex-direction:column;cursor:pointer;z-index:1001;padding:10px;background:transparent;border:none}
+        .hamburger span{width:30px;height:3px;background:#D4AF37;margin:3px 0;transition:.4s;border-radius:3px}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px,8px)}
+        .hamburger.active span:nth-child(2){opacity:0}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(8px,-8px)}
+        .side-panel{position:fixed;top:0;right:-100%;width:85%;max-width:350px;height:100vh;background:#0A0A0A;border-left:2px solid rgba(212,175,55,.3);z-index:1000;transition:right .3s ease;padding:6rem 2rem 2rem;box-shadow:-5px 0 30px rgba(0,0,0,.8);overflow-y:auto}
+        .side-panel.active{right:0}
+        .side-panel-overlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(0,0,0,.7);z-index:999;display:none}
+        .side-panel-overlay.active{display:block}
+        .side-panel-links{display:flex;flex-direction:column;gap:1.5rem}
+        .side-panel-links a{color:#FFF;text-decoration:none;font-size:1.3rem;font-weight:500;padding:1rem;border-bottom:1px solid rgba(212,175,55,.2);transition:all .3s ease}
+        .side-panel-links a:hover,.side-panel-links a.active{color:#D4AF37;border-bottom-color:#D4AF37;padding-left:1.5rem}
+        .side-panel .cart-icon{margin:2rem 0 0;display:flex;justify-content:center}
+        .side-panel .cart-icon a{width:50px;height:50px;font-size:1.5rem}
+        .side-panel .cart-count{top:-5px;right:-5px}
+
+        .hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background-color:#0A0A0A;background-image:radial-gradient(circle at 30% 20%,rgba(212,175,55,.15) 0%,transparent 55%),linear-gradient(135deg,#141414 0%,#0A0A0A 60%,#050505 100%)}
+        .hero-bg-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:.6;display:none}
+        .hero-bg-img.loaded{display:block}
+        #sound-wave-canvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+        @media (max-width:768px){#sound-wave-canvas{display:none}}
+        .hero-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(45deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.60) 100%);z-index:2}
+        .hero-content{position:relative;z-index:3;max-width:1000px;margin:0 2rem}
+        .hero-badge{display:inline-block;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.3);color:#D4AF37;padding:.5rem 1rem;font-size:.8rem;letter-spacing:2px;margin-bottom:2rem;opacity:0;animation:fadeInUp .5s ease forwards .2s}
+        .hero-title{font-size:clamp(1.8rem,6vw,4rem);font-weight:700;margin-bottom:1.5rem;color:#FFF;line-height:1.2;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+        .hero-title span{color:#D4AF37}
+        .hero-description{color:#CCC;font-size:1rem;line-height:1.5;max-width:700px;margin:0 auto 2rem;opacity:0;animation:fadeInUp .5s ease forwards .6s;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+        .hero-cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeInUp .5s ease forwards .8s}
+        .cta-button-primary{display:inline-block;padding:1rem 2rem;background:#D4AF37;border:2px solid #D4AF37;color:#0A0A0A;text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:1px;transition:all .3s ease;cursor:pointer;border-radius:50px}
+        .cta-button-primary:hover{background:transparent;color:#D4AF37;transform:translateY(-2px)}
+        .cta-button-tertiary{display:inline-block;padding:1rem 2rem;background:transparent;border:2px solid #D4AF37;color:#D4AF37;text-decoration:none;font-size:.9rem;font-weight:600;letter-spacing:1px;transition:all .3s ease;cursor:pointer;border-radius:50px}
+        .cta-button-tertiary:hover{background:#D4AF37;color:#0A0A0A;transform:translateY(-2px)}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+        .gallery-section{padding:4rem 3rem;max-width:1800px;margin:0 auto}
+        .gallery-header{text-align:center;max-width:800px;margin:0 auto 3rem}
+        .gallery-subtitle{color:#D4AF37;font-size:.9rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem}
+        .gallery-title{font-size:clamp(2rem,4vw,3rem);font-weight:600;margin-bottom:1.5rem}
+        .gallery-title span{color:#D4AF37}
+        .gallery-desc{color:#AAA;font-size:1.1rem;line-height:1.6}
+        .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(550px,1fr));gap:2rem;margin-top:2rem}
+        .gallery-item{position:relative;overflow:hidden;border-radius:14px;border:1px solid rgba(212,175,55,.2);aspect-ratio:4/3;background:#1a1a1a;transition:transform .3s ease,box-shadow .3s ease;cursor:pointer}
+        .gallery-item:hover{transform:scale(1.02);box-shadow:0 20px 40px rgba(212,175,55,.3);border-color:#D4AF37}
+        .gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .3s ease}
+        .gallery-item:hover img{filter:brightness(1.05)}
+        .gallery-item .caption{position:absolute;bottom:0;left:0;right:0;padding:1.2rem 1.5rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#FFF;font-size:1rem;font-weight:500;letter-spacing:.5px;opacity:0;transition:opacity .3s ease;text-align:left;pointer-events:none;z-index:2}
+        .gallery-item:hover .caption{opacity:1}
+        .gallery-item .placeholder{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:.8rem;color:#D4AF37;font-size:.95rem;font-weight:500;background:linear-gradient(135deg,#141414,#0A0A0A);text-align:center;padding:1rem}
+        .gallery-item .placeholder i{font-size:2.5rem;opacity:.6}
+        .gallery-item.fallback .placeholder{display:flex}
+        .gallery-item.fallback img{display:none}
+        .gallery-item.fallback .caption{opacity:1}
+
+        .trust-badges{background:#050505;padding:2rem 4rem;border-top:1px solid rgba(212,175,55,.1);border-bottom:1px solid rgba(212,175,55,.1);overflow-x:auto;-webkit-overflow-scrolling:touch}
+        .trust-badges-container{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:1.5rem;min-width:min-content}
+        .trust-badge{display:flex;align-items:center;gap:1rem;color:#AAA;white-space:nowrap;transition:transform .3s ease}
+        .trust-badge:hover{transform:translateY(-3px)}
+        .trust-badge i{color:#D4AF37;font-size:1.5rem}
+
+        .projects-cta{background:linear-gradient(135deg,#0A0A0A 0%,#111 100%);border-top:1px solid rgba(212,175,55,.15);border-bottom:1px solid rgba(212,175,55,.15);padding:5rem 4rem;text-align:center}
+        .projects-cta h2{font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:1rem}
+        .projects-cta h2 span{color:#D4AF37}
+        .projects-cta p{color:#AAA;max-width:700px;margin:0 auto 2rem;font-size:1.1rem;line-height:1.6}
+        .projects-cta .cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+        footer{background:#050505;padding:4rem 4rem 2rem;border-top:1px solid rgba(212,175,55,.1)}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:4rem;margin-bottom:4rem}
+        .footer-about p{color:#AAA;line-height:1.6;margin:1.5rem 0}
+        .footer-links h4{color:#D4AF37;margin-bottom:1.5rem}
+        .footer-links a{display:block;color:#AAA;text-decoration:none;margin-bottom:.8rem;transition:color .3s ease}
+        .footer-links a:hover{color:#D4AF37;transform:translateX(5px);display:inline-block}
+        .social-links{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap}
+        .social-links a{width:40px;height:40px;border:1px solid rgba(212,175,55,.3);display:flex;align-items:center;justify-content:center;transition:all .3s ease;color:#AAA;text-decoration:none;border-radius:50%}
+        .social-links a:hover{background:#D4AF37;border-color:#D4AF37;color:#0A0A0A;transform:translateY(-3px)}
+        .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(212,175,55,.1);color:#666}
+        .footer-bottom a{color:#D4AF37;text-decoration:none}
+
+        .floating-cta{position:fixed;bottom:2rem;right:2rem;z-index:99}
+        .floating-phone{background:#D4AF37;color:#0A0A0A;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 20px rgba(0,0,0,.3);transition:all .3s ease}
+        .floating-phone:hover{transform:scale(1.1);background:#c4a02e}
+
+        @media (max-width:1400px){.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(450px,1fr))}}
+        @media (max-width:1024px){.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:1.5rem}.gallery-section{padding:4rem 2rem}.footer-grid{grid-template-columns:1fr 1fr}.nav-links{display:flex}.hamburger{display:none}}
+        @media (max-width:768px){
+            nav{padding:1rem 2rem}
+            .nav-links{display:none}
+            .hamburger{display:flex}
+            .hero{height:70vh;min-height:480px}
+            .hero-title{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.3}
+            .hero-description{font-size:.95rem}
+            .hero-badge{font-size:.7rem}
+            .cta-button-primary,.cta-button-tertiary{padding:.85rem 1.6rem;font-size:.85rem}
+            .gallery-grid{grid-template-columns:1fr;gap:1.5rem}
+            .gallery-section{padding:3rem 1.5rem}
+            .projects-cta{padding:3.5rem 1.5rem}
+            .footer-grid{grid-template-columns:1fr;gap:2rem}
+            .floating-cta{bottom:1rem;right:1rem}
+            .floating-phone{width:50px;height:50px;font-size:1.2rem}
+        }
+        @media (max-width:480px){
+            .logo-text{font-size:1.2rem}
+            .logo-img{height:30px}
+            .hero-title{font-size:1.5rem}
+            .gallery-grid{grid-template-columns:1fr;gap:1rem}
+            .gallery-item{aspect-ratio:4/3}
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="side-panel-overlay" id="sidePanelOverlay" aria-hidden="true"></div>
+    <div class="side-panel" id="sidePanel" role="dialog" aria-label="Mobile navigation menu" aria-hidden="true">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Projects" class="active">Projects</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <nav aria-label="Main navigation">
+        <a href="/Home" class="logo-container" aria-label="Acoustific - Home">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img" width="40" height="40" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Projects" class="active">Projects</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </nav>
+
+    <section class="hero" id="hero-section" aria-label="Projects hero section">
+        <img class="hero-bg-img" id="heroBgImg" alt="Acoustific acoustic installation" decoding="async" fetchpriority="high">
+        <canvas id="sound-wave-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🇳🇱 ACOUSTIC INSTALLATIONS</div>
+            <h1 class="hero-title">Our <span>Projects</span></h1>
+            <p class="hero-description">Real acoustic transformations – see our panels in action across studios, offices, restaurants, and homes. NRC 0.95 performance with sustainable PET materials.</p>
+            <div class="hero-cta-group">
+                <a href="/Contact" class="cta-button-primary">REQUEST PROJECT SUPPORT</a>
+                <a href="/Products" class="cta-button-tertiary">DISCOVER OUR PANELS</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="trust-badges" aria-label="Product certifications">
+        <div class="trust-badges-container">
+            <div class="trust-badge"><i class="fas fa-fire-extinguisher" aria-hidden="true"></i><span>Class A Fire Rated</span></div>
+            <div class="trust-badge"><i class="fas fa-leaf" aria-hidden="true"></i><span>PET Recycled Materials</span></div>
+            <div class="trust-badge"><i class="fas fa-chart-line" aria-hidden="true"></i><span>NRC 0.95 Performance</span></div>
+            <div class="trust-badge"><i class="fas fa-certificate" aria-hidden="true"></i><span>CE Certified</span></div>
+            <div class="trust-badge"><i class="fas fa-paint-brush" aria-hidden="true"></i><span>42 RAL Colors</span></div>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <section class="gallery-section">
+            <div class="gallery-header">
+                <div class="gallery-subtitle">OUR WORK</div>
+                <h2 class="gallery-title">Real <span>Installations</span></h2>
+                <p class="gallery-desc">From intimate home studios to large auditoriums — explore a selection of our acoustic projects across the Netherlands and beyond.</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+
+        <section class="projects-cta">
+            <h2>Ready to transform <span>your space?</span></h2>
+            <p>Whether it's a studio, office, restaurant or home — we help you choose the right acoustic solution. Get personal advice or explore our products.</p>
+            <div class="cta-group">
+                <a href="/Contact" class="cta-button-primary">REQUEST A QUOTE</a>
+                <a href="/Products" class="cta-button-tertiary">VIEW PRODUCTS</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3 style="color: #D4AF37;">ACOUSTIFIC</h3>
+                <p>Science-based acoustic solutions. Designed in the Netherlands, tested according to European standards.</p>
+                <p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <a href="/Products">Absorption Panels</a>
+                <a href="/s20-bass-trap">Bass Traps</a>
+                <a href="/Diffuser-Panel">Diffusers</a>
+                <a href="/ceiling-panels">Ceiling Panels</a>
+                <a href="/artpanels">Art Panels</a>
+                <a href="/Print-OnDemand">Print on Demand</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/About-us">About Us</a>
+                <a href="/Contact">Contact</a>
+                <a href="/Blog">Blog</a>
+                <a href="/Collaborate">Collaborate</a>
+                <a href="/affiliate-page">Affiliate</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>Nederhof 3Q, Berlicum</p>
+                <p>+31 73 3690489</p>
+                <p>info@acoustific.com</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Acoustific. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+        </div>
+    </footer>
+
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone" aria-label="Call Acoustific"><i class="fas fa-phone" aria-hidden="true"></i></a>
+    </div>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Acoustific Projects",
+      "description": "Real acoustic installations with Acoustific panels in various spaces.",
+      "url": "https://www.acoustific.com/Projects",
+      "publisher": {"@type": "Organization","name": "Acoustific","logo": "https://www.acoustific.com/images/logo.png"}
+    }
+    </script>
+
+    <script>
+        let soundWaveAnimationId = null;
+
+        /* ===== HERO: ProjectBanner.webp eerst ===== */
+        function initHeroImage() {
+            const img = document.getElementById('heroBgImg');
+            if (!img) return;
+
+            const candidates = [
+                './images/ProjectBanner.webp',
+                './images/hero-banner.webp',
+                './images/HeroImage.webp',
+                './images/studio.webp'
+            ];
+
+            let i = 0;
+            (function tryNext() {
+                if (i >= candidates.length) {
+                    console.warn('[Hero] Geen hero-afbeelding gevonden — CSS-gradient actief.');
+                    return;
+                }
+                const src = candidates[i++];
+                const probe = new Image();
+                probe.onload = () => {
+                    img.src = src;
+                    img.classList.add('loaded');
+                    console.log('✅ [Hero] Geladen:', src);
+                };
+                probe.onerror = () => {
+                    console.warn('   ✗ [Hero] niet gevonden:', src);
+                    tryNext();
+                };
+                probe.src = src;
+            })();
+        }
+
+        /* ===== GALERIJ DATA =====
+         * Eerste kandidaat = de projectfoto die je wil.
+         * Fallbacks = bestaande afbeeldingen die zeker weten werken.
+         */
+        const GALLERY_DATA = [
+            {
+                caption: 'Recording Studio',
+                candidates: [
+                    './images/ProjectBanner.webp',
+                    './images/studio.webp',
+                    './images/Afbeelding3.webp',
+                    './images/hero-banner.webp'
+                ]
+            },
+            {
+                caption: 'Meeting Room',
+                candidates: [
+                    './images/Showroom.webp',
+                    './images/IMG-20251.webp',
+                    './images/hero-banner.webp'
+                ]
+            },
+            {
+                caption: 'Music Studio',
+                candidates: [
+                    './images/StudioPiano.webp',
+                    './images/MusicBlog11.webp',
+                    './images/studio.webp',
+                    './images/hero-banner.webp'
+                ]
+            },
+            {
+                caption: 'Home Theater',
+                candidates: [
+                    './images/Kitchen.webp',
+                    './images/s10room.webp',
+                    './images/BundleStudio.webp',
+                    './images/hero-banner.webp'
+                ]
+            },
+            {
+                caption: 'Office Space',
+                candidates: [
+                    './images/Thermal.webp',
+                    './images/Afbeelding1.webp',
+                    './images/HeroImage.webp',
+                    './images/hero-banner.webp'
+                ]
+            }
+        ];
+
+        /* ===== GALERIJ BOUWEN MET FALLBACKS ===== */
+        function buildGallery() {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+
+            GALLERY_DATA.forEach((item) => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'gallery-item';
+
+                const img = document.createElement('img');
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.alt = item.caption + ' – Acoustific acoustic installation';
+                img.width = 800;
+                img.height = 600;
+
+                const caption = document.createElement('div');
+                caption.className = 'caption';
+                caption.textContent = item.caption;
+
+                const placeholder = document.createElement('div');
+                placeholder.className = 'placeholder';
+                placeholder.innerHTML = '<i class="fas fa-image"></i><span>' + item.caption + '</span>';
+
+                itemEl.appendChild(img);
+                itemEl.appendChild(caption);
+                itemEl.appendChild(placeholder);
+                grid.appendChild(itemEl);
+
+                tryLoadCandidate(img, item.candidates, 0, itemEl, item.caption);
+            });
+        }
+
+        function tryLoadCandidate(img, candidates, idx, itemEl, caption) {
+            if (idx >= candidates.length) {
+                itemEl.classList.add('fallback');
+                console.warn('[Gallery] Geen afbeelding voor "' + caption + '". Kandidaten:', candidates);
+                return;
+            }
+            const src = candidates[idx];
+            const probe = new Image();
+            probe.onload = () => {
+                img.src = src;
+                console.log('✅ [Gallery] "' + caption + '" →', src);
+            };
+            probe.onerror = () => {
+                console.warn('   ✗ "' + caption + '" niet gevonden:', src);
+                tryLoadCandidate(img, candidates, idx + 1, itemEl, caption);
+            };
+            probe.src = src;
+        }
+
+        /* ===== SOUND WAVE CANVAS ===== */
+        function initSoundWaves() {
+            if (window.innerWidth < 768) return;
+            const canvas = document.getElementById('sound-wave-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            function resize() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+            window.addEventListener('resize', resize, { passive: true });
+            resize();
+            const waves = [];
+            const waveCount = 4;
+            for (let i = 0; i < waveCount; i++) {
+                waves.push({
+                    amplitude: 25 + Math.random() * 30,
+                    frequency: 0.002 + Math.random() * 0.002,
+                    speed: 0.015 + Math.random() * 0.02,
+                    color: `rgba(212, 175, 55, ${0.1 + Math.random() * 0.15})`,
+                    lineWidth: 1.5 + Math.random() * 2,
+                    yOffset: (height / (waveCount + 1)) * (i + 1)
+                });
+            }
+            let time = 0;
+            function drawWaves() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, width, height);
+                waves.forEach(wave => {
+                    ctx.beginPath();
+                    ctx.strokeStyle = wave.color;
+                    ctx.lineWidth = wave.lineWidth;
+                    for (let x = 0; x < width; x += 12) {
+                        const y = wave.yOffset + Math.sin(x * wave.frequency + time * wave.speed) * wave.amplitude;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                });
+                time += 0.08;
+                soundWaveAnimationId = requestAnimationFrame(drawWaves);
+            }
+            soundWaveAnimationId = requestAnimationFrame(drawWaves);
+
+            const heroEl = document.getElementById('hero-section');
+            if (heroEl && 'IntersectionObserver' in window) {
+                const heroObs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (!soundWaveAnimationId) soundWaveAnimationId = requestAnimationFrame(drawWaves);
+                        } else {
+                            if (soundWaveAnimationId) { cancelAnimationFrame(soundWaveAnimationId); soundWaveAnimationId = null; }
+                        }
+                    });
+                }, { threshold: 0 });
+                heroObs.observe(heroEl);
+            }
+        }
+
+        /* ===== CART COUNT ===== */
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+            } catch (e) {
+                localStorage.removeItem('acoustificCart');
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = '0');
+            }
+        }
+
+        /* ===== MOBILE MENU ===== */
+        function initMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const sidePanel = document.getElementById('sidePanel');
+            const overlay = document.getElementById('sidePanelOverlay');
+            if (!hamburger || !sidePanel || !overlay) return;
+            function toggleMenu() {
+                const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.classList.toggle('active');
+                sidePanel.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+                hamburger.setAttribute('aria-expanded', !isExpanded);
+                sidePanel.setAttribute('aria-hidden', isExpanded);
+            }
+            function closeMenu() {
+                hamburger.classList.remove('active');
+                sidePanel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                sidePanel.setAttribute('aria-hidden', 'true');
+            }
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', closeMenu);
+            document.querySelectorAll('.side-panel-links a').forEach(link => link.addEventListener('click', closeMenu));
+        }
+
+        function cleanup() { if (soundWaveAnimationId) cancelAnimationFrame(soundWaveAnimationId); }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            initMobileMenu();
+            initHeroImage();
+            initSoundWaves();
+            buildGallery();
+            window.addEventListener('storage', updateCartCount);
+            window.addEventListener('beforeunload', cleanup);
+        });
+    </script>
+</body>
+</html>

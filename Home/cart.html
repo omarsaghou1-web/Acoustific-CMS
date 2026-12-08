@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Acoustific - Acoustic Solutions</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    
+    <!-- Stripe.js -->
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Space Grotesk', sans-serif; background: #0A0A0A; color: #FFFFFF; overflow-x: hidden; }
+        nav { position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 40px; width: auto; margin-right: 10px; object-fit: contain; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; color: #FFF; }
+        .logo-text span { color: #D4AF37; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: #FFF; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #D4AF37; }
+        .cart-icon { position: relative; margin-left: 1rem; }
+        .cart-icon a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #FFF; font-size: 1.2rem; transition: all 0.3s; text-decoration: none; border-radius: 50%; }
+        .cart-icon a:hover { background: #D4AF37; color: #0A0A0A; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: #D4AF37; color: #0A0A0A; font-size: 0.7rem; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #0A0A0A; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; z-index: 1001; padding: 10px; }
+        .hamburger span { width: 30px; height: 3px; background: #D4AF37; margin: 3px 0; transition: 0.4s; border-radius: 3px; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(8px, -8px); }
+        .side-panel { position: fixed; top: 0; right: -100%; width: 85%; max-width: 350px; height: 100vh; background: #0A0A0A; border-left: 2px solid rgba(212, 175, 55, 0.3); z-index: 1000; transition: right 0.3s ease; padding: 6rem 2rem 2rem; box-shadow: -5px 0 30px rgba(0,0,0,0.8); overflow-y: auto; }
+        .side-panel.active { right: 0; }
+        .side-panel-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(3px); z-index: 999; display: none; }
+        .side-panel-overlay.active { display: block; }
+        .side-panel-links { display: flex; flex-direction: column; gap: 1.5rem; }
+        .side-panel-links a { color: #FFF; text-decoration: none; font-size: 1.3rem; font-weight: 500; padding: 1rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); transition: all 0.3s; }
+        .side-panel-links a:hover, .side-panel-links a.active { color: #D4AF37; border-bottom-color: #D4AF37; padding-left: 1.5rem; }
+        .side-panel .cart-icon { margin: 2rem 0 0; display: flex; justify-content: center; }
+        .side-panel .cart-icon a { width: 50px; height: 50px; font-size: 1.5rem; }
+        .breadcrumb { padding: 7rem 4rem 1rem 4rem; background: #0A0A0A; }
+        .breadcrumb-container { max-width: 1400px; margin: 0 auto; }
+        .breadcrumb a { color: #AAA; text-decoration: none; font-size: 0.9rem; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb span { color: #D4AF37; }
+        .breadcrumb i { color: #666; font-size: 0.7rem; margin: 0 0.8rem; }
+        .page-header { height: 30vh; min-height: 200px; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%); border-bottom: 1px solid rgba(212, 175, 55, 0.2); margin-top: 80px; }
+        .page-header-content { max-width: 900px; padding: 0 2rem; position: relative; z-index: 2; }
+        .page-header-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+        .page-header-title span { color: #D4AF37; }
+        .cart-main { max-width: 1400px; margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; }
+        .cart-items { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); border-radius: 24px; padding: 2rem; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(212,175,55,0.2); }
+        .cart-header h2 { font-size: 1.5rem; color: #D4AF37; }
+        .cart-header .cart-count-badge { background: rgba(212,175,55,0.1); padding: 0.3rem 1rem; border: 1px solid #D4AF37; color: #D4AF37; border-radius: 40px; }
+        .cart-item { display: grid; grid-template-columns: 100px 1fr auto auto auto 30px; gap: 1.5rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid rgba(212,175,55,0.1); position: relative; }
+        .item-image { width: 100px; height: 100px; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .item-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .item-image i { font-size: 2.5rem; color: #D4AF37; opacity: 0.5; }
+        .item-details h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #FFF; }
+        .item-category { color: #D4AF37; font-size: 0.8rem; margin-bottom: 0.3rem; }
+        .item-options { color: #AAA; font-size: 0.8rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .item-options span { background: rgba(212,175,55,0.05); padding: 0.2rem 0.5rem; border-radius: 4px; }
+        .item-price { font-weight: 600; color: #FFF; white-space: nowrap; }
+        .item-quantity { display: flex; align-items: center; gap: 0.5rem; background: #1A1A1A; border-radius: 40px; padding: 0.2rem; }
+        .quantity-btn { width: 30px; height: 30px; background: transparent; border: none; color: #D4AF37; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border-radius: 50%; }
+        .quantity-btn:hover { background: #D4AF37; color: #0A0A0A; }
+        .quantity-value { width: 30px; text-align: center; color: #FFF; font-weight: 600; }
+        .item-total { font-weight: 600; color: #D4AF37; min-width: 80px; text-align: right; white-space: nowrap; }
+        .remove-item { color: #666; cursor: pointer; transition: color 0.3s ease; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .remove-item:hover { color: #FF4444; background: rgba(255,68,68,0.1); }
+        .cart-summary { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); border-radius: 24px; padding: 2rem; position: sticky; top: 120px; height: fit-content; }
+        .summary-title { font-size: 1.3rem; color: #D4AF37; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(212,175,55,0.2); }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 1rem; color: #AAA; }
+        .summary-row.total { margin-top: 1rem; padding-top: 1rem; border-top: 2px solid rgba(212,175,55,0.3); color: #FFF; font-weight: 600; font-size: 1.2rem; }
+        .summary-row.total span:last-child { color: #D4AF37; }
+        .promo-section { margin: 2rem 0; padding: 1.5rem 0; border-top: 1px solid rgba(212,175,55,0.1); border-bottom: 1px solid rgba(212,175,55,0.1); }
+        .promo-title { font-size: 0.9rem; color: #D4AF37; margin-bottom: 1rem; letter-spacing: 1px; }
+        .promo-input-group { display: flex; gap: 0.5rem; }
+        .promo-input { flex: 1; padding: 0.8rem 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.2); border-radius: 40px; color: #FFF; font-family: 'Space Grotesk', sans-serif; }
+        .promo-input:focus { outline: none; border-color: #D4AF37; }
+        .promo-btn { padding: 0.8rem 1.5rem; background: transparent; border: 1px solid #D4AF37; border-radius: 40px; color: #D4AF37; cursor: pointer; transition: all 0.3s ease; }
+        .promo-btn:hover:not(:disabled) { background: #D4AF37; color: #0A0A0A; }
+        .promo-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        #promoMessage { font-size: 0.85rem; margin-top: 0.5rem; padding: 0.5rem 1rem; border-radius: 40px; background: rgba(212,175,55,0.05); }
+        .shipping-section { margin: 1.5rem 0; }
+        .shipping-title { font-size: 0.9rem; color: #D4AF37; margin-bottom: 1rem; letter-spacing: 1px; }
+        .shipping-option { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); border-radius: 12px; margin-bottom: 0.5rem; cursor: pointer; transition: all 0.3s ease; }
+        .shipping-option:hover, .shipping-option.selected { border-color: #D4AF37; background: rgba(212,175,55,0.05); }
+        .shipping-option input[type="radio"] { accent-color: #D4AF37; width: 18px; height: 18px; }
+        .shipping-option label { flex: 1; cursor: pointer; display: flex; justify-content: space-between; color: #CCC; }
+        .shipping-name { display: flex; align-items: center; gap: 0.5rem; }
+        .shipping-name i { color: #D4AF37; width: 20px; }
+        .shipping-price { color: #D4AF37; font-weight: 600; }
+        .shipping-estimate { font-size: 0.7rem; color: #888; margin-left: 0.5rem; }
+        .shipping-loading { text-align: center; padding: 1rem; color: #D4AF37; }
+        .shipping-loading i { animation: spin 1s linear infinite; }
+        .checkout-buttons { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+        .checkout-btn { padding: 1.2rem; background: #D4AF37; border: 2px solid #D4AF37; border-radius: 60px; color: #0A0A0A; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .checkout-btn:hover { background: transparent; color: #D4AF37; }
+        .checkout-btn.secondary { background: transparent; border-color: #FFF; color: #FFF; }
+        .checkout-btn.secondary:hover { background: #FFF; color: #0A0A0A; }
+        .payment-methods { margin-top: 1.5rem; text-align: center; }
+        .payment-icons { display: flex; gap: 1rem; justify-content: center; margin-top: 0.5rem; }
+        .payment-icons i { font-size: 2rem; color: #666; transition: color 0.3s ease; }
+        .payment-icons i:hover { color: #D4AF37; }
+        .security-badge { text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(212,175,55,0.1); color: #AAA; font-size: 0.8rem; }
+        .security-badge i { color: #D4AF37; margin-right: 0.5rem; }
+        .empty-cart { text-align: center; padding: 4rem 2rem; }
+        .empty-cart i { font-size: 4rem; color: #D4AF37; opacity: 0.3; margin-bottom: 1.5rem; }
+        .empty-cart h3 { font-size: 1.5rem; margin-bottom: 1rem; color: #FFF; }
+        .empty-cart p { color: #AAA; margin-bottom: 2rem; }
+        .continue-shopping { display: inline-block; padding: 1rem 3rem; background: #D4AF37; color: #0A0A0A; text-decoration: none; font-weight: 600; border-radius: 60px; transition: all 0.3s ease; border: 2px solid #D4AF37; }
+        .continue-shopping:hover { background: transparent; color: #D4AF37; }
+        .sample-note { margin-top: 2rem; padding: 1rem 1.5rem; background: rgba(212,175,55,0.05); border-left: 3px solid #D4AF37; border-radius: 12px; }
+        .sample-note p { color: #AAA; font-size: 0.9rem; }
+        .sample-note i { color: #D4AF37; margin-right: 0.5rem; }
+        .sample-note a { color: #D4AF37; text-decoration: none; }
+        footer { background: #050505; padding: 4rem 4rem 2rem; border-top: 1px solid rgba(212, 175, 55, 0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-about h3 { color: #D4AF37; margin-bottom: 1rem; }
+        .footer-about p { color: #AAA; line-height: 1.6; margin: 1rem 0; }
+        .footer-links h4 { color: #D4AF37; margin-bottom: 1.5rem; }
+        .footer-links a { display: block; color: #AAA; text-decoration: none; margin-bottom: 0.8rem; transition: color 0.3s ease; }
+        .footer-links a:hover { color: #D4AF37; }
+        .footer-contact p { color: #AAA; margin-bottom: 0.5rem; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a { width: 40px; height: 40px; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; color: #AAA; text-decoration: none; }
+        .social-links a:hover { background: #D4AF37; border-color: #D4AF37; color: #0A0A0A; }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(212, 175, 55, 0.1); color: #666; }
+        .footer-bottom a { color: #D4AF37; text-decoration: none; }
+        .floating-cta { position: fixed; bottom: 2rem; right: 2rem; z-index: 99; display: flex; flex-direction: column; gap: 1rem; }
+        .floating-whatsapp { background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: transform 0.3s ease; }
+        .floating-whatsapp:hover { transform: scale(1.1); }
+        .floating-phone { background: #D4AF37; color: #0A0A0A; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: transform 0.3s ease; }
+        .floating-phone:hover { transform: scale(1.1); }
+        .payment-method-tab { flex: 1; min-width: 100px; padding: 1rem; background: transparent; border: 2px solid #D4AF37; color: #D4AF37; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .payment-method-tab:hover { background: rgba(212,175,55,0.1); }
+        .payment-method-tab.active { background: #D4AF37; color: #0A0A0A; }
+        .payment-form { background: #1A1A1A; border-radius: 16px; padding: 1.5rem; border: 1px solid rgba(212,175,55,0.3); margin-top: 1rem; }
+        .payment-form.hidden { display: none; }
+        .bank-select { width: 100%; padding: 1rem; background: #111; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF; margin-top: 0.5rem; }
+        .loading-spinner { display: inline-block; width: 20px; height: 20px; border: 3px solid rgba(212,175,55,0.3); border-radius: 50%; border-top-color: #D4AF37; animation: spin 1s ease-in-out infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #card-element { background: #111; padding: 1rem; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; margin-bottom: 1rem; }
+        #card-errors { color: #FF4444; font-size: 0.85rem; margin-top: 0.5rem; }
+        .error-message { background: rgba(255,68,68,0.1); border-left: 3px solid #FF4444; padding: 1rem; margin-bottom: 1rem; color: #FF4444; border-radius: 8px; }
+        @media (max-width: 1024px) { .cart-main { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) { nav { padding: 1rem 2rem; } .nav-links { display: none; } .hamburger { display: flex; } .cart-item { grid-template-columns: 80px 1fr; gap: 1rem; } .item-image { width: 80px; height: 80px; } .item-price, .item-quantity, .item-total { grid-column: span 2; justify-content: flex-start; } .item-quantity { justify-content: flex-start; } .item-total { text-align: left; } .remove-item { position: absolute; top: 1rem; right: 1rem; } .cart-item { position: relative; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } }
+        @media (max-width: 480px) { .logo-text { font-size: 1.2rem; } .logo-img { height: 30px; } }
+    </style>
+</head>
+<body>
+    <div class="side-panel-overlay" id="sidePanelOverlay"></div>
+    <div class="side-panel" id="sidePanel">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About Us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <!-- ✅ Projects link toegevoegd -->
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="mobileCartCount">0</span></a>
+            </div>
+        </div>
+    </div>
+    
+    <nav>
+        <a href="/Home" class="logo-container">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About Us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <!-- ✅ Projects link toegevoegd -->
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="navCartCount">0</span></a>
+            </div>
+        </div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+    
+    <div class="page-header">
+        <div class="page-header-content">
+            <h1 class="page-header-title">Shopping <span>Cart</span></h1>
+            <div class="breadcrumb"><a href="/Home">Home</a><i class="fas fa-chevron-right"></i><span class="active">Cart</span></div>
+        </div>
+    </div>
+    
+    <div class="cart-main" id="cartMain"><div class="cart-items" style="grid-column: 1 / -1;"><div class="empty-cart"><i class="fas fa-shopping-cart"></i><h3>Your cart is empty</h3><p>Looks like you haven't added any products yet.</p><a href="/Products" class="continue-shopping">BROWSE PRODUCTS</a></div></div></div>
+    
+    <div id="checkoutModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: #111; max-width: 800px; width: 90%; border-radius: 24px; padding: 2rem; border: 1px solid #D4AF37; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 style="color: #D4AF37;">Checkout</h2>
+                <button onclick="closeCheckout()" style="background: transparent; border: none; color: #FFF; font-size: 1.5rem; cursor: pointer;">×</button>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                <div style="flex: 1; text-align: center; padding: 1rem; background: rgba(212,175,55,0.1); border-radius: 12px;"><span style="color: #D4AF37; font-weight: 600;">1. Information</span></div>
+                <div style="flex: 1; text-align: center; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 12px;"><span style="color: #AAA;">2. Shipping</span></div>
+                <div style="flex: 1; text-align: center; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 12px;"><span style="color: #AAA;">3. Payment</span></div>
+            </div>
+            <div id="checkoutError" class="error-message" style="display: none;"></div>
+            <form id="checkoutForm" onsubmit="return processPayment(event)">
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: #D4AF37; margin-bottom: 1rem;">Contact Information</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div><label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">First Name *</label><input type="text" id="firstName" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;"></div>
+                        <div><label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">Last Name *</label><input type="text" id="lastName" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;"></div>
+                    </div>
+                    <div style="margin-bottom: 1rem;"><label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">Email Address *</label><input type="email" id="email" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;"></div>
+                    <div style="margin-bottom: 1rem;"><label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">Phone Number *</label><input type="tel" id="phone" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;"></div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="color: #D4AF37; margin-bottom: 1rem;">Customer Type</h3>
+                    <div style="display: flex; gap: 2rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="customerType" value="private" checked="" onchange="toggleBusinessFields(false)">
+                            <span style="color: #FFF;">👤 Private Customer</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                            <input type="radio" name="customerType" value="business" onchange="toggleBusinessFields(true)">
+                            <span style="color: #FFF;">🏢 Business / Company</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div id="businessFields" style="display: none; margin-bottom: 1.5rem; padding: 1rem; background: rgba(212,175,55,0.05); border-radius: 12px;">
+                    <div>
+                        <label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">Company Name *</label>
+                        <input type="text" id="companyName" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;">
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: #D4AF37; margin-bottom: 1rem;">Shipping Address</h3>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div>
+                            <label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">Street Name *</label>
+                            <input type="text" id="street" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;">
+                        </div>
+                        <div>
+                            <label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">House Number *</label>
+                            <input type="text" id="houseNumber" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">City *</label>
+                            <input type="text" id="city" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;">
+                        </div>
+                        <div>
+                            <label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">Postal Code *</label>
+                            <input type="text" id="postal" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;">
+                        </div>
+                        <div>
+                            <label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">Country *</label>
+                            <select id="country" required="" style="width: 100%; padding: 1rem; background: #1A1A1A; border: 1px solid rgba(212,175,55,0.3); border-radius: 12px; color: #FFF;">
+                                <option value="NL">Netherlands</option>
+                                <option value="BE">Belgium</option>
+                                <option value="DE">Germany</option>
+                                <option value="FR">France</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="US">United States</option>
+                                <option value="ES">Spain</option>
+                                <option value="IT">Italy</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: #D4AF37; margin-bottom: 1rem;">Payment Method</h3>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                        <button type="button" onclick="selectPaymentMethod('card')" id="payment-card-btn" class="payment-method-tab active">💳 Card</button>
+                        <button type="button" onclick="selectPaymentMethod('ideal')" id="payment-ideal-btn" class="payment-method-tab">🔷 iDEAL</button>
+                        <button type="button" onclick="selectPaymentMethod('klarna')" id="payment-klarna-btn" class="payment-method-tab">🛍️ Klarna</button>
+                        <button type="button" onclick="selectPaymentMethod('paypal')" id="payment-paypal-btn" class="payment-method-tab">📱 PayPal</button>
+                        <button type="button" onclick="selectPaymentMethod('bancontact')" id="payment-bancontact-btn" class="payment-method-tab">💳 Bancontact</button>
+                    </div>
+                    <div id="card-payment-form" class="payment-form"><div id="card-element"></div><div id="card-errors"></div></div>
+                    <div id="ideal-payment-form" class="payment-form hidden"><div style="margin-bottom: 1rem;"><label style="color: #D4AF37; display: block; margin-bottom: 0.5rem;">Select your bank</label><select class="bank-select" id="idealBank"><option value="abn_amro">ABN AMRO</option><option value="ing">ING</option><option value="rabobank">Rabobank</option><option value="sns_bank">SNS Bank</option><option value="asn_bank">ASN Bank</option><option value="knab">Knab</option><option value="bunq">Bunq</option><option value="triodos_bank">Triodos Bank</option><option value="revolut">Revolut</option><option value="n26">N26</option><option value="handelsbanken">Handelsbanken</option><option value="van_lanschot">Van Lanschot</option><option value="moneyou">Moneyou</option></select></div><div style="text-align: center; color: #AAA;"><i class="fab fa-ideal" style="font-size: 3rem; color: #D4AF37;"></i><p>You will be redirected to your bank.</p></div></div>
+                    <div id="klarna-payment-form" class="payment-form hidden"><div style="text-align: center;"><i class="fas fa-shopping-bag" style="font-size: 3rem; color: #D4AF37;"></i><p>Pay later or in installments with Klarna.</p></div></div>
+                    <div id="paypal-payment-form" class="payment-form hidden"><div style="text-align: center;"><i class="fab fa-paypal" style="font-size: 3rem; color: #D4AF37;"></i><p>You will be redirected to PayPal.</p></div></div>
+                    <div id="bancontact-payment-form" class="payment-form hidden"><div style="text-align: center;"><i class="fas fa-credit-card" style="font-size: 3rem; color: #D4AF37;"></i><p>You will be redirected to Bancontact.</p></div></div>
+                </div>
+                <div style="background: rgba(212,175,55,0.05); padding: 1.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <h3 style="color: #D4AF37; margin-bottom: 1rem;">Order Summary</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Subtotal</span><span id="checkoutSubtotal">€0,00</span></div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>Shipping</span><span id="checkoutShipping">€12,95</span></div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;"><span>VAT (21%)</span><span id="checkoutVAT">€0,00</span></div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(212,175,55,0.3); font-weight: 600; color: #D4AF37;"><span>Total</span><span id="checkoutTotal">€0,00</span></div>
+                </div>
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button" onclick="closeCheckout()" class="checkout-btn secondary" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="checkout-btn" style="flex: 2;" id="submit-payment">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about"><h3>ACOUSTIFIC</h3><p>Science-based acoustic solutions. Designed in the Netherlands.</p><p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p></div>
+            <div class="footer-links"><h4>Products</h4><a href="/Products">Absorption Panels</a><a href="/Products">Bass Traps</a><a href="/Products">Diffusers</a><a href="/Products">Ceiling Panels</a></div>
+            <div class="footer-links"><h4>Company</h4><a href="/About-us">About Us</a><a href="/Contact">Contact</a><a href="/Blog">Blog</a><a href="/Collaborate">Collaborate</a></div>
+            <div class="footer-contact"><h4>Contact</h4><p>Nederhof 3Q, Berlicum</p><p>+31 73 3690489</p><p>info@acoustific.com</p><div class="social-links"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Acoustific. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="#">Terms &amp; Conditions</a></p></div>
+    </footer>
+        
+    <script>
+    let stripe;
+    let elements;
+    let cardElement;
+    let selectedPaymentMethod = 'card';
+    let isProcessing = false;
+    let shippingOptions = [];
+    let currentShippingCost = 12.95;
+    let shippingOptionsLoaded = false;
+    let discount = 0;
+    let discountAmount = 0;
+    let freeShipping = false;
+    let promoCodeApplied = null;
+
+    let emailjsConfig = null;
+
+    async function loadEmailJSConfig() {
+        try {
+            const response = await fetch('/api/emailjs-config');
+            if (!response.ok) throw new Error('Could not load EmailJS config');
+            emailjsConfig = await response.json();
+            if (emailjsConfig.publicKey) {
+                emailjs.init(emailjsConfig.publicKey);
+                console.log('✅ EmailJS initialized');
+            }
+        } catch (err) {
+            console.error('❌ EmailJS config error:', err.message);
+        }
+    }
+
+    function toggleBusinessFields(isBusiness) {
+        const businessFields = document.getElementById('businessFields');
+        if (isBusiness) {
+            businessFields.style.display = 'block';
+        } else {
+            businessFields.style.display = 'none';
+            const companyName = document.getElementById('companyName');
+            if (companyName) companyName.value = '';
+        }
+    }
+    
+    function getCart() {
+        try { 
+            const cart = localStorage.getItem('acoustificCart');
+            return cart ? JSON.parse(cart) : []; 
+        } catch (e) { 
+            return []; 
+        }
+    }
+    
+    function saveCart(cart) {
+        try { 
+            localStorage.setItem('acoustificCart', JSON.stringify(cart)); 
+            updateNavCart();
+            renderCart();
+        } catch (e) { 
+            console.warn('Could not save cart:', e); 
+        }
+    }
+    
+    function updateNavCart() {
+        const cart = getCart();
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+    }
+    
+    function formatPrice(price) { 
+        return '€' + price.toFixed(2).replace('.', ','); 
+    }
+    
+    function generateCartItemId() {
+        return Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+    }
+    
+    function getProductImage(item) {
+        if (item.image && item.image.startsWith('./')) return item.image;
+        
+        const imageMap = {
+            'test-product': './images/credit-card-test.png',
+            'Test Payment Product': './images/credit-card-test.png',
+            's5-panel': './images/s5.webp',
+            'S5 Acoustic Panel': './images/s5.webp',
+            's10-panel': './images/Absorption.webp',
+            'S10 Acoustic Panel': './images/Absorption.webp',
+            's10-mini': './images/S10Paneel.webp',
+            'S10 Mini Acoustic Panel': './images/S10Paneel.webp',
+            's20-bass-trap': './images/BassTraps.webp',
+            'S20 Bass Traps': './images/BassTraps.webp',
+            'ceiling-panel': './images/Ceiling-panels1880.webp',
+            'Acoustic Ceiling Panels': './images/Ceiling-panels1880.webp',
+            'art-panel': './images/artpaneel1.webp',
+            'Art Panels': './images/artpaneel1.webp',
+            'printing-service': './images/AccousticReq.webp',
+            'Printing on Acoustical Fabric': './images/AccousticReq.webp',
+            'envizol-oh50': './images/envizol.webp',
+            'Envizol OH 50': './images/envizol.webp',
+            's30-diffuser': './images/Diffuser1.webp',
+            'S30 Acoustific Diffusers': './images/Diffuser1.webp',
+            'abfuser-s40': './images/Artboard-1-copy-8-1200x1372.webp',
+            'Acoustific Abfusers': './images/Artboard-1-copy-8-1200x1372.webp'
+        };
+        
+        if (item.id && imageMap[item.id]) return imageMap[item.id];
+        if (item.name && imageMap[item.name]) return imageMap[item.name];
+        
+        if (item.name) {
+            const nameLower = item.name.toLowerCase();
+            if (nameLower.includes('s5')) return './images/s5.webp';
+            if (nameLower.includes('s10') && nameLower.includes('mini')) return './images/S10Paneel.webp';
+            if (nameLower.includes('s10')) return './images/Absorption.webp';
+            if (nameLower.includes('bass')) return './images/BassTraps.webp';
+            if (nameLower.includes('ceiling')) return './images/Ceiling-panels1880.webp';
+            if (nameLower.includes('art')) return './images/artpaneel1.webp';
+            if (nameLower.includes('print')) return './images/AccousticReq.webp';
+            if (nameLower.includes('envizol')) return './images/envizol.webp';
+            if (nameLower.includes('diffuser')) return './images/Diffuser1.webp';
+            if (nameLower.includes('abfuser')) return './images/Artboard-1-copy-8-1200x1372.webp';
+        }
+        return null;
+    }
+    
+    async function validatePromoCode(code, subtotal) {
+        try {
+            const response = await fetch('/api/validate-promo', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code: code, subtotal: subtotal })
+            });
+            return await response.json();
+        } catch (error) {
+            return { valid: false, error: 'Could not validate promo code' };
+        }
+    }
+    
+    async function applyPromoCode() {
+        const input = document.getElementById('promoCode');
+        const code = input.value.trim();
+        if (!code) { showPromoMessage('Please enter a promo code', '#ff4444'); return; }
+        const cart = getCart();
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+        const promoBtn = document.querySelector('.promo-btn');
+        const originalText = promoBtn.innerHTML;
+        promoBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        promoBtn.disabled = true;
+        const result = await validatePromoCode(code, subtotal);
+        promoBtn.innerHTML = originalText;
+        promoBtn.disabled = false;
+        if (result.valid) {
+            discount = result.discountPercentage / 100;
+            discountAmount = result.discountAmount;
+            freeShipping = result.freeShipping;
+            promoCodeApplied = code;
+            if (freeShipping) { currentShippingCost = 0; showPromoMessage(`✓ ${result.description} applied! Shipping is free!`, '#D4AF37'); }
+            else if (discount > 0) { showPromoMessage(`✓ ${result.description} applied! You saved ${formatPrice(discountAmount)}`, '#D4AF37'); }
+            promoBtn.disabled = true;
+            input.disabled = true;
+            renderCart();
+        } else {
+            showPromoMessage(`✗ ${result.error || 'Invalid promo code'}`, '#ff4444');
+            discount = 0; discountAmount = 0; freeShipping = false; promoCodeApplied = null;
+            renderCart();
+        }
+    }
+    
+    function showPromoMessage(message, color) {
+        const messageDiv = document.getElementById('promoMessage');
+        if (messageDiv) {
+            messageDiv.innerHTML = message;
+            messageDiv.style.color = color;
+            messageDiv.style.display = 'block';
+            setTimeout(() => { if (messageDiv.innerHTML === message) messageDiv.style.display = 'none'; }, 5000);
+        }
+    }
+    
+    async function loadShippingOptions() {
+        try {
+            const response = await fetch('/api/shipping-options');
+            if (!response.ok) throw new Error('Failed to load shipping options');
+            const data = await response.json();
+            shippingOptions = data.options || [];
+            if (shippingOptions.length === 0) {
+                shippingOptions = [
+                    { id: 'standard', name: 'Standard Shipping', price: 12.95, estimated_days: '2-3', icon: 'fa-truck', active: true },
+                    { id: 'express', name: 'Express Shipping', price: 24.95, estimated_days: '1', icon: 'fa-rocket', active: true },
+                    { id: 'pickup', name: 'Pickup from Berlicum', price: 0, estimated_days: '', icon: 'fa-store', active: true }
+                ];
+            }
+            const defaultOption = shippingOptions.find(opt => opt.active !== false) || shippingOptions[0];
+            if (defaultOption && !freeShipping) currentShippingCost = defaultOption.price;
+            else if (freeShipping) currentShippingCost = 0;
+            shippingOptionsLoaded = true;
+            renderCart();
+        } catch (error) {
+            console.error('Error loading shipping options:', error);
+            shippingOptions = [
+                { id: 'standard', name: 'Standard Shipping', price: 12.95, estimated_days: '2-3', icon: 'fa-truck', active: true },
+                { id: 'express', name: 'Express Shipping', price: 24.95, estimated_days: '1', icon: 'fa-rocket', active: true },
+                { id: 'pickup', name: 'Pickup from Berlicum', price: 0, estimated_days: '', icon: 'fa-store', active: true }
+            ];
+            currentShippingCost = 12.95;
+            shippingOptionsLoaded = true;
+            renderCart();
+        }
+    }
+    
+    function renderShippingOptions() {
+        if (!shippingOptionsLoaded || !shippingOptions.length) {
+            return '<div class="shipping-title">SHIPPING METHOD</div><div class="shipping-loading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+        }
+        let html = '<div class="shipping-title">SHIPPING METHOD</div>';
+        shippingOptions.forEach(option => {
+            if (option.active === false) return;
+            const isSelected = currentShippingCost === option.price;
+            const priceFormatted = option.price === 0 ? 'Free' : formatPrice(option.price);
+            const estimateText = option.estimated_days ? ` (${option.estimated_days} days)` : '';
+            const disabled = freeShipping ? 'disabled' : '';
+            html += `<div class="shipping-option ${isSelected ? 'selected' : ''}" onclick="${!freeShipping ? `selectShippingOption('${option.id}', ${option.price})` : ''}"><input type="radio" name="shipping" ${isSelected ? 'checked' : ''} ${disabled}><label><div class="shipping-name"><i class="fas ${option.icon || 'fa-truck'}"></i><span>${option.name}${estimateText}</span></div><span class="shipping-price">${priceFormatted}</span></label></div>`;
+        });
+        if (freeShipping) html += '<div style="margin-top: 0.5rem; color: #D4AF37;"><i class="fas fa-gift"></i> Free shipping applied!</div>';
+        return html;
+    }
+    
+    window.selectShippingOption = function(id, price) {
+        if (!freeShipping) { currentShippingCost = price; renderCart(); }
+    };
+    
+    function calculateTotals() {
+        const cart = getCart();
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+        const discountedSubtotal = subtotal - discountAmount;
+        const shippingCost = freeShipping ? 0 : currentShippingCost;
+        const vat = (discountedSubtotal + shippingCost) * 0.21;
+        const total = discountedSubtotal + shippingCost + vat;
+        return { subtotal, discountedSubtotal, vat, total, shippingCost };
+    }
+    
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    function renderCart() {
+        const cartMain = document.getElementById('cartMain');
+        const cart = getCart();
+        if (!cartMain) return;
+        if (cart.length === 0) {
+            cartMain.innerHTML = `<div class="cart-items" style="grid-column: 1 / -1;"><div class="empty-cart"><i class="fas fa-shopping-cart"></i><h3>Your cart is empty</h3><p>Looks like you haven't added any products yet.</p><a href="/Products" class="continue-shopping">BROWSE PRODUCTS</a></div></div>`;
+            return;
+        }
+        const { subtotal, discountedSubtotal, vat, total, shippingCost } = calculateTotals();
+        cartMain.innerHTML = `
+            <div class="cart-items">
+                <div class="cart-header"><h2>Your Items</h2><div class="cart-count-badge">${cart.length} item${cart.length !== 1 ? 's' : ''}</div></div>
+                ${cart.map(item => {
+                    const imagePath = getProductImage(item);
+                    const itemTotal = (item.price * (item.quantity || 1));
+                    const itemId = item.cartItemId || item.id || generateCartItemId();
+                    return `<div class="cart-item" data-id="${itemId}"><div class="item-image">${imagePath ? `<img loading="lazy" src="${imagePath}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">` : ''}<i class="fas fa-cube" style="font-size: 2.5rem; color: #D4AF37; opacity: 0.7; display: ${imagePath ? 'none' : 'flex'};"></i></div><div class="item-details"><h3>${escapeHtml(item.name)}</h3><div class="item-category">${item.category || 'Acoustic Panel'}</div><div class="item-options">${item.color ? `<span>Color: ${escapeHtml(item.color)}</span>` : ''}${item.wood ? `<span>Finish: ${escapeHtml(item.wood)}</span>` : ''}${item.thickness ? `<span>Thickness: ${escapeHtml(item.thickness)}</span>` : ''}${item.size ? `<span>Size: ${escapeHtml(item.size)}</span>` : ''}</div></div><div class="item-price">${formatPrice(item.price)}</div><div class="item-quantity"><button class="quantity-btn" onclick="updateQuantity('${itemId}', -1)">−</button><span class="quantity-value">${item.quantity || 1}</span><button class="quantity-btn" onclick="updateQuantity('${itemId}', 1)">+</button></div><div class="item-total">${formatPrice(itemTotal)}</div><div class="remove-item" onclick="removeItem('${itemId}')"><i class="fas fa-times"></i></div></div>`;
+                }).join('')}
+                <div class="sample-note"><p><i class="fas fa-info-circle"></i> Need samples? <a href="#" onclick="alert('Free samples for B2B partners - please contact us!')">Order free samples</a> for B2B partners.</p></div>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-title">Order Summary</div>
+                <div class="summary-row"><span>Subtotal (${cart.length} items)</span><span>${formatPrice(subtotal)}</span></div>
+                ${discountAmount > 0 ? `<div class="summary-row" style="color: #D4AF37;"><span>Discount (${(discount * 100).toFixed(0)}%)</span><span>-${formatPrice(discountAmount)}</span></div>` : ''}
+                <div class="summary-row"><span>Shipping</span><span id="shippingCostDisplay">${freeShipping ? 'FREE' : formatPrice(shippingCost)}</span></div>
+                <div class="summary-row"><span>VAT (21%)</span><span>${formatPrice(vat)}</span></div>
+                <div class="summary-row total"><span>Total (incl. VAT)</span><span>${formatPrice(total)}</span></div>
+                <div class="promo-section"><div class="promo-title">PROMO CODE</div><div class="promo-input-group"><input type="text" class="promo-input" placeholder="Enter code" id="promoCode" value="${promoCodeApplied || ''}" ${promoCodeApplied ? 'disabled' : ''}><button class="promo-btn" onclick="applyPromoCode()" ${promoCodeApplied ? 'disabled' : ''}>Apply</button></div><div id="promoMessage" style="display: ${discountAmount > 0 || freeShipping ? 'block' : 'none'};"></div></div>
+                <div class="shipping-section" id="shippingOptionsContainer">${renderShippingOptions()}</div>
+                <div class="checkout-buttons"><button class="checkout-btn" onclick="openCheckout()">PROCEED TO CHECKOUT <i class="fas fa-arrow-right"></i></button><a href="/Products" class="checkout-btn secondary">CONTINUE SHOPPING</a></div>
+                <div class="payment-methods"><p style="color: #666; font-size: 0.8rem;">We accept</p><div class="payment-icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-amex"></i><i class="fab fa-cc-paypal"></i><i class="fab fa-ideal"></i></div></div>
+                <div class="security-badge"><i class="fas fa-lock"></i> Secure checkout · SSL encrypted</div>
+            </div>`;
+    }
+    
+    function updateQuantity(itemId, change) {
+        const cart = getCart();
+        const item = cart.find(i => (i.cartItemId === itemId || i.id === itemId));
+        if (item) { item.quantity = Math.max(1, (item.quantity || 1) + change); saveCart(cart); }
+    }
+    
+    function removeItem(itemId) {
+        let cart = getCart();
+        cart = cart.filter(item => (item.cartItemId !== itemId && item.id !== itemId));
+        saveCart(cart);
+    }
+    
+    async function initStripe() {
+        const checkStripe = () => typeof Stripe !== 'undefined';
+        let attempts = 0;
+        while (!checkStripe() && attempts < 50) {
+            await new Promise(resolve => setTimeout(resolve, 100));
+            attempts++;
+        }
+        if (!checkStripe()) {
+            console.error('Stripe SDK could not be loaded');
+            return false;
+        }
+        try {
+            const response = await fetch('/api/stripe-key');
+            if (!response.ok) throw new Error('Could not fetch Stripe key');
+            const data = await response.json();
+            if (data.key) {
+                stripe = Stripe(data.key);
+                createCardElement();
+                console.log('✅ Stripe ready');
+                return true;
+            }
+        } catch (error) {
+            console.error('Stripe setup error:', error);
+        }
+        return false;
+    }
+
+    function createCardElement() {
+        if (!stripe) return;
+        try {
+            elements = stripe.elements();
+            const cardContainer = document.getElementById('card-element');
+            if (cardContainer) {
+                cardElement = elements.create('card', {
+                    style: { base: { color: '#FFFFFF', fontFamily: '"Space Grotesk", sans-serif', fontSize: '16px', '::placeholder': { color: '#AAAAAA' } } }
+                });
+                cardElement.mount('#card-element');
+                cardElement.on('change', (event) => {
+                    const displayError = document.getElementById('card-errors');
+                    if (displayError) displayError.textContent = event.error ? event.error.message : '';
+                });
+            }
+        } catch (error) {
+            console.error('Error creating card element:', error);
+        }
+    }
+    
+    // 🔥 FIXED: Process payment with correct redirect URL
+    async function processPayment(event) {
+        event.preventDefault();
+        if (isProcessing) return false;
+        
+        const firstName = document.getElementById('firstName')?.value.trim();
+        const lastName = document.getElementById('lastName')?.value.trim();
+        const email = document.getElementById('email')?.value.trim();
+        const phone = document.getElementById('phone')?.value.trim();
+        const street = document.getElementById('street')?.value.trim();
+        const houseNumber = document.getElementById('houseNumber')?.value.trim();
+        const city = document.getElementById('city')?.value.trim();
+        const postal = document.getElementById('postal')?.value.trim();
+        const country = document.getElementById('country')?.value;
+        
+        if (!firstName || !lastName || !email || !phone || !street || !houseNumber || !city || !postal) {
+            showError('Please fill in all required fields');
+            return false;
+        }
+        
+        if (!email.includes('@')) {
+            showError('Please enter a valid email address');
+            return false;
+        }
+        
+        isProcessing = true;
+        const submitBtn = document.getElementById('submit-payment');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<span class="loading-spinner"></span> Processing...';
+        submitBtn.disabled = true;
+        
+        try {
+            const cart = getCart();
+            const { total, shippingCost, subtotal, vat } = calculateTotals();
+            
+            console.log('💰 Total amount: €', total);
+            console.log('💰 Payment method:', selectedPaymentMethod);
+            
+            // Order data
+            const orderData = {
+                orderId: 'ORD-' + Date.now().toString().slice(-8) + '-' + Math.random().toString(36).substr(2, 4).toUpperCase(),
+                customer: {
+                    firstName, lastName,
+                    fullName: `${firstName} ${lastName}`,
+                    email, phone,
+                    address: { street, houseNumber, city, postalCode: postal, country }
+                },
+                order: {
+                    items: cart.map(item => ({
+                        name: item.name, quantity: item.quantity || 1,
+                        price: item.price, total: item.price * (item.quantity || 1)
+                    })),
+                    subtotal, shipping: shippingCost, vat, total
+                },
+                paymentMethod: selectedPaymentMethod,
+                formattedDate: new Date().toLocaleString('en-US')
+            };
+            
+            // Save order BEFORE payment
+            localStorage.setItem('pendingOrder', JSON.stringify(orderData));
+            
+            // Create payment intent
+            const requestBody = {
+                amount: total,
+                customerEmail: email,
+                method: selectedPaymentMethod
+            };
+            
+            if (selectedPaymentMethod === 'ideal') {
+                requestBody.bank = document.getElementById('idealBank')?.value || 'ing';
+            }
+            
+            const response = await fetch('/api/create-payment-intent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(requestBody)
+            });
+            
+            const data = await response.json();
+            if (data.error) throw new Error(data.error);
+            
+            console.log('✅ Payment intent created:', data.id);
+            
+            // Save order with payment intent ID
+            localStorage.setItem('pendingOrder_' + data.id, JSON.stringify(orderData));
+            
+            // Stripe payment
+            if (!stripe) await initStripe();
+            
+            // 🔥 FIXED: Use correct redirect URL for English version
+            const returnUrl = window.location.origin + '/Order-Success?payment_intent=' + data.id + '&order_id=' + orderData.orderId;
+            
+            let result;
+            
+            switch(selectedPaymentMethod) {
+                case 'ideal':
+                    result = await stripe.confirmIdealPayment(data.clientSecret, {
+                        payment_method: { ideal: { bank: requestBody.bank } },
+                        return_url: returnUrl
+                    });
+                    break;
+                    
+                case 'paypal':
+                    result = await stripe.confirmPayPalPayment(data.clientSecret, {
+                        return_url: returnUrl
+                    });
+                    break;
+                    
+                case 'klarna':
+                    result = await stripe.confirmKlarnaPayment(data.clientSecret, {
+                        payment_method: {
+                            billing_details: {
+                                name: orderData.customer.fullName,
+                                email: email
+                            }
+                        },
+                        return_url: returnUrl
+                    });
+                    break;
+                    
+                case 'bancontact':
+                    result = await stripe.confirmBancontactPayment(data.clientSecret, {
+                        payment_method: {
+                            billing_details: {
+                                name: orderData.customer.fullName,
+                                email: email
+                            }
+                        },
+                        return_url: returnUrl
+                    });
+                    break;
+                    
+                case 'card':
+                default:
+                    if (!cardElement) throw new Error('Card element not initialized');
+                    result = await stripe.confirmCardPayment(data.clientSecret, {
+                        payment_method: {
+                            card: cardElement,
+                            billing_details: {
+                                name: orderData.customer.fullName,
+                                email: email,
+                                phone: phone,
+                                address: {
+                                    line1: `${street} ${houseNumber}`,
+                                    city: city,
+                                    postal_code: postal,
+                                    country: country
+                                }
+                            }
+                        }
+                    });
+                    break;
+            }
+            
+            if (result.error) throw new Error(result.error.message);
+            
+            // For card payments that succeed immediately
+            if (selectedPaymentMethod === 'card' && result.paymentIntent && result.paymentIntent.status === 'succeeded') {
+                localStorage.removeItem('acoustificCart');
+                renderCart();
+                updateNavCart();
+                closeCheckout();
+                window.location.href = '/Order-Success?payment_intent=' + data.id + '&order_id=' + orderData.orderId;
+            }
+            
+            // For redirect methods (iDEAL, PayPal, Klarna, Bancontact) - Stripe redirects automatically
+            
+        } catch (error) {
+            console.error('Payment error:', error);
+            showError(error.message || 'Payment failed. Please try again.');
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            isProcessing = false;
+        }
+        
+        isProcessing = false;
+    }
+    
+    function showError(message) {
+        const errorDiv = document.getElementById('checkoutError');
+        if (errorDiv) {
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => errorDiv.style.display = 'none', 5000);
+        } else {
+            alert(message);
+        }
+    }
+    
+    function selectPaymentMethod(method) {
+        selectedPaymentMethod = method;
+        const buttons = { card: 'payment-card-btn', ideal: 'payment-ideal-btn', klarna: 'payment-klarna-btn', paypal: 'payment-paypal-btn', bancontact: 'payment-bancontact-btn' };
+        Object.values(buttons).forEach(id => { const btn = document.getElementById(id); if (btn) btn.classList.remove('active'); });
+        const activeBtn = document.getElementById(buttons[method]);
+        if (activeBtn) activeBtn.classList.add('active');
+        const forms = { card: 'card-payment-form', ideal: 'ideal-payment-form', klarna: 'klarna-payment-form', paypal: 'paypal-payment-form', bancontact: 'bancontact-payment-form' };
+        Object.values(forms).forEach(id => { const form = document.getElementById(id); if (form) form.classList.add('hidden'); });
+        const activeForm = document.getElementById(forms[method]);
+        if (activeForm) activeForm.classList.remove('hidden');
+    }
+    
+    async function openCheckout() {
+        const cart = getCart();
+        if (cart.length === 0) { alert('Your cart is empty!'); return; }
+        const { subtotal, vat, total, shippingCost } = calculateTotals();
+        document.getElementById('checkoutSubtotal').textContent = formatPrice(subtotal);
+        document.getElementById('checkoutShipping').textContent = freeShipping ? 'FREE' : formatPrice(shippingCost);
+        document.getElementById('checkoutVAT').textContent = formatPrice(vat);
+        document.getElementById('checkoutTotal').textContent = formatPrice(total);
+        selectPaymentMethod('card');
+        document.getElementById('checkoutModal').style.display = 'flex';
+        const initialized = await initStripe();
+        if (!initialized) showError('Could not initialize payment system.');
+    }
+    
+    function closeCheckout() {
+        document.getElementById('checkoutModal').style.display = 'none';
+        const form = document.getElementById('checkoutForm');
+        if (form) form.reset();
+        toggleBusinessFields(false);
+    }
+    
+    function initHamburger() {
+        const hamburger = document.getElementById('hamburger');
+        const sidePanel = document.getElementById('sidePanel');
+        const overlay = document.getElementById('sidePanelOverlay');
+        if (!hamburger || !sidePanel || !overlay) return;
+        function closePanel() { sidePanel.classList.remove('active'); overlay.classList.remove('active'); hamburger.classList.remove('active'); }
+        function openPanel() { sidePanel.classList.add('active'); overlay.classList.add('active'); hamburger.classList.add('active'); }
+        hamburger.addEventListener('click', (e) => { e.stopPropagation(); sidePanel.classList.contains('active') ? closePanel() : openPanel(); });
+        overlay.addEventListener('click', closePanel);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePanel(); closeCheckout(); } });
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        loadEmailJSConfig();
+        updateNavCart();
+        loadShippingOptions();
+        renderCart();
+        initHamburger();
+    });
+    
+    window.updateQuantity = updateQuantity;
+    window.removeItem = removeItem;
+    window.applyPromoCode = applyPromoCode;
+    window.openCheckout = openCheckout;
+    window.closeCheckout = closeCheckout;
+    window.selectPaymentMethod = selectPaymentMethod;
+    window.processPayment = processPayment;
+    window.selectShippingOption = selectShippingOption;
+    </script>
+
+</body></html>

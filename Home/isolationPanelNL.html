@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Acoustific | Silence Art - Professionele Geluidisolatie voor Wanden & Deuren</title>
+    <meta name="description" content="Acoustific biedt Silence Art: hoogwaardige geluidisolatie voor wanden en deuren. Verbeter het wooncomfort met onze akoestische oplossingen. Gratis advies en maatwerk.">
+    <meta name="keywords" content="Acoustific, Silence Art, geluidisolatie, geluiddemping, wandisolatie, deurisolatie, akoestiek, geluidswerend, woningisolatie, akoestische panelen, vilt, hout">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="author" content="Acoustific">
+    <meta name="publisher" content="Acoustific">
+    <link rel="canonical" href="https://www.acoustific.com/geluidisolatie-wanden-deuren">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.acoustific.com/geluidisolatie-wanden-deuren">
+    <meta property="og:title" content="Acoustific | Silence Art - Geluidisolatie voor Wanden & Deuren">
+    <meta property="og:description" content="Silence Art van Acoustific: hoogwaardige geluidisolatie voor wanden en deuren. Verbeter het wooncomfort met onze akoestische oplossingen. Gratis advies.">
+    <meta property="og:image" content="https://www.acoustific.com/images/acoustific-og.jpg">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:site_name" content="Acoustific">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Acoustific | Silence Art - Geluidisolatie voor Wanden & Deuren">
+    <meta name="twitter:description" content="Silence Art van Acoustific: hoogwaardige geluidisolatie voor wanden en deuren. Verbeter het wooncomfort met onze akoestische oplossingen.">
+    <meta name="twitter:image" content="https://www.acoustific.com/images/acoustific-og.jpg">
+    <meta name="geo.region" content="NL-NB">
+    <meta name="geo.placename" content="Berlicum">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== CSS STYLES ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Space Grotesk', sans-serif; background: #0A0A0A; color: #FFFFFF; overflow-x: hidden; }
+        body.menu-open { overflow: hidden; }
+        html { scroll-behavior: smooth; }
+        
+        .skip-link { position: absolute; top: -40px; left: 0; background: #D4AF37; color: #0A0A0A; padding: 8px 16px; text-decoration: none; z-index: 1001; transition: top 0.2s ease; }
+        .skip-link:focus { top: 0; }
+        
+        /* NAVIGATION BAR - Fixed at top of page */
+        nav { position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212,175,55,0.1); }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 40px; width: auto; margin-right: 10px; object-fit: contain; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; color: #FFF; }
+        .logo-text span { color: #D4AF37; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: #FFF; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #D4AF37; }
+        
+        .cart-icon { position: relative; margin-left: 1rem; }
+        .cart-icon a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); color: #FFF; font-size: 1.2rem; transition: all 0.3s; text-decoration: none; border-radius: 50%; }
+        .cart-icon a:hover { background: #D4AF37; color: #0A0A0A; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: #D4AF37; color: #0A0A0A; font-size: 0.7rem; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #0A0A0A; }
+        
+        /* MOBILE HAMBURGER MENU */
+        .hamburger { display: none; flex-direction: column; cursor: pointer; z-index: 1001; padding: 10px; background: transparent; border: none; }
+        .hamburger span { width: 30px; height: 3px; background: #D4AF37; margin: 3px 0; transition: 0.4s; border-radius: 3px; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(8px, -8px); }
+        
+        /* SIDE PANEL - Mobile menu */
+        .side-panel { position: fixed; top: 0; right: -100%; width: 85%; max-width: 350px; height: 100vh; background: #0A0A0A; border-left: 2px solid rgba(212,175,55,0.3); z-index: 1000; transition: right 0.3s ease; padding: 6rem 2rem 2rem; box-shadow: -5px 0 30px rgba(0,0,0,0.8); overflow-y: auto; }
+        .side-panel.active { right: 0; }
+        .side-panel-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(3px); z-index: 999; display: none; }
+        .side-panel-overlay.active { display: block; }
+        .side-panel-links { display: flex; flex-direction: column; gap: 1.5rem; }
+        .side-panel-links a { color: #FFF; text-decoration: none; font-size: 1.3rem; font-weight: 500; padding: 1rem; border-bottom: 1px solid rgba(212,175,55,0.2); transition: all 0.3s; }
+        .side-panel-links a:hover, .side-panel-links a.active { color: #D4AF37; border-bottom-color: #D4AF37; padding-left: 1.5rem; }
+        .side-panel .cart-icon { margin: 2rem 0 0; display: flex; justify-content: center; }
+        .side-panel .cart-icon a { width: 50px; height: 50px; font-size: 1.5rem; }
+        
+        /* HERO SECTION */
+        .hero { height: 80vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; background: transparent; overflow: hidden; }
+        #sound-wave-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; max-width: 1000px; margin: 0 2rem; }
+        .hero-badge { display: inline-block; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); color: #D4AF37; padding: 0.5rem 1rem; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 2rem; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.2s; }
+        .hero-title { font-size: clamp(2rem,6vw,4rem); font-weight: 700; margin-bottom: 1.5rem; color: #FFF; line-height: 1.2; }
+        .hero-title span { color: #D4AF37; }
+        .hero-description { color: #CCC; font-size: 1.1rem; line-height: 1.5; max-width: 700px; margin: 0 auto 2rem; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.6s; }
+        .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.8s; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .cta-button-primary { display: inline-block; padding: 1rem 2rem; background: #D4AF37; border: 2px solid #D4AF37; color: #0A0A0A; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; transition: all 0.3s; cursor: pointer; border-radius: 50px; }
+        .cta-button-primary:hover { background: transparent; color: #D4AF37; transform: translateY(-2px); }
+        .cta-button-tertiary { display: inline-block; padding: 1rem 2rem; background: transparent; border: 2px solid #D4AF37; color: #D4AF37; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; transition: all 0.3s; cursor: pointer; border-radius: 50px; }
+        .cta-button-tertiary:hover { background: #D4AF37; color: #0A0A0A; transform: translateY(-2px); }
+        
+        .trust-badges { background: #050505; padding: 2rem 4rem; border-bottom: 1px solid rgba(212,175,55,0.1); overflow-x: auto; }
+        .trust-badges-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; gap: 1.5rem; min-width: min-content; }
+        .trust-badge { display: flex; align-items: center; gap: 1rem; color: #AAA; white-space: nowrap; transition: transform 0.3s; }
+        .trust-badge:hover { transform: translateY(-3px); }
+        .trust-badge i { color: #D4AF37; font-size: 1.5rem; }
+        
+        section { padding: 5rem 4rem; position: relative; background: #0A0A0A; opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+        section.visible { opacity: 1; transform: translateY(0); }
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 4rem; }
+        .section-subtitle { color: #D4AF37; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
+        .section-title { font-size: clamp(2rem,4vw,3rem); font-weight: 600; margin-bottom: 1.5rem; }
+        .section-description { color: #AAA; font-size: 1.1rem; line-height: 1.6; }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+        .info-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); padding: 2rem; border-radius: 20px; transition: all 0.3s; height: 100%; }
+        .info-card:hover { border-color: #D4AF37; transform: translateY(-5px); }
+        .info-icon { width: 70px; height: 70px; background: rgba(212,175,55,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+        .info-icon i { font-size: 2rem; color: #D4AF37; }
+        .info-card h3 { font-size: 1.3rem; margin-bottom: 1rem; color: #D4AF37; }
+        .info-card p { color: #CCC; line-height: 1.6; }
+        
+        .materials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 2rem; }
+        .material-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); padding: 2rem; border-radius: 20px; display: flex; gap: 1.5rem; transition: all 0.3s; }
+        .material-item:hover { border-color: #D4AF37; background: rgba(212,175,55,0.05); }
+        .material-icon { flex-shrink: 0; width: 60px; height: 60px; background: rgba(212,175,55,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .material-icon i { font-size: 1.8rem; color: #D4AF37; }
+        .material-content h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #D4AF37; }
+        .material-content p { color: #AAA; line-height: 1.6; }
+        
+        .applications-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .app-card { text-align: center; padding: 2rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); border-radius: 20px; transition: all 0.3s; }
+        .app-card:hover { border-color: #D4AF37; transform: translateY(-5px); }
+        .app-icon { width: 70px; height: 70px; margin: 0 auto 1rem; background: rgba(212,175,55,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .app-icon i { font-size: 1.8rem; color: #D4AF37; }
+        .app-card h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .app-card p { color: #AAA; font-size: 0.85rem; }
+        
+        .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .faq-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); border-radius: 16px; padding: 1.5rem; transition: all 0.3s; }
+        .faq-item:hover { border-color: #D4AF37; }
+        .faq-item h4 { color: #D4AF37; margin-bottom: 0.8rem; font-size: 1.1rem; }
+        .faq-item p { color: #AAA; line-height: 1.6; }
+        
+        .contact-section { background: #050505; }
+        .contact-container { background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%); border: 1px solid rgba(212,175,55,0.2); border-radius: 24px; padding: 3rem; margin-top: 2rem; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-info h3 { color: #D4AF37; font-size: 1.5rem; margin-bottom: 1rem; }
+        .contact-info p { color: #CCC; line-height: 1.8; margin-bottom: 1.5rem; }
+        .contact-detail { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; color: #AAA; }
+        .contact-detail i { color: #D4AF37; width: 25px; }
+        .contact-detail a { color: #D4AF37; text-decoration: none; }
+        
+        /* ----- CONTACT BUTTON SECTION (replaces form) ----- */
+        .contact-cta-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 400px;
+            text-align: center;
+        }
+        
+        .contact-cta-wrapper .big-icon {
+            font-size: 4rem;
+            color: #D4AF37;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-cta-wrapper h3 {
+            font-size: 2rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-cta-wrapper p {
+            color: #AAAAAA;
+            max-width: 450px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        
+        .cta-button-gold {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: #D4AF37;
+            border: 2px solid #D4AF37;
+            color: #0A0A0A;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-radius: 50px;
+        }
+        
+        .cta-button-gold:hover {
+            background: transparent;
+            color: #D4AF37;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.3);
+        }
+        
+        .cta-button-gold i {
+            margin-right: 10px;
+        }
+        
+        /* Responsive fix for contact section */
+        @media (max-width: 768px) {
+            .contact-cta-wrapper {
+                min-height: 300px;
+                padding: 2rem 1rem;
+            }
+            .contact-cta-wrapper .big-icon {
+                font-size: 3rem;
+            }
+            .contact-cta-wrapper h3 {
+                font-size: 1.5rem;
+            }
+            .cta-button-gold {
+                padding: 1rem 2rem;
+                font-size: 0.9rem;
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        footer { background: #050505; padding: 4rem 4rem 2rem; border-top: 1px solid rgba(212,175,55,0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; max-width: 1400px; margin: 0 auto 4rem; }
+        .footer-about p { color: #AAA; line-height: 1.6; margin: 1.5rem 0; }
+        .footer-links h4 { color: #D4AF37; margin-bottom: 1.5rem; }
+        .footer-links a { display: block; color: #AAA; text-decoration: none; margin-bottom: 0.8rem; transition: all 0.3s; }
+        .footer-links a:hover { color: #D4AF37; transform: translateX(5px); display: inline-block; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+        .social-links a { width: 40px; height: 40px; border: 1px solid rgba(212,175,55,0.3); display: flex; align-items: center; justify-content: center; transition: all 0.3s; color: #AAA; text-decoration: none; border-radius: 50%; }
+        .social-links a:hover { background: #D4AF37; border-color: #D4AF37; color: #0A0A0A; transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(212,175,55,0.1); color: #666; max-width: 1400px; margin: 0 auto; }
+        .footer-bottom a { color: #D4AF37; text-decoration: none; }
+        
+        .floating-cta { position: fixed; bottom: 2rem; right: 2rem; z-index: 99; }
+        .floating-phone { background: #D4AF37; color: #0A0A0A; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: transform 0.3s; }
+        .floating-phone:hover { transform: scale(1.1); background: #c4a02e; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        @media (max-width: 1024px) { 
+            .info-grid { grid-template-columns: repeat(2, 1fr); } 
+            .applications-grid { grid-template-columns: repeat(2, 1fr); } 
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; } 
+            .nav-links { display: flex; } 
+            .hamburger { display: none; } 
+        }
+        @media (max-width: 768px) { 
+            nav { padding: 1rem 2rem; } 
+            .nav-links { display: none; } 
+            .hamburger { display: flex; } 
+            section { padding: 3rem 2rem; }
+            .info-grid, .materials-grid, .applications-grid, .faq-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .floating-cta { bottom: 1rem; right: 1rem; }
+            .floating-phone { width: 50px; height: 50px; font-size: 1.2rem; }
+            .hero-cta-group { flex-direction: column; gap: 0.8rem; }
+            .cta-button-primary, .cta-button-tertiary { width: 100%; text-align: center; }
+        }
+        @media (max-width: 480px) { 
+            .logo-text { font-size: 1.2rem; } 
+            .logo-img { height: 30px; }
+            .hero-title { font-size: 1.8rem; }
+            .hero-description { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Ga naar hoofdinhoud</a>
+    
+    <!-- ===== MOBILE SIDE PANEL ===== -->
+    <div class="side-panel-overlay" id="sidePanelOverlay" aria-hidden="true"></div>
+    <div class="side-panel" id="sidePanel" role="dialog" aria-label="Mobiel navigatiemenu" aria-hidden="true">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">Over ons</a>
+            <a href="/Services">Diensten</a>
+            <a href="/Products">Producten</a>
+            <a href="/Collaborate">Samenwerken</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Winkelwagen">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== MAIN NAVIGATION BAR ===== -->
+    <nav aria-label="Hoofdnavigatie">
+        <a href="/Home" class="logo-container" aria-label="Acoustific - Home">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">Over ons</a>
+            <a href="/Services">Diensten</a>
+            <a href="/Products">Producten</a>
+            <a href="/Collaborate">Samenwerken</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Winkelwagen">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </nav>
+    
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero-section" aria-label="Hero sectie">
+        <canvas id="sound-wave-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🎨 Silence Art — Nieuw bij Acoustific</div>
+            <h1 class="hero-title">Professionele Geluidisolatie <span>voor Wanden & Deuren</span></h1>
+            <p class="hero-description">Acoustific biedt Silence Art: hoogwaardige geluidisolatieoplossingen voor woningen en bedrijven. Onze systemen zijn ontworpen om storend geluid effectief te dempen, met oog voor design, veiligheid en duurzaamheid.</p>
+            <div class="hero-cta-group">
+                <a href="#info-overview" class="cta-button-primary">Ontdek Silence Art</a>
+                <a href="#contact" class="cta-button-tertiary">Gratis Advies</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ===== TRUST BADGES SECTION ===== -->
+    <div class="trust-badges" aria-label="Certificeringen en kenmerken">
+        <div class="trust-badges-container">
+            <div class="trust-badge"><i class="fas fa-fire-extinguisher"></i><span>Klasse A Brandveilig</span></div>
+            <div class="trust-badge"><i class="fas fa-leaf"></i><span>Gerecyclede Materialen</span></div>
+            <div class="trust-badge"><i class="fas fa-chart-line"></i><span>NRC 0.95 Prestaties</span></div>
+            <div class="trust-badge"><i class="fas fa-certificate"></i><span>CE Gecertificeerd</span></div>
+            <div class="trust-badge"><i class="fas fa-paint-brush"></i><span>Vilt & Hout Afwerking</span></div>
+        </div>
+    </div>
+    
+    <main id="main-content">
+        
+        <!-- ===== SECTION 1: OVERVIEW ===== -->
+        <section id="info-overview">
+            <div class="section-header">
+                <div class="section-subtitle">Silence Art — Geluidisolatie op Maat</div>
+                <h2 class="section-title">Stilte. Rust. <span>Design.</span></h2>
+                <p class="section-description">Met Silence Art creëren we een stille, comfortabele leefomgeving. Onze panelen zijn ontworpen om geluid effectief te dempen en tegelijkertijd een moderne uitstraling te geven die past bij elk interieur. Of je nu een studio, kantoor of woonkamer hebt — wij bieden maatwerk.</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Effectieve Geluiddemping</h3>
+                    <p>Onze panelen absorberen en isoleren geluid op een zeer effectieve manier. Stemmen, muziek of verkeerslawaai worden aanzienlijk verminderd, zodat jij kunt genieten van rust.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-waveform"></i></div>
+                    <h3>Modern Design</h3>
+                    <p>Acoustific combineert functionaliteit met esthetiek. Onze panelen zijn verkrijgbaar in vilt en hout, passend bij elke stijl. Zo wordt isolatie een designelement.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Thermische Isolatie als Bonus</h3>
+                    <p>Naast geluidsisolatie bieden onze panelen ook thermische voordelen. Ze helpen de temperatuur in huis te reguleren, wat bijdraagt aan een comfortabeler binnenklimaat en lagere energiekosten.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== SECTION 2: MATERIALS ===== -->
+        <section style="background: #050505;">
+            <div class="section-header">
+                <div class="section-subtitle">Materialen & Afwerking</div>
+                <h2 class="section-title">Vilt, Hout & <span>Eigen Design</span></h2>
+                <p class="section-description">Bij Acoustific staat veiligheid en kwaliteit voorop. We gebruiken alleen materialen die voldoen aan de hoogste normen. Silence Art is verkrijgbaar in hoogwaardig vilt en hout, met de mogelijkheid om je eigen logo, motief of print aan te brengen voor een unieke uitstraling.</p>
+            </div>
+            <div class="materials-grid">
+                <div class="material-item">
+                    <div class="material-icon"><i class="fas fa-cube"></i></div>
+                    <div class="material-content">
+                        <h3>Vilt — 8 Standaard Kleuren</h3>
+                        <p>Onze vilt panelen zijn verkrijgbaar in 8 prachtige standaard kleuren die passen bij elke interieurstijl. Het vilt is gemaakt van gerecycled PET, een milieuvriendelijk materiaal dat uitstekende geluidsabsorptie biedt.</p>
+                    </div>
+                </div>
+                <div class="material-item">
+                    <div class="material-icon"><i class="fas fa-tree"></i></div>
+                    <div class="material-content">
+                        <h3>Hout — 3 Houtsoorten</h3>
+                        <p>Kies uit 3 hoogwaardige houtsoorten voor een warme, natuurlijke uitstraling. Het hout combineert elegantie met uitstekende akoestische prestaties en past perfect in elk interieur.</p>
+                    </div>
+                </div>
+                <div class="material-item">
+                    <div class="material-icon"><i class="fas fa-palette"></i></div>
+                    <div class="material-content">
+                        <h3>Eigen Logo & Motief</h3>
+                        <p>Maak je panelen helemaal persoonlijk met je eigen logo, motief of print. Of het nu voor je bedrijf, studio of thuis is — wij maken het mogelijk. Jouw design, onze kwaliteit.</p>
+                    </div>
+                </div>
+                <div class="material-item">
+                    <div class="material-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="material-content">
+                        <h3>Mass-veer-massa Systeem</h3>
+                        <p>Dit geavanceerde systeem combineert verschillende lagen materialen om geluidstrillingen te absorberen en te blokkeren. Het resultaat is een superieure isolatieprestatie.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== SECTION 3: APPLICATIONS ===== -->
+        <section>
+            <div class="section-header">
+                <div class="section-subtitle">Toepassingen</div>
+                <h2 class="section-title">Waar Gebruik je <span>Silence Art?</span></h2>
+                <p class="section-description">Silence Art is geschikt voor vrijwel elke ruimte. Of je nu een studio, kantoor, slaapkamer of woonkamer hebt — wij bieden maatwerkoplossingen voor elke situatie.</p>
+            </div>
+            <div class="applications-grid">
+                <div class="app-card">
+                    <div class="app-icon"><i class="fas fa-microphone-alt"></i></div>
+                    <h4>Studio's & Muzieklokalen</h4>
+                    <p>Perfecte akoestiek voor opnames en muzieklessen.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon"><i class="fas fa-tv"></i></div>
+                    <h4>Thuisbioscopen</h4>
+                    <p>Filmbeleving zonder storend omgevingsgeluid.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon"><i class="fas fa-building"></i></div>
+                    <h4>Kantoren & Vergaderruimtes</h4>
+                    <p>Verhoog de concentratie en productiviteit.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon"><i class="fas fa-bed"></i></div>
+                    <h4>Slaapkamers</h4>
+                    <p>Rustige nachten zonder hinder van buitenaf.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon"><i class="fas fa-music"></i></div>
+                    <h4>Muziekscholen</h4>
+                    <p>Demp geluid tussen lesruimtes voor optimaal leerklimaat.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon"><i class="fas fa-heartbeat"></i></div>
+                    <h4>Medische Praktijken</h4>
+                    <p>Privacy en rust voor patiënten en behandelaars.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon"><i class="fas fa-utensils"></i></div>
+                    <h4>Restaurants & Horeca</h4>
+                    <p>Creëer een aangename sfeer zonder geluidsoverlast.</p>
+                </div>
+                <div class="app-card">
+                    <div class="app-icon"><i class="fas fa-home"></i></div>
+                    <h4>Appartementen</h4>
+                    <p>Verminder geluidsoverlast van buren.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== SECTION 4: BENEFITS ===== -->
+        <section style="background: #050505;">
+            <div class="section-header">
+                <div class="section-subtitle">Voordelen</div>
+                <h2 class="section-title">Waarom Kiezen voor <span>Silence Art?</span></h2>
+                <p class="section-description">Silence Art biedt meer dan alleen geluidsisolatie. Ontdek de vele voordelen die bijdragen aan een comfortabeler, gezonder en stiller huis.</p>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-ear-deaf"></i></div>
+                    <h3>Minder Geluidsoverlast</h3>
+                    <p>Zeg vaarwel tegen straatlawaai, burenlawaai en andere storende geluiden. Silence Art zorgt voor een merkbaar stillere leefomgeving.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Betere Concentratie</h3>
+                    <p>Een stille omgeving bevordert de focus en productiviteit, of je nu thuiswerkt, studeert of creatief bezig bent.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Meer Wooncomfort</h3>
+                    <p>Minder stress en meer ontspanning door een rustige, comfortabele leefruimte. Silence Art draagt bij aan je welzijn.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-euro-sign"></i></div>
+                    <h3>Verhoogde Woningwaarde</h3>
+                    <p>Een goede geluidsisolatie is een investering die zich terugbetaalt in een hogere woningwaarde en meer woonplezier.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Duurzaam & Milieuvriendelijk</h3>
+                    <p>Acoustific maakt gebruik van gerecyclede materialen en draagt bij aan een circulaire economie. Goed voor jou en het milieu.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fas fa-fire-extinguisher"></i></div>
+                    <h3>Brandveilig & Veilig</h3>
+                    <p>Alle materialen voldoen aan de hoogste brandveiligheidseisen (Klasse A) en zijn volkomen veilig voor gebruik in huis.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== SECTION 5: FAQ ===== -->
+        <section>
+            <div class="section-header">
+                <div class="section-subtitle">Veelgestelde Vragen</div>
+                <h2 class="section-title">Alles wat je moet weten <span>over Silence Art</span></h2>
+                <p class="section-description">Hier vind je antwoorden op de meest gestelde vragen over onze geluidisolatieoplossingen.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>Wat is het verschil tussen geluidsabsorptie en geluidsisolatie?</h4>
+                    <p>Geluidsabsorptie vermindert nagalm en echo in een ruimte, terwijl geluidsisolatie geluid van buitenaf tegenhoudt. Silence Art biedt beide: absorptie voor een betere akoestiek en isolatie voor minder geluidsoverlast van buiten.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Hoeveel geluid kan Silence Art tegenhouden?</h4>
+                    <p>Onze panelen behalen een geluidsreductie tot wel 95% (NRC 0.95). De exacte prestaties hangen af van de dikte, het type materiaal en de montage. Wij adviseren je graag over de beste oplossing voor jouw situatie.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Welke kleuren en materialen zijn beschikbaar?</h4>
+                    <p>Silence Art is verkrijgbaar in 8 standaard viltkleuren en 3 houtsoorten. Daarnaast is het mogelijk om je eigen logo, motief of print op de panelen aan te brengen.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is Silence Art moeilijk te installeren?</h4>
+                    <p>Nee, onze panelen zijn eenvoudig te monteren met behulp van de meegeleverde bevestigingsmaterialen. Voor grotere projecten bieden we ook een volledige installatieservice aan.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Kan ik Silence Art op elke ondergrond plaatsen?</h4>
+                    <p>Silence Art kan op de meeste vlakke ondergronden worden geplaatst, zoals gips, beton en hout. Bij oneffen ondergronden adviseren we om vooraf een egalisatielaag aan te brengen voor het beste resultaat.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Kan ik mijn eigen ontwerp laten printen?</h4>
+                    <p>Zeker! Je kunt je eigen logo, motief of print op de panelen laten aanbrengen. Zo creëer je een unieke, persoonlijke uitstraling die perfect past bij jouw interieur of merk.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Wat is de levertijd voor Silence Art?</h4>
+                    <p>Standaard panelen zijn binnen 3-5 werkdagen leverbaar. Voor maatwerk met eigen print kan de levertijd iets langer zijn. Neem contact op voor een accurate schatting.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Bieden jullie ook installatie aan?</h4>
+                    <p>Zeker! Wij kunnen het volledige installatietraject voor je verzorgen, van advies tot montage. Zo ben je verzekerd van een perfect resultaat.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== SECTION 6: CONTACT - REDIRECT TO CONTACT PAGE ===== -->
+        <section class="contact-section" id="contact">
+            <div class="section-header">
+                <div class="section-subtitle">Neem Contact Op</div>
+                <h2 class="section-title">Klaar om je Huis <span>Stiller</span> te Maken?</h2>
+                <p class="section-description">Onze akoestische specialisten staan klaar om je te helpen de perfecte isolatieoplossing voor jouw ruimte te vinden. Neem vandaag nog contact met ons op.</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Contact Acoustific</h3>
+                        <p>Heb je vragen over Silence Art of wil je een afspraak maken? We staan klaar om je te helpen. Bel, mail of kom langs in onze showroom.</p>
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Nederhof 3Q, 5258 NL Berlicum</span>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+31733690489">+31 73 3690489</a>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:info@acoustific.com">info@acoustific.com</a>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Ma - Do: 9:00 - 17:00 | Vr: 9:00 - 16:00</span>
+                        </div>
+                        <div style="margin-top: 2rem;">
+                            <h4 style="color: #D4AF37; margin-bottom: 0.5rem;">📍 Showroom</h4>
+                            <p style="color: #AAA;">Bezoek onze showroom op afspraak. We laten je graag de mogelijkheden zien en geven persoonlijk advies.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- CONTACT BUTTON - Redirects to Contact page -->
+                    <div class="contact-cta-wrapper">
+                        <div class="big-icon">
+                            <i class="fas fa-comment-dots"></i>
+                        </div>
+                        <h3>Laten we praten</h3>
+                        <p>Ons team staat klaar om al je vragen over Silence Art te beantwoorden en je te helpen de perfecte akoestische oplossing voor jouw ruimte te vinden.</p>
+                        <a href="/Contact" class="cta-button-gold">
+                            <i class="fas fa-arrow-right"></i> Ga naar Contact Pagina
+                        </a>
+                        <p style="color: #666; font-size: 0.8rem; margin-top: 1.5rem;">
+                            <i class="fas fa-phone" style="color: #D4AF37;"></i> Of bel ons direct: <a href="tel:+31733690489" style="color: #D4AF37;">+31 73 3690489</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about"><h3 style="color:#D4AF37;">ACOUSTIFIC</h3><p>Wetenschappelijk onderbouwde akoestische oplossingen. Ontworpen in Nederland, getest volgens Europese normen.</p><p>KvK: 89607341<br>BTW: NL865123456B01</p></div>
+            <div class="footer-links"><h4>Producten</h4><a href="/Products">Absorptiepanelen</a><a href="/Products">Bass Traps</a><a href="/Products">Diffusors</a><a href="/Products">Plafondpanelen</a><a href="/Products">Art Panelen</a><a href="/Products">Bundels</a></div>
+            <div class="footer-links"><h4>Bedrijf</h4><a href="/About-us">Over Ons</a><a href="/Contact">Contact</a><a href="/Blog">Blog</a><a href="/Collaborate">Samenwerken</a><a href="/Gallery">Galerij</a></div>
+            <div class="footer-contact"><h4>Contact</h4><p>Nederhof 3Q, Berlicum</p><p>+31 73 3690489</p><p>info@acoustific.com</p><div class="social-links"><a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a><a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a><a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></div></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Acoustific. Alle rechten voorbehouden. | <a href="#">Privacyverklaring</a> | <a href="#">Algemene Voorwaarden</a></p></div>
+    </footer>
+    
+    <!-- ===== FLOATING CALL BUTTON ===== -->
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone" aria-label="Bel Acoustific"><i class="fas fa-phone"></i></a>
+    </div>
+    
+    <script>
+        let soundWaveAnimationId = null;
+        
+        function initSoundWaves() {
+            const canvas = document.getElementById('sound-wave-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            function resize() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+            window.addEventListener('resize', resize);
+            resize();
+            const waves = [];
+            const waveCount = 6;
+            for (let i = 0; i < waveCount; i++) {
+                waves.push({
+                    amplitude: 20 + Math.random() * 30,
+                    frequency: 0.002 + Math.random() * 0.002,
+                    speed: 0.015 + Math.random() * 0.02,
+                    color: `rgba(212,175,55,${0.1 + Math.random() * 0.15})`,
+                    lineWidth: 1.5 + Math.random() * 2,
+                    yOffset: (height / (waveCount + 1)) * (i + 1)
+                });
+            }
+            let time = 0;
+            function drawWaves() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, width, height);
+                const gradient = ctx.createLinearGradient(0, 0, 0, height);
+                gradient.addColorStop(0, 'rgba(10,10,10,0.8)');
+                gradient.addColorStop(1, 'rgba(20,20,20,0.9)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                waves.forEach(wave => {
+                    ctx.beginPath();
+                    ctx.strokeStyle = wave.color;
+                    ctx.lineWidth = wave.lineWidth;
+                    for (let x = 0; x < width; x += 8) {
+                        const y = wave.yOffset + Math.sin(x * wave.frequency + time * wave.speed) * wave.amplitude;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                });
+                time += 0.08;
+                soundWaveAnimationId = requestAnimationFrame(drawWaves);
+            }
+            drawWaves();
+        }
+        
+        function initScrollReveal() {
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+            }, { threshold: 0.1, rootMargin: '50px' });
+            sections.forEach(section => observer.observe(section));
+        }
+        
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const total = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = total);
+            } catch(e) { localStorage.removeItem('acoustificCart'); document.querySelectorAll('.cart-count').forEach(el => el.textContent = '0'); }
+        }
+        
+        function initMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const sidePanel = document.getElementById('sidePanel');
+            const overlay = document.getElementById('sidePanelOverlay');
+            if (!hamburger || !sidePanel || !overlay) return;
+            function toggleMenu() {
+                const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.classList.toggle('active');
+                sidePanel.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+                hamburger.setAttribute('aria-expanded', !isExpanded);
+                sidePanel.setAttribute('aria-hidden', isExpanded);
+            }
+            function closeMenu() {
+                hamburger.classList.remove('active');
+                sidePanel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                sidePanel.setAttribute('aria-hidden', 'true');
+            }
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', closeMenu);
+            document.querySelectorAll('.side-panel-links a').forEach(link => link.addEventListener('click', closeMenu));
+        }
+        
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
+                });
+            });
+        }
+        
+        // NO FORM HANDLER NEEDED - We removed the form!
+        // Only scroll and UI functions remain
+        
+        function cleanup() { 
+            if (soundWaveAnimationId) cancelAnimationFrame(soundWaveAnimationId); 
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initSoundWaves();
+            initScrollReveal();
+            initMobileMenu();
+            initSmoothScroll();
+            updateCartCount();
+            window.addEventListener('storage', updateCartCount);
+            window.addEventListener('beforeunload', cleanup);
+        });
+    </script>
+</body>
+</html>

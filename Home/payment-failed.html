@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed | Acoustific - Acoustic Solutions</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Your payment could not be processed. Please try again or contact our support team for assistance with your acoustic products order.">
+    <meta name="robots" content="noindex, follow">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.acoustific.com/Payment-Failure">
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-fixed.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body.menu-open{overflow:hidden;}
+        
+        /* Navigation */
+        nav{position:fixed;top:0;left:0;width:100%;padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,0.1);}
+        .logo-container{display:flex;align-items:center;text-decoration:none;}
+        .logo-img{height:40px;width:auto;margin-right:10px;object-fit:contain;}
+        .logo-text{font-size:1.5rem;font-weight:700;letter-spacing:2px;color:#FFF;}
+        .logo-text span{color:#D4AF37;}
+        .nav-links{display:flex;gap:2rem;align-items:center;}
+        .nav-links a{color:#FFF;text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s;}
+        .nav-links a:hover,.nav-links a.active{color:#D4AF37;}
+        
+        /* Cart Icon */
+        .cart-icon{position:relative;margin-left:1rem;}
+        .cart-icon a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:#FFF;font-size:1.2rem;transition:all 0.3s;text-decoration:none;border-radius:50%;}
+        .cart-icon a:hover{background:#D4AF37;color:#0A0A0A;}
+        .cart-count{position:absolute;top:-8px;right:-8px;background:#D4AF37;color:#0A0A0A;font-size:0.7rem;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0A0A0A;}
+        
+        /* Hamburger Menu */
+        .hamburger{display:none;flex-direction:column;cursor:pointer;z-index:1001;padding:10px;background:transparent;border:none;}
+        .hamburger span{width:30px;height:3px;background:#D4AF37;margin:3px 0;transition:0.4s;border-radius:3px;}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px, 8px);}
+        .hamburger.active span:nth-child(2){opacity:0;}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(8px, -8px);}
+        
+        /* Side Panel Menu */
+        .side-panel{position:fixed;top:0;right:-100%;width:85%;max-width:350px;height:100vh;background:#0A0A0A;border-left:2px solid rgba(212,175,55,0.3);z-index:1000;transition:right 0.3s ease;padding:6rem 2rem 2rem;box-shadow:-5px 0 30px rgba(0,0,0,0.8);overflow-y:auto;}
+        .side-panel.active{right:0;}
+        .side-panel-overlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(0,0,0,0.7);backdrop-filter:blur(3px);z-index:999;display:none;}
+        .side-panel-overlay.active{display:block;}
+        .side-panel-links{display:flex;flex-direction:column;gap:1.5rem;}
+        .side-panel-links a{color:#FFF;text-decoration:none;font-size:1.3rem;font-weight:500;padding:1rem;border-bottom:1px solid rgba(212,175,55,0.2);transition:all 0.3s;}
+        .side-panel-links a:hover,.side-panel-links a.active{color:#D4AF37;border-bottom-color:#D4AF37;padding-left:1.5rem;}
+        .side-panel .cart-icon{margin:2rem 0 0;display:flex;justify-content:center;}
+        .side-panel .cart-icon a{width:50px;height:50px;font-size:1.5rem;}
+        .side-panel .cart-count{top:-5px;right:-5px;}
+        
+        /* Main content */
+        .main-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 6rem 2rem 2rem;
+        }
+        
+        .failed-container {
+            max-width: 600px;
+            width: 100%;
+            background: #111;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 32px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .failed-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 68, 68, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            border: 3px solid #FF4444;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 68, 68, 0);
+            }
+        }
+        
+        .failed-icon i {
+            font-size: 3.5rem;
+            color: #FF4444;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #FF4444;
+        }
+        
+        .error-message {
+            color: #CCC;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+        
+        .error-details {
+            background: #1A1A1A;
+            border-left: 4px solid #FF4444;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .error-details h3 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .error-details p {
+            color: #AAA;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .error-details i {
+            color: #D4AF37;
+            width: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .error-details .error-code {
+            background: rgba(255, 68, 68, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            color: #FF4444;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .btn-primary {
+            background: #D4AF37;
+            color: #0A0A0A;
+            border: 2px solid #D4AF37;
+        }
+        
+        .btn-primary:hover {
+            background: transparent;
+            color: #D4AF37;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #FFF;
+            color: #FFF;
+        }
+        
+        .btn-secondary:hover {
+            background: #FFF;
+            color: #0A0A0A;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+        }
+        
+        .btn-outline:hover {
+            background: #D4AF37;
+            color: #0A0A0A;
+            transform: translateY(-2px);
+        }
+        
+        .help-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212,175,55,0.2);
+        }
+        
+        .help-section h4 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .contact-options {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .contact-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #AAA;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .contact-option:hover {
+            color: #D4AF37;
+        }
+        
+        .contact-option i {
+            color: #D4AF37;
+            font-size: 1.2rem;
+        }
+        
+        .retry-count {
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(212,175,55,0.3);
+            border-radius: 50%;
+            border-top-color: #D4AF37;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Footer */
+        footer{background:#050505;padding:4rem 4rem 2rem;border-top:1px solid rgba(212,175,55,0.1);margin-top:4rem;}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:4rem;margin-bottom:4rem;}
+        .footer-about p{color:#AAA;margin:1rem 0;}
+        .footer-links h4{color:#D4AF37;margin-bottom:1.5rem;}
+        .footer-links a{display:block;color:#AAA;text-decoration:none;margin-bottom:0.8rem;transition:color 0.3s;}
+        .footer-links a:hover{color:#D4AF37;}
+        .social-links{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;}
+        .social-links a{width:40px;height:40px;border:1px solid rgba(212,175,55,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#AAA;transition:all 0.3s;text-decoration:none;}
+        .social-links a:hover{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37;}
+        .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(212,175,55,0.1);color:#666;}
+        .footer-bottom a{color:#D4AF37;text-decoration:none;}
+        
+        .floating-cta{position:fixed;bottom:2rem;right:2rem;z-index:99;}
+        .floating-phone{background:#D4AF37;color:#0A0A0A;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform 0.3s;box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+        .floating-phone:hover{transform:scale(1.1);background:#c4a02e;}
+        
+        /* Responsive */
+        @media (max-width:1024px){
+            .nav-links{display:flex;}
+            .hamburger{display:none;}
+            .footer-grid{grid-template-columns:1fr 1fr;}
+        }
+        @media (max-width:768px){
+            nav{padding:1rem 2rem;}
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            .failed-container {
+                padding: 2rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .floating-cta{bottom:1rem;right:1rem;}
+            .floating-phone{width:50px;height:50px;font-size:1.2rem;}
+            .footer-grid{grid-template-columns:1fr;gap:2rem;}
+        }
+        @media (max-width:480px){
+            .logo-text{font-size:1.2rem;}
+            .logo-img{height:30px;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Side Panel Overlay -->
+    <div class="side-panel-overlay" id="sidePanelOverlay"></div>
+    
+    <!-- Side Panel Menu -->
+    <div class="side-panel" id="sidePanel">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <a href="/Home" class="logo-container">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="failed-container">
+            <div class="failed-icon">
+                <i class="fas fa-times-circle"></i>
+            </div>
+            
+            <h1>Payment Failed</h1>
+            
+            <div class="error-message" id="errorMessage">
+                Unfortunately, your payment could not be processed.
+            </div>
+            
+            <div class="error-details" id="errorDetails">
+                <h3>
+                    <i class="fas fa-exclamation-triangle"></i>
+                    What happened?
+                </h3>
+                <p><i class="fas fa-times"></i> <span id="errorReason">The transaction was declined by your bank.</span></p>
+                <p><i class="fas fa-clock"></i> <span id="errorTime">No funds have been charged from your account.</span></p>
+                <div class="error-code" id="errorCode">Error code: payment_declined</div>
+            </div>
+            
+            <div class="action-buttons">
+                <button onclick="retryPayment()" class="btn btn-primary" id="retryBtn">
+                    <i class="fas fa-redo-alt"></i>
+                    Try Again
+                </button>
+                <a href="/Cart" class="btn btn-secondary">
+                    <i class="fas fa-shopping-cart"></i>
+                    Return to Cart
+                </a>
+                <a href="/Contact" class="btn btn-outline">
+                    <i class="fas fa-headset"></i>
+                    Contact Support
+                </a>
+            </div>
+            
+            <div class="help-section">
+                <h4>Need assistance?</h4>
+                <div class="contact-options">
+                    <a href="tel:+31733690489" class="contact-option">
+                        <i class="fas fa-phone"></i>
+                        +31 73 3690489
+                    </a>
+                    <a href="mailto:info@acoustific.com" class="contact-option">
+                        <i class="fas fa-envelope"></i>
+                        info@acoustific.com
+                    </a>
+                </div>
+            </div>
+            
+            <div class="retry-count" id="retryCount"></div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3 style="color: #D4AF37;">ACOUSTIFIC</h3>
+                <p>Science-based acoustic solutions. Designed in the Netherlands, tested according to European standards.</p>
+                <p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <a href="/Products">Absorption Panels</a>
+                <a href="/artpanels">Art Panels</a>
+                <a href="/abfusers">Abfusers</a>
+                <a href="/s20-bass-trap">Bass Traps</a>
+                <a href="/ceiling-panels">Ceiling Panels</a>
+                <a href="/envizol">ENVIZOL</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/About-us">About Us</a>
+                <a href="/Contact">Contact</a>
+                <a href="/Collaborate">Collaborate</a>
+                <a href="/affiliate-page">Affiliate</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>Nederhof 3Q, Berlicum</p>
+                <p>+31 73 3690489</p>
+                <p>info@acoustific.com</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Acoustific. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+        </div>
+    </footer>
+    
+    <!-- Floating CTA -->
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const sidePanel = document.getElementById('sidePanel');
+        const overlay = document.getElementById('sidePanelOverlay');
+        
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            sidePanel.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        }
+        
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            sidePanel.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.classList.remove('menu-open');
+        }
+        
+        if (hamburger) hamburger.addEventListener('click', toggleMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+        
+        document.querySelectorAll('.side-panel-links a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+        
+        // Update cart count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+            } catch(e) {
+                console.warn('Cart error:', e);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = '0');
+            }
+        });
+        
+        // Haal error parameters uit URL
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                error: params.get('error'),
+                code: params.get('code'),
+                type: params.get('type'),
+                message: params.get('message'),
+                payment_intent: params.get('payment_intent'),
+                redirect_status: params.get('redirect_status')
+            };
+        }
+
+        // Toon specifieke error message
+        function displayErrorDetails() {
+            const params = getUrlParams();
+            const errorMessage = document.getElementById('errorMessage');
+            const errorReason = document.getElementById('errorReason');
+            const errorTime = document.getElementById('errorTime');
+            const errorCode = document.getElementById('errorCode');
+            
+            let message = 'Unfortunately, your payment could not be processed.';
+            let reason = 'The transaction was declined by your bank.';
+            let code = params.code || 'payment_declined';
+            
+            if (params.type === 'card_error') {
+                message = 'Your card was declined.';
+                reason = 'The card issuer declined the transaction. Please check your card details or try another card.';
+                code = params.code || 'card_declined';
+            } else if (params.type === 'validation_error') {
+                message = 'Invalid payment information.';
+                reason = 'Please check your payment details and try again.';
+                code = 'validation_error';
+            } else if (params.type === 'authentication_error') {
+                message = 'Authentication failed.';
+                reason = '3D Secure authentication failed. Please try again or contact your bank.';
+                code = 'authentication_failed';
+            } else if (params.type === 'insufficient_funds') {
+                message = 'Insufficient funds.';
+                reason = 'Your card has insufficient funds. Please use another payment method.';
+                code = 'insufficient_funds';
+            } else if (params.type === 'expired_card') {
+                message = 'Card expired.';
+                reason = 'Your card has expired. Please use another card.';
+                code = 'expired_card';
+            } else if (params.type === 'processing_error') {
+                message = 'Processing error.';
+                reason = 'An error occurred while processing your payment. Please try again.';
+                code = 'processing_error';
+            } else if (params.type === 'ideal_cancelled') {
+                message = 'iDEAL payment cancelled.';
+                reason = 'You cancelled the payment in your banking environment. No charges were made.';
+                code = 'user_cancelled';
+            } else if (params.type === 'paypal_cancelled') {
+                message = 'PayPal payment cancelled.';
+                reason = 'You cancelled the payment in PayPal. No charges were made.';
+                code = 'user_cancelled';
+            } else if (params.type === 'klarna_cancelled') {
+                message = 'Klarna payment cancelled.';
+                reason = 'You cancelled the Klarna payment. No charges were made.';
+                code = 'user_cancelled';
+            } else if (params.type === 'timeout') {
+                message = 'Payment timeout.';
+                reason = 'The payment took too long to complete. Please try again.';
+                code = 'timeout';
+            }
+            
+            if (params.message) {
+                reason = decodeURIComponent(params.message);
+            }
+            
+            errorMessage.textContent = message;
+            errorReason.textContent = reason;
+            errorCode.textContent = `Error code: ${code}`;
+            
+            if (params.payment_intent) {
+                const paymentIntentLine = document.createElement('p');
+                paymentIntentLine.innerHTML = `<i class="fas fa-hashtag"></i> Payment ID: ${params.payment_intent.substring(0, 20)}...`;
+                document.querySelector('.error-details').appendChild(paymentIntentLine);
+            }
+            
+            if (params.redirect_status === 'failed') {
+                errorTime.textContent = 'The payment provider returned to us with a failure status.';
+            }
+        }
+
+        // Retry betaling
+        async function retryPayment() {
+            const retryBtn = document.getElementById('retryBtn');
+            const originalText = retryBtn.innerHTML;
+            
+            retryBtn.innerHTML = '<span class="loading-spinner"></span> Retrying...';
+            retryBtn.disabled = true;
+            
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                
+                if (cart.length === 0) {
+                    window.location.href = '/Products';
+                    return;
+                }
+                
+                window.location.href = '/Cart';
+                
+            } catch (error) {
+                console.error('Retry error:', error);
+                retryBtn.innerHTML = originalText;
+                retryBtn.disabled = false;
+            }
+        }
+
+        // Toon automatische retry countdown
+        function showRetryInfo() {
+            const params = getUrlParams();
+            if (params.redirect_status === 'failed' && params.payment_intent) {
+                const retryDiv = document.getElementById('retryCount');
+                let seconds = 5;
+                
+                retryDiv.innerHTML = `⏳ Automatically redirecting to cart in ${seconds} seconds...`;
+                
+                const interval = setInterval(() => {
+                    seconds--;
+                    if (seconds > 0) {
+                        retryDiv.innerHTML = `⏳ Automatically redirecting to cart in ${seconds} seconds...`;
+                    } else {
+                        clearInterval(interval);
+                        window.location.href = '/Cart';
+                    }
+                }, 1000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            displayErrorDetails();
+            showRetryInfo();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    
+    <title>Sound & Thermal Insulation | Walls, Ceilings & Floors | Acoustific</title>
+    
+    <meta name="description" content="Professional sound and thermal insulation for walls, ceilings, floors and partition walls. Reduce neighbor noise, impact sound and heat loss. Advice to installation, ready-to-paint finish. Request a quick quote from Acoustific.">
+    
+    <meta name="keywords" content="sound insulation, thermal insulation, acoustic insulation walls, ceiling insulation, floor insulation, party wall insulation, impact noise, neighbor noise, energy savings, insulation subsidy, Acoustific Netherlands">
+    
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    
+    <meta name="author" content="Acoustific">
+    <meta name="publisher" content="Acoustific">
+    
+    <link rel="canonical" href="https://www.acoustific.com/Insulation">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.acoustific.com/Insulation">
+    <meta property="og:title" content="Sound & Thermal Insulation | Walls, Ceilings & Floors | Acoustific">
+    <meta property="og:description" content="Reduce neighbor noise, impact sound and heat loss with tailored insulation solutions. From advice to installation, ready-to-paint finish.">
+    <meta property="og:image" content="https://www.acoustific.com/images/og-image.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Acoustific">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sound & Thermal Insulation | Acoustific">
+    <meta name="twitter:description" content="Professional sound and thermal insulation for walls, ceilings and floors. Tailored approach, clean finish.">
+    <meta name="twitter:image" content="https://www.acoustific.com/images/og-image.jpg">
+    
+    <meta name="geo.region" content="NL-NB">
+    <meta name="geo.placename" content="Berlicum">
+    <meta name="geo.position" content="51.6868709;5.3934197">
+    <meta name="ICBM" content="51.6868709, 5.3934197">
+    
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    
+    <script src="cart.js" defer></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { font-family: 'Space Grotesk', sans-serif; background: #0A0A0A; color: #FFFFFF; overflow-x: hidden; }
+        body.menu-open { overflow: hidden; }
+        html { scroll-behavior: smooth; }
+        
+        .skip-link { position: absolute; top: -40px; left: 0; background: #D4AF37; color: #0A0A0A; padding: 8px 16px; text-decoration: none; z-index: 1001; transition: top 0.2s ease; }
+        .skip-link:focus { top: 0; }
+        
+        nav { position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 40px; width: auto; margin-right: 10px; object-fit: contain; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; color: #FFFFFF; text-decoration: none; }
+        .logo-text span { color: #D4AF37; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: #FFFFFF; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: #D4AF37; }
+        .cart-icon { position: relative; margin-left: 1rem; }
+        .cart-icon a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #FFFFFF; font-size: 1.2rem; transition: all 0.3s ease; text-decoration: none; border-radius: 50%; }
+        .cart-icon a:hover { background: #D4AF37; border-color: #D4AF37; color: #0A0A0A; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: #D4AF37; color: #0A0A0A; font-size: 0.7rem; font-weight: 600; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #0A0A0A; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; z-index: 1001; padding: 10px; background: transparent; border: none; }
+        .hamburger span { width: 30px; height: 3px; background: #D4AF37; margin: 3px 0; transition: 0.4s; border-radius: 3px; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(8px, -8px); }
+        
+        .side-panel { position: fixed; top: 0; right: -100%; width: 85%; max-width: 350px; height: 100vh; background: #0A0A0A; border-left: 2px solid rgba(212, 175, 55, 0.3); z-index: 1000; transition: right 0.3s ease; padding: 6rem 2rem 2rem; box-shadow: -5px 0 30px rgba(0,0,0,0.8); overflow-y: auto; }
+        .side-panel.active { right: 0; }
+        .side-panel-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(3px); z-index: 999; display: none; }
+        .side-panel-overlay.active { display: block; }
+        .side-panel-links { display: flex; flex-direction: column; gap: 1.5rem; }
+        .side-panel-links a { color: #FFFFFF; text-decoration: none; font-size: 1.3rem; font-weight: 500; padding: 1rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); transition: all 0.3s ease; }
+        .side-panel-links a:hover, .side-panel-links a.active { color: #D4AF37; border-bottom-color: #D4AF37; padding-left: 1.5rem; }
+        .side-panel .cart-icon { margin: 2rem 0 0; display: flex; justify-content: center; }
+        .side-panel .cart-icon a { width: 50px; height: 50px; font-size: 1.5rem; }
+        .side-panel .cart-count { top: -5px; right: -5px; }
+        
+        /* === HERO === */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background-color: #0A0A0A;
+            background-image: url('./images/insulation-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 8rem 2rem 4rem;
+        }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 100%); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; }
+        .hero-badge { display: inline-block; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #D4AF37; padding: 0.5rem 1rem; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 2rem; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.2s; }
+        .hero-title { font-size: clamp(1.8rem, 5vw, 3.5rem); font-weight: 700; margin-bottom: 1.5rem; color: #FFFFFF; line-height: 1.2; }
+        .hero-title span { color: #D4AF37; }
+        .hero-subtitle { color: #CCCCCC; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.6; max-width: 900px; margin: 0 auto 2.5rem; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.5s; }
+        .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.8s; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .cta-button-primary { display: inline-block; padding: 1rem 2rem; background: #D4AF37; border: 2px solid #D4AF37; color: #0A0A0A; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; transition: all 0.3s ease; cursor: pointer; border-radius: 50px; }
+        .cta-button-primary:hover { background: transparent; color: #D4AF37; transform: translateY(-2px); }
+        .cta-button-tertiary { display: inline-block; padding: 1rem 2rem; background: transparent; border: 2px solid #D4AF37; color: #D4AF37; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; transition: all 0.3s ease; cursor: pointer; border-radius: 50px; }
+        .cta-button-tertiary:hover { background: #D4AF37; color: #0A0A0A; transform: translateY(-2px); }
+        
+        section { padding: 6rem 4rem; position: relative; background: #0A0A0A; }
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 4rem; }
+        .section-subtitle { color: #D4AF37; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; margin-bottom: 1.5rem; }
+        .section-title span { color: #D4AF37; }
+        .section-description { color: #AAAAAA; font-size: 1.1rem; line-height: 1.6; }
+        
+        /* Intro */
+        .intro-section { background: linear-gradient(135deg, #0A0A0A 0%, #111 100%); border-top: 1px solid rgba(212,175,55,0.15); border-bottom: 1px solid rgba(212,175,55,0.15); }
+        .intro-content { max-width: 950px; margin: 0 auto; }
+        .intro-content p { color: #CCCCCC; line-height: 1.9; margin-bottom: 1.5rem; font-size: 1.15rem; }
+        .intro-content p strong { color: #D4AF37; font-weight: 600; }
+        
+        /* Ideal for grid */
+        .ideal-for-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+        .ideal-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); border-radius: 16px; padding: 2rem; transition: all 0.3s ease; }
+        .ideal-card:hover { border-color: #D4AF37; transform: translateY(-6px); background: rgba(212,175,55,0.04); }
+        .ideal-icon { width: 60px; height: 60px; background: rgba(212,175,55,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+        .ideal-icon i { font-size: 1.5rem; color: #D4AF37; }
+        .ideal-card h3 { color: #FFFFFF; font-size: 1.15rem; margin-bottom: 0.75rem; font-weight: 600; }
+        .ideal-card p { color: #AAAAAA; line-height: 1.6; font-size: 0.95rem; }
+        
+        /* Thermal section */
+        .thermal-section { background: #050505; border-top: 1px solid rgba(212,175,55,0.15); border-bottom: 1px solid rgba(212,175,55,0.15); }
+        .thermal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .thermal-content h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1.5rem; }
+        .thermal-content h2 span { color: #D4AF37; }
+        .thermal-content > p { color: #CCCCCC; line-height: 1.9; margin-bottom: 2rem; font-size: 1.1rem; }
+        .thermal-list { list-style: none; padding: 0; }
+        .thermal-list li { color: #CCCCCC; line-height: 1.6; margin-bottom: 1rem; display: flex; gap: 0.8rem; align-items: flex-start; font-size: 1rem; }
+        .thermal-list li i { color: #D4AF37; font-size: 1rem; margin-top: 0.35rem; flex-shrink: 0; }
+        .thermal-visual { position: relative; height: 420px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(212,175,55,0.2); }
+        .thermal-visual img { width: 100%; height: 100%; object-fit: cover; }
+        .thermal-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2)); }
+        .thermal-visual-badge { position: absolute; bottom: 1.5rem; left: 1.5rem; background: rgba(212,175,55,0.95); color: #0A0A0A; padding: 0.8rem 1.5rem; border-radius: 40px; font-weight: 600; font-size: 0.9rem; z-index: 2; }
+        
+        /* Clean finish */
+        .clean-finish { background: linear-gradient(135deg, #0A0A0A 0%, #141414 100%); }
+        .clean-finish-inner { max-width: 1000px; margin: 0 auto; background: rgba(212,175,55,0.05); border: 2px dashed rgba(212,175,55,0.35); border-radius: 20px; padding: 3.5rem 2.5rem; text-align: center; transition: all 0.3s ease; }
+        .clean-finish-inner:hover { border-color: #D4AF37; background: rgba(212,175,55,0.08); }
+        .clean-finish-inner i { font-size: 3rem; color: #D4AF37; margin-bottom: 1.5rem; }
+        .clean-finish-inner h3 { font-size: clamp(1.5rem, 3vw, 2rem); color: #FFFFFF; margin-bottom: 1rem; }
+        .clean-finish-inner h3 span { color: #D4AF37; }
+        .clean-finish-inner p { color: #CCCCCC; max-width: 700px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
+        
+        /* How it works */
+        .how-it-works { background: #050505; }
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1100px; margin: 0 auto; position: relative; }
+        .step-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.15); border-radius: 16px; padding: 2.5rem 2rem; text-align: center; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { border-color: #D4AF37; transform: translateY(-6px); }
+        .step-number { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); background: #D4AF37; color: #0A0A0A; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; border: 3px solid #0A0A0A; }
+        .step-icon { font-size: 2.2rem; color: #D4AF37; margin: 1rem 0 1.25rem; }
+        .step-card h3 { color: #FFFFFF; font-size: 1.15rem; margin-bottom: 0.75rem; font-weight: 600; }
+        .step-card p { color: #AAAAAA; line-height: 1.6; font-size: 0.95rem; }
+        
+        /* Subsidies CTA */
+        .subsidies-section { background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%); border-top: 1px solid rgba(212,175,55,0.2); border-bottom: 1px solid rgba(212,175,55,0.2); }
+        .subsidies-inner { max-width: 900px; margin: 0 auto; text-align: center; padding: 2rem; }
+        .subsidies-inner .winter-icon { font-size: 3.5rem; color: #D4AF37; margin-bottom: 1.5rem; }
+        .subsidies-inner h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 1.25rem; color: #FFFFFF; }
+        .subsidies-inner h2 span { color: #D4AF37; }
+        .subsidies-inner p { color: #CCCCCC; font-size: 1.1rem; line-height: 1.8; max-width: 750px; margin: 0 auto 2rem; }
+        .subsidies-badge { display: inline-block; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.35); color: #D4AF37; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.85rem; font-weight: 500; margin-bottom: 2rem; }
+        .subsidies-badge i { margin-right: 0.5rem; }
+        .subsidies-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        
+        /* Contact strip */
+        .contact-strip { background: #0A0A0A; text-align: center; }
+        .contact-strip h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
+        .contact-strip h2 span { color: #D4AF37; }
+        .contact-strip p { color: #AAAAAA; max-width: 700px; margin: 0 auto 2rem; line-height: 1.7; font-size: 1.05rem; }
+        
+        /* Trust badges */
+        .trust-badges { background: #050505; padding: 2rem 4rem; border-top: 1px solid rgba(212,175,55,0.15); border-bottom: 1px solid rgba(212,175,55,0.15); }
+        .trust-badges-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; gap: 1.5rem; }
+        .trust-badge { display: flex; align-items: center; gap: 1rem; color: #AAAAAA; transition: transform 0.3s ease; }
+        .trust-badge:hover { transform: translateY(-3px); }
+        .trust-badge i { color: #D4AF37; font-size: 1.5rem; }
+        
+        /* Footer */
+        footer { background: #050505; padding: 4rem 4rem 2rem; border-top: 1px solid rgba(212, 175, 55, 0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-about p { color: #AAAAAA; line-height: 1.6; margin: 1.5rem 0; }
+        .footer-links h4 { color: #D4AF37; margin-bottom: 1.5rem; }
+        .footer-links a { display: block; color: #AAAAAA; text-decoration: none; margin-bottom: 0.8rem; transition: all 0.3s ease; }
+        .footer-links a:hover { color: #D4AF37; transform: translateX(5px); display: inline-block; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a { width: 40px; height: 40px; border: 1px solid rgba(212, 175, 55, 0.3); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; color: #AAAAAA; text-decoration: none; border-radius: 50%; }
+        .social-links a:hover { background: #D4AF37; border-color: #D4AF37; color: #0A0A0A; transform: translateY(-3px); }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(212, 175, 55, 0.1); color: #666; }
+        .footer-bottom a { color: #D4AF37; text-decoration: none; }
+        
+        .floating-cta { position: fixed; bottom: 2rem; right: 2rem; z-index: 99; }
+        .floating-phone { background: #D4AF37; color: #0A0A0A; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: all 0.3s ease; }
+        .floating-phone:hover { transform: scale(1.1); background: #c4a02e; }
+        
+        @media (max-width: 1024px) {
+            .ideal-for-grid { grid-template-columns: repeat(2, 1fr); }
+            .thermal-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .thermal-visual { height: 320px; }
+            .steps-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: flex; }
+            .hamburger { display: none; }
+        }
+        
+        @media (max-width: 768px) {
+            nav { padding: 1rem 2rem; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            section { padding: 4rem 1.5rem; }
+            .hero { padding: 7rem 1.5rem 3rem; }
+            .ideal-for-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .trust-badges { padding: 1.5rem 1.5rem; }
+            .clean-finish-inner { padding: 2.5rem 1.5rem; }
+            .floating-cta { bottom: 1rem; right: 1rem; }
+            .floating-phone { width: 50px; height: 50px; font-size: 1.2rem; }
+            .subsidies-cta-group { flex-direction: column; }
+            .subsidies-cta-group a { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="side-panel-overlay" id="sidePanelOverlay" aria-hidden="true"></div>
+    
+    <div class="side-panel" id="sidePanel" role="dialog" aria-label="Mobile navigation menu" aria-hidden="true">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Insulation" class="active">Insulation</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <nav aria-label="Main navigation">
+        <a href="/Home" class="logo-container" aria-label="Acoustific - Home">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Insulation" class="active">Insulation</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </nav>
+    
+    <!-- === HERO === -->
+    <section class="hero" id="hero-section" aria-label="Insulation hero">
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🇳🇱 SOUND &amp; THERMAL INSULATION</div>
+            <h1 class="hero-title">Sound &amp; Thermal Insulation for <span>Walls, Ceilings &amp; Floors</span></h1>
+            <p class="hero-subtitle">Comfort, privacy and energy savings — with solutions tailored to your room, surface type and budget. From advice to installation.</p>
+            <div class="hero-cta-group">
+                <a href="#contact" class="cta-button-primary">REQUEST A QUICK QUOTE</a>
+                <a href="#ideal-for" class="cta-button-tertiary">SEE APPLICATIONS</a>
+            </div>
+        </div>
+    </section>
+    
+    <main id="main-content">
+        <!-- Trust badges -->
+        <div class="trust-badges" aria-label="Insulation features">
+            <div class="trust-badges-container">
+                <div class="trust-badge"><i class="fas fa-volume-xmark"></i><span>Reduce Neighbor Noise</span></div>
+                <div class="trust-badge"><i class="fas fa-temperature-arrow-down"></i><span>Less Heat Loss</span></div>
+                <div class="trust-badge"><i class="fas fa-house-chimney"></i><span>Ready-to-Paint Finish</span></div>
+                <div class="trust-badge"><i class="fas fa-hand-holding-dollar"></i><span>Subsidy Advice</span></div>
+                <div class="trust-badge"><i class="fas fa-truck-fast"></i><span>Fast Installation</span></div>
+            </div>
+        </div>
+        
+        <!-- Intro -->
+        <section class="intro-section">
+            <div class="intro-content">
+                <div class="section-header">
+                    <div class="section-subtitle">WHY INSULATE?</div>
+                    <h2 class="section-title">A Quieter, Warmer, <span>More Efficient</span> Home</h2>
+                </div>
+                <p>Dealing with noisy neighbors, echo, impact noise, or a room that's too cold in winter and too warm in summer? With the right <strong>sound insulation</strong> and <strong>thermal insulation</strong>, you can dramatically improve comfort, privacy and energy efficiency.</p>
+                <p>Whether it's walls, ceilings, floors, or building partition walls, Acoustific supports you from <strong>advice to installation</strong>.</p>
+                <p>We use different insulation methods and materials for thermal insulation, tailored to your room, surface type and the insulation performance you need — so you get the right solution for your space and budget.</p>
+            </div>
+        </section>
+        
+        <!-- Ideal for -->
+        <section id="ideal-for">
+            <div class="section-header">
+                <div class="section-subtitle">IDEAL FOR</div>
+                <h2 class="section-title">Where We Can Help</h2>
+                <p class="section-description">Every surface has its own acoustic and thermal challenges. Here's where our insulation solutions make the biggest difference.</p>
+            </div>
+            
+            <div class="ideal-for-grid">
+                <div class="ideal-card">
+                    <div class="ideal-icon"><i class="fas fa-border-all"></i></div>
+                    <h3>Walls / Party Walls</h3>
+                    <p>Reduce neighbor noise and improve privacy between rooms or between homes.</p>
+                </div>
+                <div class="ideal-card">
+                    <div class="ideal-icon"><i class="fas fa-arrow-up"></i></div>
+                    <h3>Ceilings</h3>
+                    <p>Reduce noise from upstairs and impact sound for a calmer living or working space.</p>
+                </div>
+                <div class="ideal-card">
+                    <div class="ideal-icon"><i class="fas fa-arrow-down"></i></div>
+                    <h3>Floors</h3>
+                    <p>Reduce footsteps, vibration and contact noise — especially relevant in apartments and studios.</p>
+                </div>
+                <div class="ideal-card">
+                    <div class="ideal-icon"><i class="fas fa-door-closed"></i></div>
+                    <h3>Partition Walls</h3>
+                    <p>Perfect for offices, studios, practice rooms and homes where privacy matters.</p>
+                </div>
+                <div class="ideal-card">
+                    <div class="ideal-icon"><i class="fas fa-temperature-half"></i></div>
+                    <h3>Cold or Warm Rooms</h3>
+                    <p>Better insulation performance and stable indoor temperature, all year round.</p>
+                </div>
+                <div class="ideal-card">
+                    <div class="ideal-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Combined Setups</h3>
+                    <p>Improve sound <em>and</em> thermal performance at the same time with an integrated build-up.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Thermal insulation -->
+        <section class="thermal-section">
+            <div class="thermal-grid">
+                <div class="thermal-content">
+                    <div class="section-subtitle" style="text-align:left;">THERMAL INSULATION</div>
+                    <h2>A <span>Tailored Approach</span> for Every Building</h2>
+                    <p>Every building is different. That's why we work with multiple methods and material options to reduce heat loss and improve comfort.</p>
+                    <ul class="thermal-list">
+                        <li><i class="fas fa-check-circle"></i><span>Interior insulation and build-up systems (where relevant)</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Cold rooms (drafts / heat loss) and hot rooms (overheating)</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Combined setups that improve sound + thermal performance at the same time</span></li>
+                    </ul>
+                </div>
+                <div class="thermal-visual">
+                    <img loading="lazy" src="./images/envizol-tb-oh50-absorptie-paneelacousticalthermal-absorption-and-insulation-materialacoustific-2573801.webp" alt="Thermal insulation installation" onerror="this.style.display='none';">
+                    <div class="thermal-visual-badge"><i class="fas fa-bolt"></i> Energy Savings</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Clean finish -->
+        <section class="clean-finish">
+            <div class="clean-finish-inner">
+                <i class="fas fa-paint-roller"></i>
+                <h3>Clean Finish — <span>Ready to Paint</span></h3>
+                <p>Need it finished properly? We can deliver plasterwork ready for painting ("sausklaar" finish), so you can move fast after installation.</p>
+            </div>
+        </section>
+        
+        <!-- How it works -->
+        <section class="how-it-works">
+            <div class="section-header">
+                <div class="section-subtitle">HOW IT WORKS</div>
+                <h2 class="section-title">Three Simple Steps</h2>
+                <p class="section-description">From first photo to installation — a straightforward process with clear communication at every stage.</p>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon"><i class="fas fa-camera"></i></div>
+                    <h3>Send Us Your Situation</h3>
+                    <p>Share photos + dimensions + your situation (wall / ceiling / floor). The more info, the better we can advise.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon"><i class="fas fa-ruler-combined"></i></div>
+                    <h3>We Recommend the Best Build-Up</h3>
+                    <p>We propose the optimal combination for sound + thermal performance, matched to your surface and budget.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Quick Quote &amp; Clear Plan</h3>
+                    <p>You receive a quick quote and a clear plan — no surprises, no vague promises.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Subsidies -->
+        <section class="subsidies-section">
+            <div class="subsidies-inner">
+                <div class="winter-icon"><i class="fas fa-snowflake"></i></div>
+                <h2>Winter Subsidies &amp; <span>Quick Quote</span></h2>
+                <div class="subsidies-badge"><i class="fas fa-euro-sign"></i> Check available insulation subsidies</div>
+                <p>Want a quieter home and lower energy bills this winter? Request a quick quote. We can also help you check available insulation subsidies and incentives (where applicable).</p>
+                <div class="subsidies-cta-group">
+                    <a href="#contact" class="cta-button-primary">REQUEST A QUICK QUOTE</a>
+                    <a href="/Contact" class="cta-button-tertiary">CHECK SUBSIDIES</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact strip -->
+        <section class="contact-strip">
+            <h2>Contact Us for a <span>Fast, Tailored Offer</span></h2>
+            <p>Tell us about your space — walls, ceilings, floors, or a specific room. We'll get back to you with a clear, no-obligation proposal.</p>
+            <a href="/Contact" class="cta-button-primary">GET IN TOUCH <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i></a>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3 style="color:#D4AF37;">ACOUSTIFIC</h3>
+                <p>Science-based acoustic and insulation solutions. Designed in the Netherlands, tested according to European standards.</p>
+                <p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <a href="/Products">Absorption Panels</a>
+                <a href="/Products">Bass Traps</a>
+                <a href="/Products">Diffusers</a>
+                <a href="/Products">Ceiling Panels</a>
+                <a href="/Products">Art Panels</a>
+                <a href="/Products">Bundles</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/About-us">About Us</a>
+                <a href="/Insulation">Insulation</a>
+                <a href="/Contact">Contact</a>
+                <a href="/Blog">Blog</a>
+                <a href="/Collaborate">Collaborate</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>Nederhof 3Q, Berlicum</p>
+                <p>+31 73 3690489</p>
+                <p>info@acoustific.com</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/admin-acoustific-650613371/" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/acoustific_" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/Acoustific" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Acoustific. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms &amp; Conditions</a></p>
+        </div>
+    </footer>
+    
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone" aria-label="Call Acoustific"><i class="fas fa-phone"></i></a>
+    </div>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Sound & Thermal Insulation",
+      "provider": {
+        "@type": "Organization",
+        "name": "Acoustific",
+        "url": "https://www.acoustific.com",
+        "telephone": "+31733690489",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Nederhof 3Q",
+          "addressLocality": "Berlicum",
+          "addressCountry": "NL"
+        }
+      },
+      "serviceType": "Sound and thermal insulation for walls, ceilings, floors and partition walls",
+      "areaServed": ["Netherlands", "Belgium"],
+      "description": "Professional sound and thermal insulation. Reduce neighbor noise, impact sound and heat loss. From advice to installation, ready-to-paint finish. Subsidy advice included."
+    }
+    </script>
+    
+    <script>
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+            } catch(e) {
+                localStorage.removeItem('acoustificCart');
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = '0');
+            }
+        }
+        
+        function initMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const sidePanel = document.getElementById('sidePanel');
+            const overlay = document.getElementById('sidePanelOverlay');
+            if (!hamburger || !sidePanel || !overlay) return;
+            function toggleMenu() {
+                const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.classList.toggle('active');
+                sidePanel.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+                hamburger.setAttribute('aria-expanded', !isExpanded);
+                sidePanel.setAttribute('aria-hidden', isExpanded);
+            }
+            function closeMenu() {
+                hamburger.classList.remove('active');
+                sidePanel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                sidePanel.setAttribute('aria-hidden', 'true');
+            }
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', closeMenu);
+            document.querySelectorAll('.side-panel-links a').forEach(link => link.addEventListener('click', closeMenu));
+        }
+        
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initMobileMenu();
+            initSmoothScroll();
+            updateCartCount();
+            window.addEventListener('storage', updateCartCount);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+
+.env
+.env.*
+!.env.example
+
+*.log
+/console.log
+/subscribers.json
+
+coverage/
+dist/
+build/
+
+.DS_Store

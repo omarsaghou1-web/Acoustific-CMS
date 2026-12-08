@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    
+    <!-- PRIMARY SEO TITLE -->
+    <title>Acoustic Services | Professional Sound Solutions | Acoustific</title>
+    
+    <!-- META DESCRIPTION -->
+    <meta name="description" content="Acoustific offers professional acoustic services: free consultation, custom panel design, installation, and acoustic analysis for studios, offices, and home. NRC 0.95, 42 colors, fast delivery in NL/BE.">
+    
+    <!-- META KEYWORDS -->
+    <meta name="keywords" content="acoustic services, soundproofing services, acoustic consultation, custom acoustic panels, noise control engineering, studio acoustic treatment, office acoustics, acoustic installation Netherlands">
+    
+    <!-- ROBOTS -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    
+    <!-- AUTHOR -->
+    <meta name="author" content="Acoustific">
+    <meta name="publisher" content="Acoustific">
+    
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://www.acoustific.com/Services">
+    
+    <!-- OPEN GRAPH / FACEBOOK -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.acoustific.com/Services">
+    <meta property="og:title" content="Acoustic Services | Professional Sound Solutions | Acoustific">
+    <meta property="og:description" content="Professional acoustic services including consultation, custom panel design, installation, and acoustic analysis for any space.">
+    <meta property="og:image" content="https://www.acoustific.com/images/og-services.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Acoustific">
+    
+    <!-- TWITTER CARD -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Acoustic Services | Acoustific">
+    <meta name="twitter:description" content="Professional acoustic services - consultation, custom panels, installation.">
+    <meta name="twitter:image" content="https://www.acoustific.com/images/og-services.jpg">
+    
+    <!-- GEO TAGS -->
+    <meta name="geo.region" content="NL-NB">
+    <meta name="geo.placename" content="Berlicum">
+    <meta name="geo.position" content="51.6868709;5.3934197">
+    <meta name="ICBM" content="51.6868709, 5.3934197">
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    
+    <!-- Preconnect for faster external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GSAP - Alleen voor scroll triggers (lichtgewicht) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    
+    <!-- Cart System -->
+    <script src="./js/cart.js" defer></script>
+    
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0A0A0A;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        
+        body.menu-open {
+            overflow: hidden;
+        }
+        
+        /* Skip to main content - Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #D4AF37;
+            color: #0A0A0A;
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 1001;
+            transition: top 0.2s ease;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+        
+        .logo-text span {
+            color: #D4AF37;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #D4AF37;
+        }
+        
+        /* Cart Icon */
+        .cart-icon {
+            position: relative;
+            margin-left: 1rem;
+        }
+        
+        .cart-icon a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #FFFFFF;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border-radius: 50%;
+        }
+        
+        .cart-icon a:hover {
+            background: #D4AF37;
+            border-color: #D4AF37;
+            color: #0A0A0A;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #D4AF37;
+            color: #0A0A0A;
+            font-size: 0.7rem;
+            font-weight: 600;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0A0A0A;
+        }
+        
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 10px;
+            background: transparent;
+            border: none;
+        }
+        
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: #D4AF37;
+            margin: 3px 0;
+            transition: 0.4s;
+            border-radius: 3px;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        /* Side Panel Menu */
+        .side-panel {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            max-width: 350px;
+            height: 100vh;
+            background: #0A0A0A;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 6rem 2rem 2rem;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+        }
+        
+        .side-panel.active {
+            right: 0;
+        }
+        
+        .side-panel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(3px);
+            z-index: 999;
+            display: none;
+        }
+        
+        .side-panel-overlay.active {
+            display: block;
+        }
+        
+        .side-panel-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .side-panel-links a {
+            color: #FFF;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 500;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .side-panel-links a:hover,
+        .side-panel-links a.active {
+            color: #D4AF37;
+            border-bottom-color: #D4AF37;
+            padding-left: 1.5rem;
+        }
+        
+        .side-panel .cart-icon {
+            margin: 2rem 0 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .side-panel .cart-icon a {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+        }
+        
+        /* =========================================================
+           🖼️  HERO BACKGROUND IMAGE - plaats hier je eigen afbeelding
+           ========================================================= */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            
+            /* ↓↓↓ VERVANG DEZE URL DOOR JE EIGEN AFBEELDING ↓↓↓ */
+            background-image: url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1920&q=80');
+            /* ↑↑↑ Zet je eigen foto in ./images/hero-bg-services.jpg en vervang de URL hierboven ↑↑↑ */
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+        
+        /* Sound Wave Canvas - Active for ALL devices (desktop + mobile) */
+        #sound-wave-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            display: block;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 2rem;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #D4AF37;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards 0.2s;
+        }
+        
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #FFFFFF;
+            line-height: 1.2;
+        }
+        
+        .hero-title span {
+            color: #D4AF37;
+        }
+        
+        .hero-description {
+            color: #CCCCCC;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards 0.4s;
+        }
+        
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards 0.6s;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .cta-button-primary {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #D4AF37;
+            border: 2px solid #D4AF37;
+            color: #0A0A0A;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cta-button-primary:hover {
+            background: transparent;
+            color: #D4AF37;
+            transform: translateY(-2px);
+        }
+        
+        .cta-button-secondary {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cta-button-secondary:hover {
+            background: #FFFFFF;
+            color: #0A0A0A;
+            transform: translateY(-2px);
+        }
+        
+        .cta-button-tertiary {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cta-button-tertiary:hover {
+            background: #D4AF37;
+            color: #0A0A0A;
+            transform: translateY(-2px);
+        }
+        
+        /* Trust Badges */
+        .trust-badges {
+            background: #050505;
+            padding: 2rem 4rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .trust-badges-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            min-width: min-content;
+        }
+        
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #AAAAAA;
+            white-space: nowrap;
+            transition: transform 0.3s ease;
+        }
+        
+        .trust-badge:hover {
+            transform: translateY(-3px);
+        }
+        
+        .trust-badge i {
+            color: #D4AF37;
+            font-size: 1.5rem;
+        }
+        
+        /* Sections */
+        section {
+            padding: 6rem 4rem;
+            position: relative;
+            background: #0A0A0A;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-subtitle {
+            color: #D4AF37;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            color: #AAAAAA;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* Services Grid - CSS animations only */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .service-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212,175,55,0.1);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-radius: 8px;
+        }
+        
+        .service-card:hover {
+            border-color: #D4AF37;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: rgba(212,175,55,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            background: rgba(212,175,55,0.2);
+            transform: scale(1.05);
+        }
+        
+        .service-icon i {
+            font-size: 2rem;
+            color: #D4AF37;
+        }
+        
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            color: #CCCCCC;
+            line-height: 1.6;
+        }
+        
+        /* Benefits Grid - CSS animations */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212,175,55,0.1);
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        
+        .benefit-item:hover {
+            border-color: #D4AF37;
+            background: rgba(212,175,55,0.05);
+            transform: translateX(5px);
+        }
+        
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            background: rgba(212,175,55,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .benefit-icon i {
+            font-size: 1.8rem;
+            color: #D4AF37;
+        }
+        
+        .benefit-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .benefit-content p {
+            color: #AAAAAA;
+            line-height: 1.6;
+        }
+        
+        /* Why Choose Us Grid */
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .why-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212,175,55,0.1);
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+        
+        .why-card:hover {
+            border-color: #D4AF37;
+            transform: translateY(-5px);
+        }
+        
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            background: rgba(212,175,55,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .why-icon i {
+            font-size: 2rem;
+            color: #D4AF37;
+        }
+        
+        .why-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .why-card p {
+            color: #AAAAAA;
+            line-height: 1.6;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            border: 1px solid rgba(212,175,55,0.2);
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 8px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .cta-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-title span {
+            color: #D4AF37;
+        }
+        
+        .cta-description {
+            color: #AAAAAA;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 4rem 4rem 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+        
+        .footer-about p {
+            color: #AAAAAA;
+            line-height: 1.6;
+            margin: 1.5rem 0;
+        }
+        
+        .footer-links h4 {
+            color: #D4AF37;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links a {
+            display: block;
+            color: #AAAAAA;
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+            transform: translateX(5px);
+            display: inline-block;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #AAAAAA;
+            text-decoration: none;
+            border-radius: 50%;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            border-color: #D4AF37;
+            color: #0A0A0A;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            color: #666;
+        }
+        
+        .footer-bottom a {
+            color: #D4AF37;
+            text-decoration: none;
+        }
+        
+        /* Floating CTA - Only phone */
+        .floating-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 99;
+        }
+        
+        .floating-phone {
+            background: #D4AF37;
+            color: #0A0A0A;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .floating-phone:hover {
+            transform: scale(1.1);
+            background: #c4a02e;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .services-grid,
+            .why-choose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero-content {
+                padding: 2rem;
+            }
+            
+            .hero-title {
+                font-size: clamp(1.6rem, 5vw, 2.2rem);
+                line-height: 1.3;
+            }
+            
+            .hero-description {
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 4rem 2rem;
+            }
+            
+            .services-grid,
+            .benefits-grid,
+            .why-choose-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .floating-cta {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            
+            .floating-phone {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .cta-button-primary,
+            .cta-button-secondary,
+            .cta-button-tertiary {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            
+            .logo-img {
+                height: 30px;
+            }
+            
+            .hero-cta-group {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .cta-button-primary,
+            .cta-button-secondary,
+            .cta-button-tertiary {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SKIP TO MAIN CONTENT - Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Side Panel Overlay -->
+    <div class="side-panel-overlay" id="sidePanelOverlay" aria-hidden="true"></div>
+    
+    <!-- Side Panel Menu -->
+    <div class="side-panel" id="sidePanel" role="dialog" aria-label="Mobile navigation menu" aria-hidden="true">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services" class="active">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <!-- ✅ Projects link toegevoegd -->
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav aria-label="Main navigation">
+        <a href="/Home" class="logo-container" aria-label="Acoustific - Home">
+            <img src="./images/logo.png" alt="Acoustific Logo - Premium Acoustic Solutions" class="logo-img" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services" class="active">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <!-- ✅ Projects link toegevoegd -->
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </nav>
+    
+    <!-- 
+        ════════════════════════════════════════════════════════════════
+        🖼️  HERO BANNER ACHTERGROND → plaats je eigen afbeelding hier:
+        - Map: ./images/ (bijv. hero-bg-services.jpg)
+        - CSS: zoek de regel ".hero { background-image: ... }" 
+          en vervang de URL door jouw bestandspad.
+        ════════════════════════════════════════════════════════════════
+    -->
+    <section class="hero" id="hero-section" aria-label="Hero section">
+        <canvas id="sound-wave-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">🇳🇱 BASED IN THE NETHERLANDS</div>
+            <!-- STATIC H1 - Better for SEO than Typed.js -->
+            <h1 class="hero-title">Noise <span>Control Engineering</span></h1>
+            <p class="hero-description">From concept to installation, every panel is tailored to your environment, ensuring optimal performance and a seamless aesthetic. Professional acoustic services for studios, offices, and home.</p>
+            <div class="hero-cta-group">
+                <a href="#services-overview" class="cta-button-primary">OUR SERVICES</a>
+                <a href="/Contact" class="cta-button-tertiary">FREE CONSULTATION</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Badges -->
+    <div class="trust-badges" aria-label="Product certifications and features">
+        <div class="trust-badges-container">
+            <div class="trust-badge"><i class="fas fa-fire-extinguisher" aria-hidden="true"></i><span>Class A Fire Rated</span></div>
+            <div class="trust-badge"><i class="fas fa-leaf" aria-hidden="true"></i><span>PET Recycled Materials</span></div>
+            <div class="trust-badge"><i class="fas fa-chart-line" aria-hidden="true"></i><span>NRC 0.95 Performance</span></div>
+            <div class="trust-badge"><i class="fas fa-certificate" aria-hidden="true"></i><span>CE Certified</span></div>
+            <div class="trust-badge"><i class="fas fa-paint-brush" aria-hidden="true"></i><span>42 RAL Colors</span></div>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT - Accessibility target -->
+    <main id="main-content">
+        <!-- Acoustic Advantage Section -->
+        <section id="acoustic-advantage">
+            <div class="section-header">
+                <div class="section-subtitle">THE ACOUSTIC ADVANTAGE</div>
+                <h2 class="section-title">Why Professional Acoustic Treatment Matters</h2>
+                <p class="section-description">Transform your space with science-backed acoustic solutions that enhance sound quality, productivity, and comfort.</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon" aria-hidden="true"><i class="fas fa-microphone"></i></div>
+                    <div class="benefit-content">
+                        <h3>Superior Sound Quality</h3>
+                        <p>Eliminate unwanted echoes and reverberations for crystal-clear audio in studios, offices, and homes.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon" aria-hidden="true"><i class="fas fa-brain"></i></div>
+                    <div class="benefit-content">
+                        <h3>Increased Productivity</h3>
+                        <p>Reduce noise distractions and create focused environments that boost concentration and work efficiency.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon" aria-hidden="true"><i class="fas fa-heart"></i></div>
+                    <div class="benefit-content">
+                        <h3>Enhanced Well-being</h3>
+                        <p>Create calmer, more comfortable spaces that reduce stress and improve overall acoustic comfort.</p>
+                    </div>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon" aria-hidden="true"><i class="fas fa-home"></i></div>
+                    <div class="benefit-content">
+                        <h3>Beautiful Aesthetics</h3>
+                        <p>Our panels enhance your interior design with 42 colors and custom printing options.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Services Overview Section -->
+        <section id="services-overview" style="background: #050505;">
+            <div class="section-header">
+                <div class="section-subtitle">WHAT WE PROVIDE</div>
+                <h2 class="section-title">Complete Acoustic Solutions</h2>
+                <p class="section-description">From consultation to installation – everything you need for perfect acoustics.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-comments"></i></div><h3>Expert Acoustic Consultation</h3><p>Get expert advice to identify the best acoustic solutions for your space—no obligation.</p></div>
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-drafting-compass"></i></div><h3>Planning of Your New Studio Setup</h3><p>Visualize your studio or room with our professional design service for optimal acoustic treatment.</p></div>
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-paint-roller"></i></div><h3>Custom Acoustic Panels</h3><p>Eco-friendly PET panels, available in 42 colors, with custom logo or photo printing options.</p></div>
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-wave-square"></i></div><h3>Sound Absorbers & Diffusers</h3><p>Advanced products for controlling reverberation and improving sound quality in any environment.</p></div>
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div><h3>Acoustic Consulting</h3><p>Personalized recommendations to achieve the best acoustic performance. Detailed analysis and expert guidance.</p></div>
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-tools"></i></div><h3>Professional Installation</h3><p>Fast, reliable installation service throughout the Netherlands and Belgium.</p></div>
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-magic"></i></div><h3>Tailored Solutions</h3><p>Custom-made panels and unique acoustic projects for offices, studios, restaurants, and more.</p></div>
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-truck"></i></div><h3>Quick Delivery</h3><p>Standard products shipped within 1 day, custom orders delivered in 4–5 working days.</p></div>
+                <div class="service-card"><div class="service-icon" aria-hidden="true"><i class="fas fa-headset"></i></div><h3>Support & Aftercare</h3><p>Personal support by phone and email, with a focus on long-term satisfaction.</p></div>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us Section -->
+        <section>
+            <div class="section-header">
+                <div class="section-subtitle">WHY CHOOSE ACOUSTIFIC</div>
+                <h2 class="section-title">The Acoustific Difference</h2>
+                <p class="section-description">What sets us apart from the rest.</p>
+            </div>
+            
+            <div class="why-choose-grid">
+                <div class="why-card"><div class="why-icon" aria-hidden="true"><i class="fas fa-flask"></i></div><h3>Science-Based Approach</h3><p>Every recommendation is backed by acoustic science and real-world testing.</p></div>
+                <div class="why-card"><div class="why-icon" aria-hidden="true"><i class="fas fa-paint-brush"></i></div><h3>Design Integration</h3><p>Our solutions enhance your interior rather than compromise it.</p></div>
+                <div class="why-card"><div class="why-icon" aria-hidden="true"><i class="fas fa-certificate"></i></div><h3>Certified Quality</h3><p>Class A fire rated, CE certified, made from recycled materials.</p></div>
+                <div class="why-card"><div class="why-icon" aria-hidden="true"><i class="fas fa-clock"></i></div><h3>Fast Turnaround</h3><p>Standard products shipped within 24 hours. Custom orders in 4-5 days.</p></div>
+                <div class="why-card"><div class="why-icon" aria-hidden="true"><i class="fas fa-handshake"></i></div><h3>Partnership Approach</h3><p>We partner with you to ensure your project succeeds from start to finish.</p></div>
+                <div class="why-card"><div class="why-icon" aria-hidden="true"><i class="fas fa-map-pin"></i></div><h3>Local Expertise</h3><p>Based in the Netherlands with deep knowledge of local requirements.</p></div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section>
+            <div class="cta-section">
+                <h2 class="cta-title">Ready to <span>Transform Your Space?</span></h2>
+                <p class="cta-description">Contact us today for your free consultation and discover how Acoustific can improve your space.</p>
+                <div class="cta-buttons">
+                    <a href="/Contact" class="cta-button-primary">BOOK FREE CONSULTATION</a>
+                    <a href="tel:+31733690489" class="cta-button-secondary">CALL US NOW</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about"><h3 style="color: #D4AF37;">ACOUSTIFIC</h3><p>Science-based acoustic solutions. Designed in the Netherlands, tested according to European standards.</p><p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p></div>
+            <div class="footer-links"><h4>Products</h4><a href="/Products">Absorption Panels</a><a href="/Products">Bass Traps</a><a href="/Products">Diffusers</a><a href="/Products">Ceiling Panels</a><a href="/Products">Art Panels</a><a href="/Products">Bundles</a></div>
+            <div class="footer-links"><h4>Company</h4><a href="/About-us">About Us</a><a href="/Contact">Contact</a><a href="/Blog">Blog</a><a href="/Collaborate">Collaborate</a><a href="/Affiliate-Page">Affiliate</a></div>
+            <div class="footer-contact"><h4>Contact</h4><p>Nederhof 3Q, Berlicum</p><p>+31 73 3690489</p><p>info@acoustific.com</p><div class="social-links"><a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a><a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a><a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></div></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Acoustific. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p></div>
+    </footer>
+    
+    <!-- Floating CTA - Only Phone -->
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone" aria-label="Call Acoustific at +31 73 3690489"><i class="fas fa-phone" aria-hidden="true"></i></a>
+    </div>
+    
+    <!-- SCHEMA.ORG STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Acoustic Services",
+      "provider": {
+        "@type": "Organization",
+        "name": "Acoustific",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Nederhof 3Q",
+          "addressLocality": "Berlicum",
+          "addressCountry": "NL",
+          "postalCode": "5251 JS"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+31733690489",
+          "contactType": "customer service",
+          "email": "info@acoustific.com"
+        }
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Netherlands"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Acoustic Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Free Acoustic Consultation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom Acoustic Panels"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Professional Installation"
+            }
+          }
+        ]
+      }
+    }
+    </script>
+    
+    <script>
+        // SOUND WAVE ANIMATION - For all devices
+        let soundWaveAnimationId = null;
+        function initSoundWaves() {
+            const canvas = document.getElementById('sound-wave-canvas');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            
+            window.addEventListener('resize', resize);
+            resize();
+            
+            const waves = [];
+            const waveCount = 8;
+            
+            for (let i = 0; i < waveCount; i++) {
+                waves.push({
+                    amplitude: 30 + Math.random() * 40,
+                    frequency: 0.002 + Math.random() * 0.003,
+                    speed: 0.015 + Math.random() * 0.025,
+                    color: `rgba(212, 175, 55, ${0.1 + Math.random() * 0.15})`,
+                    lineWidth: 2 + Math.random() * 2,
+                    yOffset: (height / (waveCount + 1)) * (i + 1)
+                });
+            }
+            
+            let time = 0;
+            
+            function drawWaves() {
+                if (!ctx) return;
+                ctx.clearRect(0, 0, width, height);
+                
+                const gradient = ctx.createLinearGradient(0, 0, 0, height);
+                gradient.addColorStop(0, 'rgba(10, 10, 10, 0.8)');
+                gradient.addColorStop(1, 'rgba(20, 20, 20, 0.9)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+                
+                waves.forEach(wave => {
+                    ctx.beginPath();
+                    ctx.strokeStyle = wave.color;
+                    ctx.lineWidth = wave.lineWidth;
+                    
+                    for (let x = 0; x < width; x += 6) {
+                        const y = wave.yOffset + Math.sin(x * wave.frequency + time * wave.speed) * wave.amplitude;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                });
+                
+                time += 0.08;
+                soundWaveAnimationId = requestAnimationFrame(drawWaves);
+            }
+            
+            drawWaves();
+        }
+        
+        // INTERSECTION OBSERVER for scroll animations
+        function initScrollReveal() {
+            const sections = document.querySelectorAll('section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '50px' });
+            
+            sections.forEach(section => observer.observe(section));
+        }
+        
+        // CART COUNT UPDATE
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+            } catch (e) {
+                console.warn('Cart data corrupt, resetting');
+                localStorage.removeItem('acoustificCart');
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = '0');
+            }
+        }
+        
+        // MOBILE MENU
+        function initMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const sidePanel = document.getElementById('sidePanel');
+            const overlay = document.getElementById('sidePanelOverlay');
+            
+            if (!hamburger || !sidePanel || !overlay) return;
+            
+            function toggleMenu() {
+                const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.classList.toggle('active');
+                sidePanel.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+                hamburger.setAttribute('aria-expanded', !isExpanded);
+                sidePanel.setAttribute('aria-hidden', isExpanded);
+            }
+            
+            function closeMenu() {
+                hamburger.classList.remove('active');
+                sidePanel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                sidePanel.setAttribute('aria-hidden', 'true');
+            }
+            
+            hamburger.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', closeMenu);
+            document.querySelectorAll('.side-panel-links a').forEach(link => link.addEventListener('click', closeMenu));
+        }
+        
+        // SMOOTH SCROLL
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+        
+        // CLEANUP
+        function cleanup() {
+            if (soundWaveAnimationId) {
+                cancelAnimationFrame(soundWaveAnimationId);
+            }
+        }
+        
+        // INITIALIZE
+        document.addEventListener('DOMContentLoaded', function() {
+            initSoundWaves();
+            initScrollReveal();
+            initMobileMenu();
+            initSmoothScroll();
+            updateCartCount();
+            
+            window.addEventListener('storage', updateCartCount);
+            window.addEventListener('beforeunload', cleanup);
+        });
+    </script>
+</body>
+</html>

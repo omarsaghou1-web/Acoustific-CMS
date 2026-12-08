@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    
+    <title>How to Order | Acoustific - Simple 4-Step Ordering Process</title>
+    <meta name="description" content="Order acoustic panels in 4 simple steps. Contact us via email or WhatsApp, get expert advice, choose your colors, and place your order. Fast & easy process.">
+    <meta name="keywords" content="how to order acoustic panels, order acoustic panels, buy acoustic foam, acoustic panels ordering process">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://www.acoustific.com/how-to-order">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.acoustific.com/how-to-order">
+    <meta property="og:title" content="How to Order | 4-Step Process | Acoustific">
+    <meta property="og:description" content="Simple 4-step ordering process for acoustic panels.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Acoustific">
+    
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Space Grotesk', sans-serif; background: #0A0A0A; color: #FFFFFF; overflow-x: hidden; }
+        body.menu-open { overflow: hidden; }
+        
+        nav { position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 40px; width: auto; margin-right: 10px; object-fit: contain; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; color: #FFFFFF; }
+        .logo-text span { color: #D4AF37; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: #FFFFFF; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: #D4AF37; }
+        .cart-icon { position: relative; margin-left: 1rem; }
+        .cart-icon a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #FFFFFF; font-size: 1.2rem; transition: all 0.3s ease; text-decoration: none; border-radius: 50%; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: #D4AF37; color: #0A0A0A; font-size: 0.7rem; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #0A0A0A; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; z-index: 1001; padding: 10px; background: transparent; border: none; }
+        .hamburger span { width: 30px; height: 3px; background: #D4AF37; margin: 3px 0; transition: 0.4s; border-radius: 3px; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(8px, -8px); }
+        .side-panel { position: fixed; top: 0; right: -100%; width: 85%; max-width: 350px; height: 100vh; background: #0A0A0A; border-left: 2px solid rgba(212, 175, 55, 0.3); z-index: 1000; transition: right 0.3s ease; padding: 6rem 2rem 2rem; box-shadow: -5px 0 30px rgba(0,0,0,0.8); overflow-y: auto; }
+        .side-panel.active { right: 0; }
+        .side-panel-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(3px); z-index: 999; display: none; }
+        .side-panel-overlay.active { display: block; }
+        .side-panel-links { display: flex; flex-direction: column; gap: 1.5rem; }
+        .side-panel-links a { color: #FFFFFF; text-decoration: none; font-size: 1.3rem; font-weight: 500; padding: 1rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); transition: all 0.3s ease; }
+        .side-panel-links a:hover, .side-panel-links a.active { color: #D4AF37; border-bottom-color: #D4AF37; padding-left: 1.5rem; }
+        .breadcrumb { padding: 7rem 4rem 1rem 4rem; background: #0A0A0A; }
+        .breadcrumb-container { max-width: 1400px; margin: 0 auto; }
+        .breadcrumb a { color: #AAA; text-decoration: none; font-size: 0.9rem; }
+        .breadcrumb a:hover { color: #D4AF37; }
+        .breadcrumb span { color: #D4AF37; }
+        .breadcrumb i { color: #666; font-size: 0.7rem; margin: 0 0.8rem; }
+        .hero { background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%); padding: 3rem 4rem 5rem; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; margin-bottom: 1rem; }
+        .hero h1 span { color: #D4AF37; }
+        .hero p { color: #AAAAAA; font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+        .steps-section { max-width: 1400px; margin: 0 auto; padding: 5rem 4rem; }
+        .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 4rem; }
+        .step-card { background: rgba(20, 20, 20, 0.9); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 24px; padding: 2rem; text-align: center; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .step-card:hover { transform: translateY(-10px); border-color: #D4AF37; box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15); }
+        .step-number { position: absolute; top: 1rem; right: 1.5rem; font-size: 3rem; font-weight: 700; color: rgba(212, 175, 55, 0.1); line-height: 1; }
+        .step-icon { width: 80px; height: 80px; background: rgba(212, 175, 55, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; border: 1px solid rgba(212, 175, 55, 0.3); }
+        .step-icon i { font-size: 2.5rem; color: #D4AF37; }
+        .step-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #FFF; }
+        .step-card p { color: #AAAAAA; font-size: 0.95rem; line-height: 1.6; }
+        .contact-options { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 4rem; }
+        .contact-card { background: rgba(20, 20, 20, 0.9); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 24px; padding: 2rem; text-align: center; transition: all 0.3s ease; text-decoration: none; color: inherit; display: block; }
+        .contact-card:hover { transform: translateY(-5px); border-color: #D4AF37; }
+        .contact-card i { font-size: 3rem; color: #D4AF37; margin-bottom: 1rem; }
+        .contact-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .contact-card p { color: #AAAAAA; margin-bottom: 1rem; }
+        .contact-card .contact-detail { font-size: 1.2rem; font-weight: 600; color: #D4AF37; }
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 4rem 0; padding: 2rem 0; border-top: 1px solid rgba(212, 175, 55, 0.1); border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .feature { text-align: center; }
+        .feature i { font-size: 2rem; color: #D4AF37; margin-bottom: 0.8rem; }
+        .feature h4 { margin-bottom: 0.5rem; }
+        .feature p { color: #AAA; font-size: 0.85rem; }
+        .cta-section { text-align: center; margin: 3rem 0 5rem; }
+        .cta-button { display: inline-block; background: #D4AF37; border: 2px solid #D4AF37; color: #0A0A0A; padding: 1.2rem 3rem; font-size: 1rem; font-weight: 600; border-radius: 60px; cursor: pointer; transition: all 0.3s; text-decoration: none; margin: 0 0.5rem; }
+        .cta-button:hover { background: transparent; color: #D4AF37; transform: translateY(-2px); }
+        .cta-button.secondary { background: transparent; border-color: #FFF; color: #FFF; }
+        .cta-button.secondary:hover { background: #FFF; color: #0A0A0A; }
+        footer { background: #050505; padding: 4rem 4rem 2rem; border-top: 1px solid rgba(212, 175, 55, 0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-about p { color: #AAAAAA; line-height: 1.6; margin: 1.5rem 0; }
+        .footer-links h4 { color: #D4AF37; margin-bottom: 1.5rem; }
+        .footer-links a { display: block; color: #AAAAAA; text-decoration: none; margin-bottom: 0.8rem; transition: color 0.3s ease; }
+        .footer-links a:hover { color: #D4AF37; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .social-links a { width: 40px; height: 40px; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; color: #AAAAAA; text-decoration: none; }
+        .social-links a:hover { background: #D4AF37; border-color: #D4AF37; color: #0A0A0A; }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(212, 175, 55, 0.1); color: #666; }
+        .footer-bottom a { color: #D4AF37; text-decoration: none; }
+        @media (max-width: 1024px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) { nav { padding: 1rem 2rem; } .nav-links { display: none; } .hamburger { display: flex; } .hero { padding: 2rem 1.5rem 3rem; } .steps-section { padding: 3rem 1.5rem; } .steps-grid { grid-template-columns: 1fr; gap: 1.5rem; } .contact-options { grid-template-columns: 1fr; } .features { grid-template-columns: 1fr; gap: 1.5rem; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .breadcrumb { padding: 6rem 1.5rem 1rem 1.5rem; } .cta-button { display: block; margin: 0.5rem 1rem; } }
+        @media (max-width: 480px) { .logo-text { font-size: 1.2rem; } .logo-img { height: 30px; } }
+    </style>
+</head>
+<body>
+    <div class="side-panel-overlay" id="sidePanelOverlay"></div>
+    <div class="side-panel" id="sidePanel">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About Us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon"><a href="/Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="mobileCartCount">0</span></a></div>
+        </div>
+    </div>
+    
+    <nav>
+        <a href="/Home" class="logo-container">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About Us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon"><a href="/Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="navCartCount">0</span></a></div>
+        </div>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </nav>
+    
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="/Home">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>How to Order</span>
+        </div>
+    </div>
+    
+    <section class="hero">
+        <h1>How to <span>Order</span></h1>
+        <p>Simple 4-step process to get your acoustic panels. Fast, easy, and personalized.</p>
+    </section>
+    
+    <div class="steps-section">
+        <div class="steps-grid">
+            <div class="step-card"><div class="step-number">01</div><div class="step-icon"><i class="fas fa-envelope"></i></div><h3>Contact Us</h3><p>Reach out via email or WhatsApp. Share your project details and requirements.</p></div>
+            <div class="step-card"><div class="step-number">02</div><div class="step-icon"><i class="fas fa-chalkboard-user"></i></div><h3>Expert Advice</h3><p>Our acoustic specialists analyze your space and recommend the best solution.</p></div>
+            <div class="step-card"><div class="step-number">03</div><div class="step-icon"><i class="fas fa-palette"></i></div><h3>Choose Colors</h3><p>Select from 42 RAL colors or wood finishes that match your interior.</p></div>
+            <div class="step-card"><div class="step-number">04</div><div class="step-icon"><i class="fas fa-credit-card"></i></div><h3>Place Order</h3><p>Finalize your order. We produce and ship within 5-7 business days.</p></div>
+        </div>
+        
+        <div class="contact-options">
+            <a href="mailto:info@acoustific.com" class="contact-card"><i class="fas fa-envelope"></i><h3>Email Us</h3><p>Send us your project details</p><div class="contact-detail">info@acoustific.com</div></a>
+            <a href="https://wa.me/31733690489" target="_blank" class="contact-card" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><h3>WhatsApp</h3><p>Chat with our team directly</p><div class="contact-detail">+31 73 3690489</div></a>
+        </div>
+        
+        <div class="features">
+            <div class="feature"><i class="fas fa-tachometer-alt"></i><h4>Fast Response</h4><p>Reply within 24 hours</p></div>
+            <div class="feature"><i class="fas fa-palette"></i><h4>42 RAL Colors</h4><p>Custom color matching</p></div>
+            <div class="feature"><i class="fas fa-truck-fast"></i><h4>Fast Shipping</h4><p>EU delivery in 3-5 days</p></div>
+        </div>
+        
+        <div class="cta-section">
+            <a href="/Contact" class="cta-button">Contact Us Today</a>
+            <a href="/Products" class="cta-button secondary">Browse Products</a>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about"><h3 style="color: #D4AF37;">ACOUSTIFIC</h3><p>Science-based acoustic solutions. Designed in the Netherlands, tested to European standards.</p><p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p></div>
+            <div class="footer-links"><h4>Products</h4><a href="/Products">Absorption Panels</a><a href="/s20-bass-trap">Bass Traps</a><a href="/Diffuser-Panel">Diffusers</a><a href="/ceiling-panels">Ceiling Panels</a><a href="/artpanels">Art Panels</a><a href="/Print-OnDemand">Print on Demand</a></div>
+            <div class="footer-links"><h4>Company</h4><a href="/About-us">About Us</a><a href="/Contact">Contact</a><a href="/Blog">Blog</a><a href="/Collaborate">Collaborate</a><a href="/affiliate-page">Affiliate Program</a></div>
+            <div class="footer-contact"><h4>Contact</h4><p>Nederhof 3Q, Berlicum</p><p>+31 73 3690489</p><p>info@acoustific.com</p><div class="social-links"><a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a><a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a><a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a></div></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Acoustific. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p></div>
+    </footer>
+    
+    <script>
+        function updateCartCount() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+            } catch(e) { console.warn('Cart error'); }
+        }
+        
+        const hamburger = document.getElementById('hamburger');
+        const sidePanel = document.getElementById('sidePanel');
+        const overlay = document.getElementById('sidePanelOverlay');
+        
+        if (hamburger && sidePanel && overlay) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                sidePanel.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.classList.toggle('menu-open');
+            });
+            overlay.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                sidePanel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            });
+            document.querySelectorAll('.side-panel-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    sidePanel.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                });
+            });
+        }
+        
+        updateCartCount();
+        window.addEventListener('storage', updateCartCount);
+    </script>
+</body>
+</html>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>About Us | Acoustific - Premium Acoustic Solutions Since 2023</title>
+    <meta name="description" content="Acoustific is a Netherlands-based manufacturer of premium acoustic panels. We provide science-based sound absorption solutions for studios, offices, and home. NRC 0.95, PET recycled materials, 42 RAL colors.">
+    <meta name="keywords" content="acoustic panels manufacturer, sound absorption solutions, acoustific about, acoustic company Netherlands, studio acoustics, home office soundproofing, PET acoustic panels, NRC 0.95">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="author" content="Acoustific">
+    <meta name="publisher" content="Acoustific">
+    <link rel="canonical" href="https://www.acoustific.com/About-us">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.acoustific.com/About-us">
+    <meta property="og:title" content="About Acoustific | Premium Acoustic Solutions">
+    <meta property="og:description" content="Acoustific is a Netherlands-based manufacturer of premium acoustic panels. Science-based sound absorption since 2023.">
+    <meta property="og:image" content="https://www.acoustific.com/images/og-about.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Acoustific">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Acoustific | Premium Acoustic Solutions">
+    <meta name="twitter:description" content="Science-based acoustic panels manufacturer in the Netherlands. NRC 0.95, PET recycled materials.">
+    <meta name="twitter:image" content="https://www.acoustific.com/images/og-about.jpg">
+    <meta name="geo.region" content="NL-NB">
+    <meta name="geo.placename" content="Berlicum">
+    <meta name="geo.position" content="51.6868709;5.3934197">
+    <meta name="ICBM" content="51.6868709, 5.3934197">
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./images/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="./js/cart.js" defer></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Space Grotesk', sans-serif; background: #0A0A0A; color: #FFFFFF; overflow-x: hidden; }
+        body.menu-open { overflow: hidden; }
+        .skip-link { position: absolute; top: -40px; left: 0; background: #D4AF37; color: #0A0A0A; padding: 8px 16px; text-decoration: none; z-index: 1001; transition: top 0.2s ease; }
+        .skip-link:focus { top: 0; }
+        html { scroll-behavior: smooth; }
+        nav { position: fixed; top: 0; left: 0; width: 100%; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .logo-container { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 40px; width: auto; margin-right: 10px; object-fit: contain; }
+        .logo-text { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; color: #FFFFFF; text-decoration: none; }
+        .logo-text span { color: #D4AF37; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: #FFFFFF; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { color: #D4AF37; }
+        .cart-icon { position: relative; margin-left: 1rem; }
+        .cart-icon a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #FFFFFF; font-size: 1.2rem; transition: all 0.3s ease; text-decoration: none; border-radius: 50%; }
+        .cart-icon a:hover { background: #D4AF37; border-color: #D4AF37; color: #0A0A0A; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background: #D4AF37; color: #0A0A0A; font-size: 0.7rem; font-weight: 600; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #0A0A0A; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; z-index: 1001; padding: 10px; background: transparent; border: none; }
+        .hamburger span { width: 30px; height: 3px; background: #D4AF37; margin: 3px 0; transition: 0.4s; border-radius: 3px; }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(8px, -8px); }
+        .side-panel { position: fixed; top: 0; right: -100%; width: 85%; max-width: 350px; height: 100vh; background: #0A0A0A; border-left: 2px solid rgba(212, 175, 55, 0.3); z-index: 1000; transition: right 0.3s ease; padding: 6rem 2rem 2rem; box-shadow: -5px 0 30px rgba(0,0,0,0.8); overflow-y: auto; }
+        .side-panel.active { right: 0; }
+        .side-panel-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(3px); z-index: 999; display: none; }
+        .side-panel-overlay.active { display: block; }
+        .side-panel-links { display: flex; flex-direction: column; gap: 1.5rem; }
+        .side-panel-links a { color: #FFFFFF; text-decoration: none; font-size: 1.3rem; font-weight: 500; padding: 1rem; border-bottom: 1px solid rgba(212, 175, 55, 0.2); transition: all 0.3s ease; }
+        .side-panel-links a:hover, .side-panel-links a.active { color: #D4AF37; border-bottom-color: #D4AF37; padding-left: 1.5rem; }
+        .side-panel .cart-icon { margin: 2rem 0 0; display: flex; justify-content: center; }
+        .side-panel .cart-icon a { width: 50px; height: 50px; font-size: 1.5rem; }
+        .side-panel .cart-count { top: -5px; right: -5px; }
+
+        /* === HERO: ACHTERGROND VIA CSS === */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background-color: #0A0A0A;
+            background-image: url('./images/heropanel2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        #sound-wave-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%); z-index: 2; }
+        .hero-content { position: relative; z-index: 3; max-width: 1000px; margin: 0 2rem; }
+        .hero-badge { display: inline-block; background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #D4AF37; padding: 0.5rem 1rem; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 2rem; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.2s; }
+        .hero-title { font-size: clamp(2rem, 6vw, 4rem); font-weight: 700; margin-bottom: 1.5rem; color: #FFFFFF; line-height: 1.2; }
+        .hero-title span { color: #D4AF37; }
+        .hero-description { color: #CCCCCC; font-size: 1.1rem; line-height: 1.5; max-width: 700px; margin: 0 auto 2rem; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.6s; }
+        .hero-cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeInUp 0.5s ease forwards 0.8s; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .cta-button-primary { display: inline-block; padding: 1rem 2rem; background: #D4AF37; border: 2px solid #D4AF37; color: #0A0A0A; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; transition: all 0.3s ease; cursor: pointer; border-radius: 50px; }
+        .cta-button-primary:hover { background: transparent; color: #D4AF37; transform: translateY(-2px); }
+        .cta-button-secondary { display: inline-block; padding: 1rem 2rem; background: transparent; border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; transition: all 0.3s ease; cursor: pointer; border-radius: 50px; }
+        .cta-button-secondary:hover { background: #FFFFFF; color: #0A0A0A; transform: translateY(-2px); }
+        .cta-button-tertiary { display: inline-block; padding: 1rem 2rem; background: transparent; border: 2px solid #D4AF37; color: #D4AF37; text-decoration: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 1px; transition: all 0.3s ease; cursor: pointer; border-radius: 50px; }
+        .cta-button-tertiary:hover { background: #D4AF37; color: #0A0A0A; transform: translateY(-2px); }
+        .trust-badges { background: #050505; padding: 2rem 4rem; border-bottom: 1px solid rgba(212, 175, 55, 0.1); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        .trust-badges-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; gap: 1.5rem; min-width: min-content; }
+        .trust-badge { display: flex; align-items: center; gap: 1rem; color: #AAAAAA; white-space: nowrap; }
+        .trust-badge i { color: #D4AF37; font-size: 1.5rem; }
+        section { padding: 6rem 4rem; position: relative; background: #0A0A0A; opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        section.visible { opacity: 1; transform: translateY(0); }
+        .section-header { text-align: center; max-width: 800px; margin: 0 auto 4rem; }
+        .section-subtitle { color: #D4AF37; font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; margin-bottom: 1.5rem; }
+        .section-description { color: #AAAAAA; font-size: 1.1rem; line-height: 1.6; }
+        .who-we-are { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .who-we-are-content h2 { font-size: 2.5rem; margin-bottom: 1.5rem; color: #FFFFFF; }
+        .who-we-are-content h2 span { color: #D4AF37; }
+        .who-we-are-content p { color: #CCCCCC; line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .who-we-are-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+        .stat-box { text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: #D4AF37; }
+        .stat-label { color: #AAAAAA; font-size: 0.9rem; }
+        .who-we-are-video { position: relative; height: 500px; background: #000; overflow: hidden; border-radius: 0; }
+        .who-we-are-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .video-controls { position: absolute; bottom: 1rem; left: 1rem; right: 1rem; z-index: 10; display: flex; gap: 1rem; align-items: center; background: rgba(0,0,0,0.7); padding: 0.5rem 1rem; border-radius: 40px; width: auto; backdrop-filter: blur(5px); flex-wrap: wrap; }
+        .play-pause-btn { background: #D4AF37; border: none; color: #0A0A0A; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; flex-shrink: 0; }
+        .play-pause-btn:hover { transform: scale(1.1); background: #c4a02e; }
+        .video-timeline { flex: 1; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; cursor: pointer; position: relative; min-width: 60px; }
+        .video-progress { width: 0%; height: 100%; background: #D4AF37; border-radius: 2px; transition: width 0.1s linear; }
+        .video-time { color: #FFFFFF; font-size: 0.8rem; font-family: monospace; white-space: nowrap; }
+        .volume-btn { background: transparent; border: none; color: #D4AF37; cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .fullscreen-btn { background: transparent; border: none; color: #D4AF37; cursor: pointer; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .who-we-are-video .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 100%); z-index: 2; pointer-events: none; }
+        .image-badge { position: absolute; bottom: 2rem; left: 2rem; background: rgba(10,10,10,0.9); padding: 1rem; border-left: 3px solid #D4AF37; z-index: 3; }
+        .image-badge p { color: #FFFFFF; margin: 0.3rem 0; }
+        .image-badge i { color: #D4AF37; margin-right: 0.5rem; }
+        .expert-badge { position: absolute; top: 2rem; right: 2rem; background: rgba(212,175,55,0.9); color: #0A0A0A; padding: 0.8rem 1.5rem; border-radius: 40px; font-weight: 600; font-size: 0.9rem; z-index: 3; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .expert-badge i { margin-right: 0.5rem; }
+        .what-we-do { background: #050505; text-align: center; position: relative; overflow: hidden; }
+        .what-we-do::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('./images/Afbeelding3.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.15; z-index: 0; pointer-events: none; }
+        .what-we-do .section-header, .what-we-do .what-we-do-content { position: relative; z-index: 1; }
+        .what-we-do-content { max-width: 900px; margin: 0 auto; }
+        .what-we-do-content p { color: #CCCCCC; line-height: 1.8; margin-bottom: 2rem; font-size: 1.2rem; }
+        .core-values-compact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 900px; margin: 4rem auto; }
+        .value-card-compact { text-align: center; padding: 3rem 2rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); transition: all 0.3s ease; height: 100%; border-radius: 12px; }
+        .value-card-compact:hover { transform: translateY(-10px); border-color: #D4AF37; }
+        .value-icon-compact { width: 80px; height: 80px; margin: 0 auto 1.5rem; background: rgba(212,175,55,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .value-icon-compact i { font-size: 2rem; color: #D4AF37; }
+        .value-card-compact h3 { font-size: 1.3rem; margin-bottom: 1rem; color: #D4AF37; }
+        .value-card-compact p { color: #AAAAAA; line-height: 1.6; }
+        .collaborate-info { background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%); border: 1px solid rgba(212,175,55,0.2); padding: 4rem; margin: 4rem 0; border-radius: 8px; }
+        .collaborate-info h3 { color: #D4AF37; font-size: 2rem; margin-bottom: 2rem; text-align: center; }
+        .collab-intro { text-align: center; color: #CCCCCC; font-size: 1.2rem; max-width: 800px; margin: 0 auto 3rem; line-height: 1.8; }
+        .collaborate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+        .collaborate-card { text-align: center; padding: 2rem; background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); border-radius: 8px; transition: all 0.3s ease; }
+        .collaborate-card:hover { transform: translateY(-5px); border-color: #D4AF37; }
+        .collaborate-card i { font-size: 2.5rem; color: #D4AF37; margin-bottom: 1.5rem; }
+        .collaborate-card h4 { font-size: 1.2rem; margin-bottom: 1rem; color: #FFFFFF; }
+        .collaborate-card p { color: #AAAAAA; line-height: 1.6; }
+        .collaborate-cta { text-align: center; margin-top: 3rem; }
+        .transform-section { text-align: center; margin: 4rem 0 2rem; }
+        .transform-section h2 { font-size: 2rem; margin-bottom: 2rem; color: #FFFFFF; }
+        .transform-section h2 span { color: #D4AF37; }
+        .button-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        .product-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(212, 175, 55, 0.1); overflow: hidden; transition: all 0.3s ease; height: 100%; border-radius: 12px; }
+        .product-card:hover { transform: translateY(-5px); border-color: #D4AF37; box-shadow: 0 20px 30px rgba(0,0,0,0.3); }
+        .product-image { position: relative; overflow: hidden; aspect-ratio: 1; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .product-card:hover .product-image img { transform: scale(1.1); }
+        .product-badge { position: absolute; top: 1rem; left: 1rem; background: #D4AF37; color: #0A0A0A; padding: 0.3rem 0.8rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; border-radius: 20px; }
+        .product-info { padding: 1.5rem; }
+        .product-category { color: #D4AF37; font-size: 0.7rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .product-title { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .product-spec { color: #AAAAAA; font-size: 0.8rem; margin-bottom: 0.5rem; }
+        .product-price { font-size: 1.3rem; font-weight: 600; color: #D4AF37; margin: 1rem 0; }
+        .product-cta { display: inline-block; padding: 0.5rem 1.5rem; background: transparent; border: 1px solid #D4AF37; color: #FFFFFF; text-decoration: none; font-size: 0.8rem; transition: all 0.3s ease; border-radius: 30px; }
+        .product-cta:hover { background: #D4AF37; color: #0A0A0A; }
+        .vision-section { background: #050505; position: relative; overflow: hidden; }
+        .vision-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('./images/Afbeelding2.webp'); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.15; z-index: 0; pointer-events: none; }
+        .vision-section .section-header, .vision-section .vision-content { position: relative; z-index: 1; }
+        .vision-content { max-width: 900px; margin: 0 auto; text-align: center; }
+        .vision-content p { color: #CCCCCC; line-height: 1.8; margin-bottom: 2rem; font-size: 1.1rem; }
+        .faq-section { background: #0A0A0A; padding: 6rem 4rem; border-top: 1px solid rgba(212,175,55,0.1); border-bottom: 1px solid rgba(212,175,55,0.1); }
+        .faq-grid { max-width: 900px; margin: 0 auto; }
+        .faq-item { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.1); border-radius: 12px; margin-bottom: 1rem; overflow: hidden; transition: all 0.3s ease; }
+        .faq-item:hover { border-color: rgba(212,175,55,0.3); }
+        .faq-question { padding: 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; }
+        .faq-question:hover { background: rgba(212,175,55,0.05); }
+        .faq-question .question-text { flex: 1; padding-right: 1rem; }
+        .faq-question i { color: #D4AF37; transition: transform 0.3s ease; font-size: 1rem; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; padding: 0 1.5rem; color: #AAAAAA; line-height: 1.6; border-top: 0px solid transparent; }
+        .faq-item.active .faq-answer { max-height: 500px; padding: 0 1.5rem 1.5rem 1.5rem; border-top-width: 1px; border-top-color: rgba(212,175,55,0.1); }
+        .faq-answer p { margin-top: 1rem; }
+        .faq-answer ul, .faq-answer ol { margin: 0.5rem 0 0 1.5rem; }
+        .faq-answer li { margin: 0.5rem 0; }
+        footer { background: #050505; padding: 4rem 4rem 2rem; border-top: 1px solid rgba(212, 175, 55, 0.1); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-about p { color: #AAAAAA; line-height: 1.6; margin: 1.5rem 0; }
+        .footer-links h4 { color: #D4AF37; margin-bottom: 1.5rem; }
+        .footer-links a { display: block; color: #AAAAAA; text-decoration: none; margin-bottom: 0.8rem; transition: color 0.3s ease; }
+        .footer-links a:hover { color: #D4AF37; }
+        .social-links { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+        .social-links a { width: 40px; height: 40px; border: 1px solid rgba(212, 175, 55, 0.3); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; color: #AAAAAA; border-radius: 50%; text-decoration: none; }
+        .social-links a:hover { background: #D4AF37; border-color: #D4AF37; color: #0A0A0A; }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(212, 175, 55, 0.1); color: #666; }
+        .footer-bottom a { color: #D4AF37; text-decoration: none; }
+        .floating-cta { position: fixed; bottom: 2rem; right: 2rem; z-index: 99; }
+        .floating-phone { background: #D4AF37; color: #0A0A0A; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: transform 0.3s ease; }
+        .floating-phone:hover { transform: scale(1.1); }
+        @media (max-width: 1024px) { .who-we-are { grid-template-columns: 1fr; gap: 3rem; } .who-we-are-video { height: 400px; } .products-grid, .collaborate-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } .nav-links { display: flex; } .hamburger { display: none; } }
+        @media (max-width: 768px) { nav { padding: 1rem 2rem; } .nav-links { display: none; } .hamburger { display: flex; } .hero-content { padding: 2rem; } .hero-title { font-size: clamp(1.6rem, 5vw, 2.2rem); } .hero-description { font-size: 0.9rem; } section { padding: 4rem 2rem; } .who-we-are-video { height: 300px; } .products-grid, .core-values-compact, .who-we-are-stats, .collaborate-grid { grid-template-columns: 1fr; } .trust-badges { padding: 1.5rem 2rem; } .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .floating-cta { bottom: 1rem; right: 1rem; } .floating-phone { width: 50px; height: 50px; font-size: 1.2rem; } .video-controls { padding: 0.4rem 0.8rem; gap: 0.5rem; } .play-pause-btn { width: 32px; height: 32px; font-size: 0.8rem; } .video-time { font-size: 0.7rem; } .volume-btn, .fullscreen-btn { width: 28px; height: 28px; font-size: 0.8rem; } .faq-section { padding: 4rem 2rem; } .faq-question { padding: 1rem; font-size: 1rem; } .expert-badge { top: 1rem; right: 1rem; padding: 0.4rem 1rem; font-size: 0.7rem; } .image-badge { bottom: 1rem; left: 1rem; padding: 0.6rem; } }
+        @media (max-width: 480px) { .logo-text { font-size: 1.2rem; } .logo-img { height: 30px; } .cta-button-primary, .cta-button-secondary, .cta-button-tertiary { padding: 0.8rem 1.5rem; font-size: 0.85rem; width: 100%; text-align: center; } .button-group { flex-direction: column; gap: 1rem; } .collaborate-info { padding: 2rem; } .faq-question .question-text { font-size: 0.9rem; } .who-we-are-video { height: 250px; } .video-controls { flex-wrap: wrap; justify-content: center; } .video-timeline { min-width: 100px; } }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="side-panel-overlay" id="sidePanelOverlay" aria-hidden="true"></div>
+
+    <div class="side-panel" id="sidePanel" role="dialog" aria-label="Mobile navigation menu" aria-hidden="true">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us" class="active">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+        <a href="/Home" class="logo-container" aria-label="Acoustific - Home">
+            <img src="./images/logo.png" alt="Acoustific Logo - Premium Acoustic Solutions" class="logo-img" width="40" height="40" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us" class="active">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Projects">Projects</a>
+            <a href="/Blog">Blog</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart" aria-label="Shopping cart">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+    </nav>
+
+    <!-- === HERO === -->
+    <section class="hero" id="hero-section" aria-label="Hero section">
+        <canvas id="sound-wave-canvas" aria-hidden="true"></canvas>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🇳🇱 BASED IN THE NETHERLANDS</div>
+            <h1 class="hero-title">Where <span>Sound</span> Meets <span>Science</span></h1>
+            <p class="hero-description">Discover the story behind Acoustific – where science meets design to create perfect acoustics for every space. We're a Netherlands-based manufacturer of premium acoustic panels since 2023.</p>
+            <div class="hero-cta-group">
+                <a href="#who-we-are" class="cta-button-primary">LEARN MORE</a>
+                <a href="/Products" class="cta-button-tertiary">SHOP NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="trust-badges" aria-label="Product certifications and features">
+        <div class="trust-badges-container">
+            <div class="trust-badge"><i class="fas fa-fire-extinguisher"></i><span>Class A Fire Rated</span></div>
+            <div class="trust-badge"><i class="fas fa-leaf"></i><span>PET Recycled Materials</span></div>
+            <div class="trust-badge"><i class="fas fa-chart-line"></i><span>NRC 0.95 Performance</span></div>
+            <div class="trust-badge"><i class="fas fa-certificate"></i><span>CE Certified</span></div>
+            <div class="trust-badge"><i class="fas fa-paint-brush"></i><span>42 RAL Colors</span></div>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <section id="who-we-are">
+            <div class="who-we-are">
+                <div class="who-we-are-content">
+                    <h2><span>WHO</span> WE ARE</h2>
+                    <p>Based in the Netherlands, we at Acoustific have extensive experience with managing the acoustics of different settings. We started our journey with making acoustical panels for sound studios but developed it to reach every room and setting. We believe in the importance of managing acoustics, as it has an impact to your customers, business, staff, music and dance. At Acoustific, we keep testing and improving our solutions with innovation backed up with science.</p>
+                    <div class="who-we-are-stats">
+                        <div class="stat-box"><div class="stat-number">50+</div><div class="stat-label">Projects Completed</div></div>
+                        <div class="stat-box"><div class="stat-number">2023</div><div class="stat-label">Year Founded</div></div>
+                        <div class="stat-box"><div class="stat-number">NL/BE</div><div class="stat-label">Service Coverage</div></div>
+                    </div>
+                </div>
+                <div class="who-we-are-video">
+                    <video id="aboutVideo" poster="./images/berlicum.webp" preload="metadata" playsinline webkit-playsinline>
+                        <source src="./images/YTDown.com_YouTube_Acoustific-English-version_Media_ovAoBvLasf0_001_1080p.mp4" type="video/mp4">
+                        <img src="./images/berlicum.webp" alt="Acoustific acoustic studio space">
+                        <p>Your browser does not support the video tag. <a href="./images/YTDown.com_YouTube_Acoustific-English-version_Media_ovAoBvLasf0_001_1080p.mp4" style="color:#D4AF37;">Download the video</a>.</p>
+                    </video>
+                    <div class="video-controls">
+                        <button class="play-pause-btn" id="playPauseBtn" aria-label="Play/Pause"><i class="fas fa-play" id="playIcon"></i></button>
+                        <div class="video-timeline" id="videoTimeline"><div class="video-progress" id="videoProgress"></div></div>
+                        <span class="video-time" id="videoTime">0:00 / 0:00</span>
+                        <button class="volume-btn" id="volumeBtn" aria-label="Mute/Unmute"><i class="fas fa-volume-up" id="volumeIcon"></i></button>
+                        <button class="fullscreen-btn" id="fullscreenBtn" aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+                    </div>
+                    <div class="video-overlay" aria-hidden="true"></div>
+                    <div class="image-badge">
+                        <p><i class="fas fa-map-pin" aria-hidden="true"></i> <span>Berlicum, Netherlands</span></p>
+                        <p><i class="fas fa-flask" aria-hidden="true"></i> <span>Science-based innovation</span></p>
+                    </div>
+                    <div class="expert-badge"><i class="fas fa-wave-square" aria-hidden="true"></i> Acoustic Experts Since 2023</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="what-we-do">
+            <div class="section-header">
+                <div class="section-subtitle">WHAT WE DO</div>
+                <h2 class="section-title">Expert Acoustic Solutions</h2>
+            </div>
+            <div class="what-we-do-content">
+                <p>Acoustic treatment is crucial. Whether you're in a meeting, recording a podcast, working from home, or calling clients, you need good, natural room acoustics. Reverberation needs to be controlled.</p>
+                <p>We not only offer various products to help you with this, but also provide practical tips to achieve the best results.</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="core-values-compact">
+                <div class="value-card-compact"><div class="value-icon-compact"><i class="fas fa-flask"></i></div><h3>Innovative by Design</h3><p>Style and science in perfect harmony. Our panels combine advanced acoustic technology with modern design for optimal performance.</p></div>
+                <div class="value-card-compact"><div class="value-icon-compact"><i class="fas fa-leaf"></i></div><h3>Sustainable Quality</h3><p>Eco-friendly panels built to last. Made from recycled PET materials, 100% recyclable and free from hazardous substances.</p></div>
+            </div>
+            <div class="collaborate-info">
+                <h3>Why Collaborate with Acoustific?</h3>
+                <p class="collab-intro">We believe in the power of collaboration. By partnering with us, you gain access to expertise, custom solutions, and high-quality materials that elevate your project to the next level.</p>
+                <div class="collaborate-grid">
+                    <div class="collaborate-card"><i class="fas fa-pencil-ruler"></i><h4>Custom Designs</h4><p>We can create panels tailored to your specific project. Whether it's unique shapes, specific colors, or custom dimensions - we make it possible.</p></div>
+                    <div class="collaborate-card"><i class="fas fa-building"></i><h4>For Architects & Designers</h4><p>Integrate acoustics seamlessly into your architectural designs. We provide technical support, CAD files, and advice for optimal results.</p></div>
+                    <div class="collaborate-card"><i class="fas fa-handshake"></i><h4>Long-term Partnership</h4><p>From one-off projects to structural collaborations - we think along and offer advantageous conditions for regular partners.</p></div>
+                    <div class="collaborate-card"><i class="fas fa-palette"></i><h4>Color & Material Advice</h4><p>Choose from 42 RAL colors or apply your own logo and artwork. We advise on the best material choice for your application.</p></div>
+                    <div class="collaborate-card"><i class="fas fa-chart-line"></i><h4>Acoustic Advice</h4><p>Our experts analyze your space and provide detailed recommendations for optimal sound control solutions.</p></div>
+                    <div class="collaborate-card"><i class="fas fa-truck"></i><h4>Fast Delivery & Support</h4><p>As a Dutch manufacturer, we can respond quickly and flexibly to your project planning and deadlines.</p></div>
+                </div>
+                <div class="collaborate-cta"><a href="/Collaborate" class="cta-button-primary">START A COLLABORATION</a></div>
+            </div>
+            <div class="transform-section">
+                <h2>Transform your space with <span>Acoustific</span>.</h2>
+                <div class="button-group">
+                    <a href="/Products" class="cta-button-primary">SHOP NOW</a>
+                    <a href="/Collaborate" class="cta-button-tertiary">COLLABORATE</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="products">
+            <div class="section-header">
+                <div class="section-subtitle">PRODUCT COLLECTIONS</div>
+                <h2 class="section-title">Expert Acoustic Solutions</h2>
+                <p class="section-description">Precision sound control for every space. NRC 0.95 • Class A Fire Rated • 42 Colors</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card"><div class="product-image"><img loading="lazy" src="./images/Artboard-1-copy-8-1200x1372.webp" alt="S10 Acoustic Panel"><div class="product-badge">NRC 0.95</div></div><div class="product-info"><div class="product-category">ABSORPTION • CLASS A</div><h3 class="product-title">S10 Acoustic Panel</h3><div class="product-spec">24mm • PET • 42 RAL colors</div><div class="product-price">€84,00</div><a href="/abfusers" class="product-cta">DISCOVER</a></div></div>
+                <div class="product-card"><div class="product-image"><img loading="lazy" src="./images/Absorber.webp" alt="S20 Bass Trap"><div class="product-badge">20-125Hz</div></div><div class="product-info"><div class="product-category">BASS TRAPS</div><h3 class="product-title">S20 Bass Trap</h3><div class="product-spec">50mm • Corner solution • 42 RAL</div><div class="product-price">€182,00</div><a href="/s20-bass-trap" class="product-cta">DISCOVER</a></div></div>
+                <div class="product-card"><div class="product-image"><img loading="lazy" src="./images/Art.webp" alt="Custom printed acoustic art panels"><div class="product-badge">CUSTOM</div></div><div class="product-info"><div class="product-category">ART PANELS</div><h3 class="product-title">Print on Acoustic Fabric</h3><div class="product-spec">Any image • Logo • Artwork</div><div class="product-price">€69,99</div><a href="/Print-OnDemand" class="product-cta">DESIGN YOURS</a></div></div>
+                <div class="product-card"><div class="product-image"><img loading="lazy" src="./images/Ceiling-panels-1200x675.webp" alt="Ceiling cloud panels"><div class="product-badge">NRC 0.90</div></div><div class="product-info"><div class="product-category">CEILING</div><h3 class="product-title">Cloud Ceiling Panels</h3><div class="product-spec">600x600mm • 1200x600mm • Suspension system</div><div class="product-price">€24,50</div><a href="/ceiling-panels" class="product-cta">DISCOVER</a></div></div>
+            </div>
+        </section>
+
+        <section class="vision-section">
+            <div class="section-header">
+                <div class="section-subtitle">OUR VISION</div>
+                <h2 class="section-title">Shaping the future of sound</h2>
+            </div>
+            <div class="vision-content">
+                <p>At Acoustific, our vision is to create a world where every space sounds as good as it looks. We are committed to making professional-quality acoustic solutions accessible to everyone—from creative studios and bustling offices to restaurants, dance halls, and home workspaces. By combining innovative acoustic panel technology with sustainable PET materials and custom design options, we empower our customers to control sound, reduce noise, and enhance their environment's comfort and productivity.</p>
+                <p>We believe that great acoustics are essential for clear communication, creativity, and wellbeing. That's why Acoustific continually invests in research and development, aiming to deliver eco-friendly, safe, and highly effective acoustic absorbers, abfusers, and custom panels that fit every need. Our goal is to set the standard for acoustic performance in the Netherlands, Belgium, and beyond, helping businesses and individuals achieve the perfect balance between sound clarity and aesthetic appeal.</p>
+                <p>As we grow, Acoustific remains dedicated to customer satisfaction, fast delivery, and innovative solutions—making us the go-to partner for architects, interior designers, and companies seeking the best in acoustic treatment.</p>
+                <a href="/Blog" class="cta-button-secondary" style="margin-top: 2rem; display: inline-block;">READ MORE</a>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="section-header">
+                <div class="section-subtitle">QUESTIONS?</div>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-description">Everything you need to know about shipping, delivery, and our products.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item"><div class="faq-question"><span class="question-text">What shipping methods are available?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Our webshop is connected with sendcloud. So depending on your location, we can provide the best shipping solution for you.</p><ul><li><strong>Standard Shipping</strong> - Delivery within 3-5 business days</li><li><strong>Express Shipping</strong> - Delivery within 1-2 business days</li><li><strong>Pickup</strong> - Free pickup from our location in Berlicum, Netherlands</li></ul></div></div>
+                <div class="faq-item"><div class="faq-question"><span class="question-text">How long does it take to receive my package?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>If the item is ready, it will only take 2 or 3 days(depending on your country). If the item is not in stock, we usually take 5-7 working days.</p><ul><li>Netherlands: 1-3 business days</li><li>Belgium & Germany: 2-4 business days</li><li>Rest of Europe: 3-7 business days</li></ul></div></div>
+                <div class="faq-item"><div class="faq-question"><span class="question-text">Do you ship internationally?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Yes we do. And we choose the best company depending on the quantity and destination.</p><ul><li>Netherlands, Belgium, Germany, France</li><li>United Kingdom, Spain, Italy, Austria</li><li>Switzerland, Denmark, Sweden, Norway</li></ul><p>For destinations outside the EU, please <a href="/Contact" style="color:#D4AF37;">contact us</a> for a shipping quote.</p></div></div>
+                <div class="faq-item"><div class="faq-question"><span class="question-text">Do you test products?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p>Our products are designed with consultations with acoustical experts and are tested to achieve the best results.</p><ul><li>NRC (Noise Reduction Coefficient) testing in certified laboratories</li><li>Fire safety rating according to EN 13501-1 (Class A)</li><li>Emissions testing - VOC free, safe for indoor use</li></ul><p>All test reports are available upon request.</p></div></div>
+                <div class="faq-item"><div class="faq-question"><span class="question-text">Do I need to be there to sign for delivery?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer"><p><strong>Standard Shipping:</strong> Usually no signature required (driver may leave package)</p><p><strong>Express Shipping:</strong> Signature required for delivery</p><p><strong>Large orders:</strong> Signature required for insurance purposes</p><p>You can always add special delivery instructions during checkout.</p></div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3 style="color: #D4AF37;">ACOUSTIFIC</h3>
+                <p>Science-based acoustic solutions. Designed in the Netherlands, tested according to European standards.</p>
+                <p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <a href="/abfusers">Absorption Panels</a>
+                <a href="/s20-bass-trap">Bass Traps</a>
+                <a href="/Diffuser-Panel">Diffusers</a>
+                <a href="/ceiling-panels">Ceiling Panels</a>
+                <a href="/Print-OnDemand">Art Panels</a>
+                <a href="/Products">Bundles</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/About-us">About Us</a>
+                <a href="/Contact">Contact</a>
+                <a href="/Blog">Blog</a>
+                <a href="/Collaborate">Collaborate</a>
+                <a href="/affiliate-page">Affiliate</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>Nederhof 3Q, Berlicum</p>
+                <p>+31 73 3690489</p>
+                <p>info@acoustific.com</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Acoustific. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+        </div>
+    </footer>
+
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone" aria-label="Call Acoustific at +31 73 3690489"><i class="fas fa-phone" aria-hidden="true"></i></a>
+    </div>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "About Acoustific",
+      "description": "Acoustific is a Netherlands-based manufacturer of premium acoustic panels. We provide science-based sound absorption solutions for studios, offices, and home.",
+      "url": "https://www.acoustific.com/About-us",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Acoustific",
+        "foundingDate": "2023",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Nederhof 3Q",
+          "addressLocality": "Berlicum",
+          "addressCountry": "NL",
+          "postalCode": "5251 JS"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+31733690489",
+          "contactType": "customer service",
+          "email": "info@acoustific.com"
+        }
+      }
+    }
+    </script>
+
+    <script>
+        (function() {
+            let soundWaveAnimationId = null;
+
+            function initSoundWaves() {
+                const canvas = document.getElementById('sound-wave-canvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                let width, height;
+                function resize() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+                window.addEventListener('resize', resize);
+                resize();
+                const waves = [];
+                const waveCount = 8;
+                for (let i = 0; i < waveCount; i++) {
+                    waves.push({
+                        amplitude: 30 + Math.random() * 40,
+                        frequency: 0.002 + Math.random() * 0.003,
+                        speed: 0.02 + Math.random() * 0.03,
+                        color: `rgba(212, 175, 55, ${0.1 + Math.random() * 0.2})`,
+                        lineWidth: 2 + Math.random() * 3,
+                        yOffset: (height / (waveCount + 1)) * (i + 1)
+                    });
+                }
+                let time = 0;
+                function drawWaves() {
+                    if (!ctx) return;
+                    ctx.clearRect(0, 0, width, height);
+                    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+                    gradient.addColorStop(0, 'rgba(10, 10, 10, 0.8)');
+                    gradient.addColorStop(1, 'rgba(20, 20, 20, 0.9)');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(0, 0, width, height);
+                    waves.forEach(wave => {
+                        ctx.beginPath();
+                        ctx.strokeStyle = wave.color;
+                        ctx.lineWidth = wave.lineWidth;
+                        for (let x = 0; x < width; x += 5) {
+                            const y = wave.yOffset + Math.sin(x * wave.frequency + time * wave.speed) * wave.amplitude * 0.5;
+                            if (x === 0) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.stroke();
+                    });
+                    time += 0.1;
+                    soundWaveAnimationId = requestAnimationFrame(drawWaves);
+                }
+                drawWaves();
+            }
+
+            function initScrollReveal() {
+                const sections = document.querySelectorAll('section');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: '50px' });
+                sections.forEach(section => observer.observe(section));
+            }
+
+            function updateCartCount() {
+                try {
+                    const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+                    const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+                    document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+                } catch (e) {
+                    localStorage.removeItem('acoustificCart');
+                    document.querySelectorAll('.cart-count').forEach(el => el.textContent = '0');
+                }
+            }
+
+            function initMobileMenu() {
+                const hamburger = document.getElementById('hamburger');
+                const sidePanel = document.getElementById('sidePanel');
+                const overlay = document.getElementById('sidePanelOverlay');
+                if (!hamburger || !sidePanel || !overlay) return;
+                function toggleMenu() {
+                    const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+                    hamburger.classList.toggle('active');
+                    sidePanel.classList.toggle('active');
+                    overlay.classList.toggle('active');
+                    document.body.classList.toggle('menu-open');
+                    hamburger.setAttribute('aria-expanded', !isExpanded);
+                    sidePanel.setAttribute('aria-hidden', isExpanded);
+                }
+                function closeMenu() {
+                    hamburger.classList.remove('active');
+                    sidePanel.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.classList.remove('menu-open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                    sidePanel.setAttribute('aria-hidden', 'true');
+                }
+                hamburger.addEventListener('click', toggleMenu);
+                overlay.addEventListener('click', closeMenu);
+                document.querySelectorAll('.side-panel-links a').forEach(link => link.addEventListener('click', closeMenu));
+            }
+
+            function initVideoControls() {
+                const video = document.getElementById('aboutVideo');
+                if (!video) return;
+                video.autoplay = false;
+                video.muted = false;
+                const playPauseBtn = document.getElementById('playPauseBtn');
+                const playIcon = document.getElementById('playIcon');
+                const videoTimeline = document.getElementById('videoTimeline');
+                const videoProgress = document.getElementById('videoProgress');
+                const videoTime = document.getElementById('videoTime');
+                const volumeBtn = document.getElementById('volumeBtn');
+                const volumeIcon = document.getElementById('volumeIcon');
+                const fullscreenBtn = document.getElementById('fullscreenBtn');
+                const container = document.querySelector('.who-we-are-video');
+                let isDragging = false;
+                function formatTime(seconds) {
+                    if (isNaN(seconds)) return '0:00';
+                    const mins = Math.floor(seconds / 60);
+                    const secs = Math.floor(seconds % 60);
+                    return `${mins}:${secs.toString().padStart(2, '0')}`;
+                }
+                function updateProgress() {
+                    if (!isDragging && video.duration) {
+                        const percent = (video.currentTime / video.duration) * 100;
+                        videoProgress.style.width = percent + '%';
+                        videoTime.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+                    }
+                }
+                function togglePlay() {
+                    if (video.paused) {
+                        video.play();
+                        playIcon.classList.remove('fa-play');
+                        playIcon.classList.add('fa-pause');
+                    } else {
+                        video.pause();
+                        playIcon.classList.remove('fa-pause');
+                        playIcon.classList.add('fa-play');
+                    }
+                }
+                function toggleMute() {
+                    video.muted = !video.muted;
+                    if (video.muted) {
+                        volumeIcon.classList.remove('fa-volume-up');
+                        volumeIcon.classList.add('fa-volume-mute');
+                    } else {
+                        volumeIcon.classList.remove('fa-volume-mute');
+                        volumeIcon.classList.add('fa-volume-up');
+                    }
+                }
+                function toggleFullscreen() {
+                    if (container) {
+                        if (!document.fullscreenElement) {
+                            container.requestFullscreen().catch(err => { console.log(`Error attempting fullscreen: ${err.message}`); });
+                        } else { document.exitFullscreen(); }
+                    }
+                }
+                function scrub(e) {
+                    const rect = videoTimeline.getBoundingClientRect();
+                    const percent = Math.min(Math.max(0, (e.clientX - rect.left) / rect.width), 1);
+                    videoProgress.style.width = percent * 100 + '%';
+                    video.currentTime = percent * video.duration;
+                }
+                if (playPauseBtn) playPauseBtn.addEventListener('click', togglePlay);
+                if (volumeBtn) volumeBtn.addEventListener('click', toggleMute);
+                if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreen);
+                if (videoTimeline) {
+                    videoTimeline.addEventListener('mousedown', (e) => {
+                        isDragging = true;
+                        scrub(e);
+                        videoTimeline.addEventListener('mousemove', scrub);
+                        document.addEventListener('mouseup', () => {
+                            isDragging = false;
+                            videoTimeline.removeEventListener('mousemove', scrub);
+                        });
+                    });
+                    videoTimeline.addEventListener('touchstart', (e) => {
+                        e.preventDefault();
+                        const touch = e.touches[0];
+                        const rect = videoTimeline.getBoundingClientRect();
+                        const percent = Math.min(Math.max(0, (touch.clientX - rect.left) / rect.width), 1);
+                        videoProgress.style.width = percent * 100 + '%';
+                        video.currentTime = percent * video.duration;
+                    });
+                }
+                video.addEventListener('timeupdate', updateProgress);
+                video.addEventListener('loadedmetadata', () => { videoTime.textContent = `0:00 / ${formatTime(video.duration)}`; });
+                video.addEventListener('play', () => { if (playIcon) { playIcon.classList.remove('fa-play'); playIcon.classList.add('fa-pause'); } });
+                video.addEventListener('pause', () => { if (playIcon) { playIcon.classList.remove('fa-pause'); playIcon.classList.add('fa-play'); } });
+                video.addEventListener('touchstart', (e) => { e.stopPropagation(); });
+            }
+
+            function initFaqAccordion() {
+                const faqItems = document.querySelectorAll('.faq-item');
+                faqItems.forEach(item => {
+                    const question = item.querySelector('.faq-question');
+                    if (question) {
+                        question.addEventListener('click', () => {
+                            faqItems.forEach(otherItem => {
+                                if (otherItem !== item && otherItem.classList.contains('active')) {
+                                    otherItem.classList.remove('active');
+                                }
+                            });
+                            item.classList.toggle('active');
+                        });
+                    }
+                });
+            }
+
+            function initSmoothScroll() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) { window.scrollTo({ top: target.offsetTop - 100, behavior: 'smooth' }); }
+                    });
+                });
+            }
+
+            function cleanup() {
+                if (soundWaveAnimationId) cancelAnimationFrame(soundWaveAnimationId);
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                initSoundWaves();
+                initScrollReveal();
+                initMobileMenu();
+                initVideoControls();
+                initFaqAccordion();
+                initSmoothScroll();
+                updateCartCount();
+                window.addEventListener('storage', updateCartCount);
+                window.addEventListener('beforeunload', cleanup);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success | Acoustific - Acoustic Solutions</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Your order has been successfully confirmed. Thank you for shopping at Acoustific. You will receive a confirmation email shortly.">
+    <meta name="robots" content="noindex, follow">
+    
+    <!-- Canonical -->
+    <link rel="canonical" href="https://www.acoustific.com/Order-Success">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-fixed.png">
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0A0A0A;
+            color: #FFF;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        body.menu-open{overflow:hidden;}
+        
+        /* Navigation */
+        nav{position:fixed;top:0;left:0;width:100%;padding:1.5rem 4rem;display:flex;justify-content:space-between;align-items:center;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,0.1);}
+        .logo-container{display:flex;align-items:center;text-decoration:none;}
+        .logo-img{height:40px;width:auto;margin-right:10px;object-fit:contain;}
+        .logo-text{font-size:1.5rem;font-weight:700;letter-spacing:2px;color:#FFF;}
+        .logo-text span{color:#D4AF37;}
+        .nav-links{display:flex;gap:2rem;align-items:center;}
+        .nav-links a{color:#FFF;text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s;}
+        .nav-links a:hover,.nav-links a.active{color:#D4AF37;}
+        
+        /* Cart Icon */
+        .cart-icon{position:relative;margin-left:1rem;}
+        .cart-icon a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.3);color:#FFF;font-size:1.2rem;transition:all 0.3s;text-decoration:none;border-radius:50%;}
+        .cart-icon a:hover{background:#D4AF37;color:#0A0A0A;}
+        .cart-count{position:absolute;top:-8px;right:-8px;background:#D4AF37;color:#0A0A0A;font-size:0.7rem;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #0A0A0A;}
+        
+        /* Hamburger Menu */
+        .hamburger{display:none;flex-direction:column;cursor:pointer;z-index:1001;padding:10px;background:transparent;border:none;}
+        .hamburger span{width:30px;height:3px;background:#D4AF37;margin:3px 0;transition:0.4s;border-radius:3px;}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(8px, 8px);}
+        .hamburger.active span:nth-child(2){opacity:0;}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(8px, -8px);}
+        
+        /* Side Panel Menu */
+        .side-panel{position:fixed;top:0;right:-100%;width:85%;max-width:350px;height:100vh;background:#0A0A0A;border-left:2px solid rgba(212,175,55,0.3);z-index:1000;transition:right 0.3s ease;padding:6rem 2rem 2rem;box-shadow:-5px 0 30px rgba(0,0,0,0.8);overflow-y:auto;}
+        .side-panel.active{right:0;}
+        .side-panel-overlay{position:fixed;top:0;left:0;width:100%;height:100vh;background:rgba(0,0,0,0.7);backdrop-filter:blur(3px);z-index:999;display:none;}
+        .side-panel-overlay.active{display:block;}
+        .side-panel-links{display:flex;flex-direction:column;gap:1.5rem;}
+        .side-panel-links a{color:#FFF;text-decoration:none;font-size:1.3rem;font-weight:500;padding:1rem;border-bottom:1px solid rgba(212,175,55,0.2);transition:all 0.3s;}
+        .side-panel-links a:hover,.side-panel-links a.active{color:#D4AF37;border-bottom-color:#D4AF37;padding-left:1.5rem;}
+        .side-panel .cart-icon{margin:2rem 0 0;display:flex;justify-content:center;}
+        .side-panel .cart-icon a{width:50px;height:50px;font-size:1.5rem;}
+        .side-panel .cart-count{top:-5px;right:-5px;}
+        
+        /* Main content */
+        .main-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 6rem 2rem 2rem;
+        }
+        
+        .confirmation-container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            background: #111;
+            border: 1px solid #D4AF37;
+            border-radius: 24px;
+            padding: 3rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: #D4AF37;
+            margin-bottom: 1.5rem;
+            background: rgba(212,175,55,0.1);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            border: 2px solid #D4AF37;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            color: #AAA;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .order-details {
+            background: #1A1A1A;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .order-details h3 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+        
+        .order-id-badge {
+            display: inline-block;
+            background: #1A1A1A;
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            padding: 6px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+        
+        .email-status {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            min-height: 24px;
+        }
+        
+        .email-status.ok  { color: #4caf50; }
+        .email-status.err { color: #ff9800; }
+        
+        .spinner {
+            display: inline-block;
+            width: 14px; 
+            height: 14px;
+            border: 2px solid rgba(212,175,55,0.3);
+            border-top-color: #D4AF37;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #D4AF37;
+            color: #0A0A0A;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #D4AF37;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: #D4AF37;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #FFF;
+            color: #FFF;
+            margin-left: 1rem;
+        }
+        
+        .btn-secondary:hover {
+            background: #FFF;
+            color: #0A0A0A;
+        }
+        
+        /* Footer */
+        footer{background:#050505;padding:4rem 4rem 2rem;border-top:1px solid rgba(212,175,55,0.1);margin-top:4rem;}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:4rem;margin-bottom:4rem;}
+        .footer-about p{color:#AAA;margin:1rem 0;}
+        .footer-links h4{color:#D4AF37;margin-bottom:1.5rem;}
+        .footer-links a{display:block;color:#AAA;text-decoration:none;margin-bottom:0.8rem;transition:color 0.3s;}
+        .footer-links a:hover{color:#D4AF37;}
+        .social-links{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;}
+        .social-links a{width:40px;height:40px;border:1px solid rgba(212,175,55,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#AAA;transition:all 0.3s;text-decoration:none;}
+        .social-links a:hover{background:#D4AF37;color:#0A0A0A;border-color:#D4AF37;}
+        .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(212,175,55,0.1);color:#666;}
+        .footer-bottom a{color:#D4AF37;text-decoration:none;}
+        
+        .floating-cta{position:fixed;bottom:2rem;right:2rem;z-index:99;}
+        .floating-phone{background:#D4AF37;color:#0A0A0A;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform 0.3s;box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+        .floating-phone:hover{transform:scale(1.1);background:#c4a02e;}
+        
+        @media (max-width:1024px){
+            .nav-links{display:flex;}
+            .hamburger{display:none;}
+            .footer-grid{grid-template-columns:1fr 1fr;}
+        }
+        @media (max-width:768px){
+            nav{padding:1rem 2rem;}
+            .nav-links{display:none;}
+            .hamburger{display:flex;}
+            .floating-cta{bottom:1rem;right:1rem;}
+            .floating-phone{width:50px;height:50px;font-size:1.2rem;}
+            .confirmation-container{padding:2rem 1.5rem;}
+            .footer-grid{grid-template-columns:1fr;gap:2rem;}
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+        }
+        @media (max-width:480px){
+            .logo-text{font-size:1.2rem;}
+            .logo-img{height:30px;}
+            .success-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2.5rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Side Panel Overlay -->
+    <div class="side-panel-overlay" id="sidePanelOverlay"></div>
+    
+    <!-- Side Panel Menu -->
+    <div class="side-panel" id="sidePanel">
+        <div class="side-panel-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="mobileCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+        <a href="/Home" class="logo-container">
+            <img src="./images/logo.png" alt="Acoustific Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="logo-text">ACOUSTI<span>FIC</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="/Home">Home</a>
+            <a href="/About-us">About-us</a>
+            <a href="/Services">Services</a>
+            <a href="/Products">Products</a>
+            <a href="/Collaborate">Collaborate</a>
+            <a href="/Contact">Contact</a>
+            <div class="cart-icon">
+                <a href="/Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="confirmation-container">
+            <div class="success-icon"><i class="fas fa-check"></i></div>
+            <h1>Order Success!</h1>
+            <p>Thank you for your purchase.</p>
+            <div class="order-id-badge" id="orderIdBadge" style="display:none;"></div>
+            <div class="email-status" id="emailStatus"><span class="spinner"></span> Verifying payment...</div>
+
+            <div class="order-details">
+                <h3>What's Next?</h3>
+                <p>• You'll receive an order confirmation email</p>
+                <p>• We'll notify you when your order ships</p>
+                <p>• Track your order in your account</p>
+            </div>
+            
+            <div>
+                <a href="/Products" class="btn">Continue Shopping</a>
+                <a href="/Home" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3 style="color: #D4AF37;">ACOUSTIFIC</h3>
+                <p>Science-based acoustic solutions. Designed in the Netherlands, tested according to European standards.</p>
+                <p>Chamber of Commerce: 89607341<br>VAT: NL865123456B01</p>
+            </div>
+            <div class="footer-links">
+                <h4>Products</h4>
+                <a href="/Products">Absorption Panels</a>
+                <a href="/artpanels">Art Panels</a>
+                <a href="/abfusers">Abfusers</a>
+                <a href="/s20-bass-trap">Bass Traps</a>
+                <a href="/ceiling-panels">Ceiling Panels</a>
+                <a href="/envizol">ENVIZOL</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="/About-us">About Us</a>
+                <a href="/Contact">Contact</a>
+                <a href="/Collaborate">Collaborate</a>
+                <a href="/affiliate-page">Affiliate</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>Nederhof 3Q, Berlicum</p>
+                <p>+31 73 3690489</p>
+                <p>info@acoustific.com</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/admin-acoustific-650613371/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/acoustific_" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/Acoustific" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Acoustific. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+        </div>
+    </footer>
+    
+    <!-- Floating CTA -->
+    <div class="floating-cta">
+        <a href="tel:+31733690489" class="floating-phone">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+    
+    <script>
+        // Mobile menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const sidePanel = document.getElementById('sidePanel');
+        const overlay   = document.getElementById('sidePanelOverlay');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            sidePanel.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        }
+        
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            sidePanel.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.classList.remove('menu-open');
+        }
+        
+        if (hamburger) hamburger.addEventListener('click', toggleMenu);
+        if (overlay)   overlay.addEventListener('click', closeMenu);
+        document.querySelectorAll('.side-panel-links a').forEach(l => l.addEventListener('click', closeMenu));
+
+        // Helpers
+        const emailStatus = document.getElementById('emailStatus');
+        const orderIdBadge = document.getElementById('orderIdBadge');
+
+        function setStatus(msg, cls) {
+            emailStatus.innerHTML = msg;
+            emailStatus.className = 'email-status' + (cls ? ' ' + cls : '');
+        }
+
+        // URL params
+        const urlParams      = new URLSearchParams(window.location.search);
+        const paymentIntent  = urlParams.get('payment_intent');
+        const redirectStatus = urlParams.get('redirect_status');
+        const orderId        = urlParams.get('order_id');
+
+        // Redirect naar mislukt-pagina als betaling gefaald is
+        if (redirectStatus === 'failed') {
+            window.location.href = '/Payment-Failure?type=redirect_failed&payment_intent=' + paymentIntent;
+        }
+
+        // Hoofd-logica
+        (async function() {
+            // 1. Controleer betaalstatus
+            let paymentOk = false;
+            if (paymentIntent) {
+                try {
+                    const res  = await fetch('/api/check-payment?id=' + paymentIntent);
+                    const json = await res.json();
+                    paymentOk  = json.status === 'succeeded';
+                    if (!paymentOk) {
+                        setStatus('⚠️ Betaling nog niet bevestigd. Probeer de pagina te verversen.', 'err');
+                        return;
+                    }
+                } catch(e) {
+                    console.warn('Kon betaling niet controleren:', e.message);
+                    paymentOk = true;
+                }
+            } else {
+                paymentOk = true;
+            }
+
+            // 2. Haal orderData op uit localStorage
+            let orderData = null;
+            try {
+                if (paymentIntent) {
+                    const raw = localStorage.getItem('pendingOrder_' + paymentIntent);
+                    if (raw) {
+                        orderData = JSON.parse(raw);
+                        localStorage.removeItem('pendingOrder_' + paymentIntent);
+                    }
+                }
+                if (!orderData) {
+                    const raw = sessionStorage.getItem('pendingOrder');
+                    if (raw) {
+                        orderData = JSON.parse(raw);
+                        sessionStorage.removeItem('pendingOrder');
+                    }
+                }
+            } catch(e) { console.warn('Opslag fout:', e); }
+
+            // Toon order ID badge
+            const displayId = orderId || (orderData && orderData.orderId) || null;
+            if (displayId) {
+                orderIdBadge.textContent = 'Order #' + displayId;
+                orderIdBadge.style.display = 'inline-block';
+            }
+
+            // Leeg winkelwagen
+            localStorage.removeItem('acoustificCart');
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = '0');
+
+            // 3. Stuur emails via EmailJS REST API
+            if (paymentOk && orderData) {
+                setStatus('<span class="spinner"></span> Sending confirmation email...');
+
+                try {
+                    const cfgRes = await fetch('/api/emailjs-config');
+                    const cfg    = await cfgRes.json();
+                    console.log('📧 EmailJS config:', cfg);
+
+                    if (!cfg || !cfg.publicKey) {
+                        console.warn('EmailJS config ontbreekt');
+                        setStatus('✅ Order received.', 'ok');
+                        return;
+                    }
+
+                    // Productenlijst als HTML tabelrijen
+                    const itemsHtml = (orderData.order.items || []).map(item => {
+                        const opts = [];
+                        if (item.options && item.options.color) opts.push('Color: ' + item.options.color);
+                        if (item.options && item.options.wood)  opts.push('Finish: ' + item.options.wood);
+                        if (item.options && item.options.size)  opts.push('Size: ' + item.options.size);
+                        const optsStr = opts.length
+                            ? '<div style="font-size:11px;color:#D4AF37;margin-top:4px;">' + opts.join(' · ') + '</div>'
+                            : '';
+                        return '<tr>' +
+                            '<td style="padding:12px;color:#FFF;border-bottom:1px solid rgba(212,175,55,0.1);">' +
+                                item.quantity + 'x ' + item.name + optsStr +
+                            '</td>' +
+                            '<td style="padding:12px;color:#FFF;border-bottom:1px solid rgba(212,175,55,0.1);text-align:right;">€' +
+                                item.total.toFixed(2).replace('.', ',') +
+                            '</td>' +
+                        '</tr>';
+                    }).join('');
+
+                    // Platte productenlijst voor adminmail
+                    const itemsList = (orderData.order.items || []).map(item => {
+                        const opts = [];
+                        if (item.options && item.options.color) opts.push('Color: ' + item.options.color);
+                        if (item.options && item.options.wood)  opts.push('Finish: ' + item.options.wood);
+                        if (item.options && item.options.size)  opts.push('Size: ' + item.options.size);
+                        const optsStr = opts.length ? ' (' + opts.join(', ') + ')' : '';
+                        return item.quantity + 'x ' + item.name + optsStr + ' — €' + item.total.toFixed(2).replace('.', ',');
+                    }).join('\n');
+
+                    // Losse adresvelden
+                    const addr = orderData.customer.address || {};
+                    const shippingAddress =
+                        (addr.fullStreet || '') + ', ' +
+                        (addr.postalCode || '') + ' ' +
+                        (addr.city || '') + ', ' +
+                        (addr.country || '');
+
+                    const discountLine = orderData.order.discount
+                        ? '-€' + orderData.order.discount.amount.toFixed(2).replace('.', ',') +
+                          ' (' + orderData.order.discount.code + ' - ' + orderData.order.discount.percentage + '%)'
+                        : '-';
+
+                    async function sendEmailJS(templateId, templateParams) {
+                        const body = {
+                            service_id:      cfg.serviceId,
+                            template_id:     templateId,
+                            user_id:         cfg.publicKey,
+                            template_params: templateParams
+                        };
+                        console.log('📤 EmailJS versturen:', JSON.stringify(body, null, 2));
+                        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                            method:  'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body:    JSON.stringify(body)
+                        });
+                        const text = await res.text();
+                        console.log('📬 EmailJS response:', res.status, text);
+                        if (!res.ok) throw new Error('Status ' + res.status + ': ' + text);
+                        return true;
+                    }
+
+                    // Klant bevestigingsmail
+                    const customerParams = {
+                        to_name:          orderData.customer.firstName || orderData.customer.fullName,
+                        to_email:         orderData.customer.email,
+                        order_id:         orderData.orderId,
+                        order_date:       orderData.formattedDate,
+                        order_items_html: itemsHtml,
+                        order_subtotal:   '€' + orderData.order.subtotal.toFixed(2).replace('.', ','),
+                        order_discount:   discountLine,
+                        order_shipping:   orderData.order.shipping === 0 ? 'Gratis' : '€' + orderData.order.shipping.toFixed(2).replace('.', ','),
+                        order_vat:        '€' + orderData.order.vat.toFixed(2).replace('.', ','),
+                        order_total:      '€' + orderData.order.total.toFixed(2).replace('.', ','),
+                        shipping_method:  orderData.order.shippingMethod || '-',
+                        shipping_address: shippingAddress,
+                        payment_method:   (orderData.paymentMethod || '').toUpperCase(),
+                        street:           addr.street || addr.fullStreet || '-',
+                        house_number:     addr.houseNumber || '',
+                        postal_code:      addr.postalCode || '-',
+                        city:             addr.city || '-',
+                        country:          addr.country || '-',
+                        phone_number:     orderData.customer.phone || '-',
+                        company_name:     orderData.customer.customerType === 'business'
+                                              ? (orderData.customer.companyName || '')
+                                              : '',
+                        company_display:  orderData.customer.customerType === 'business'
+                                              ? 'display:block; margin:4px 0;'
+                                              : 'display:none;'
+                    };
+
+                    // Admin notificatiemail
+                    const adminParams = {
+                        to_email:          cfg.adminEmail,
+                        order_id:          orderData.orderId,
+                        order_date:        orderData.formattedDate,
+                        customer_name:     orderData.customer.fullName,
+                        customer_email:    orderData.customer.email,
+                        customer_phone:    orderData.customer.phone || '-',
+                        customer_type:     orderData.customer.customerType === 'business'
+                                               ? 'Business - ' + (orderData.customer.companyName || '')
+                                               : 'Consumer',
+                        shipping_address:  shippingAddress,
+                        order_items:       itemsList,
+                        order_subtotal:    '€' + orderData.order.subtotal.toFixed(2).replace('.', ','),
+                        order_discount:    discountLine,
+                        order_shipping:    orderData.order.shipping === 0 ? 'Gratis' : '€' + orderData.order.shipping.toFixed(2).replace('.', ','),
+                        order_vat:         '€' + orderData.order.vat.toFixed(2).replace('.', ','),
+                        order_total:       '€' + orderData.order.total.toFixed(2).replace('.', ','),
+                        shipping_method:   orderData.order.shippingMethod || '-',
+                        payment_method:    (orderData.paymentMethod || '').toUpperCase(),
+                        payment_intent_id: orderData.paymentIntentId || paymentIntent || '-',
+                        street:            addr.street || addr.fullStreet || '-',
+                        house_number:      addr.houseNumber || '',
+                        postal_code:       addr.postalCode || '-',
+                        city:              addr.city || '-',
+                        country:           addr.country || '-',
+                        company_name:      orderData.customer.customerType === 'business'
+                                               ? (orderData.customer.companyName || '-')
+                                               : '',
+                        company_display:   orderData.customer.customerType === 'business'
+                                               ? 'display:block; margin:4px 0;'
+                                               : 'display:none;'
+                    };
+
+                    let customerOk = false, adminOk = false;
+
+                    try {
+                        await sendEmailJS(cfg.customerTemplateId, customerParams);
+                        customerOk = true;
+                        console.log('✅ Customer email sent to:', orderData.customer.email);
+                    } catch(e) {
+                        console.error('❌ Customer email failed:', e.message);
+                    }
+
+                    try {
+                        await sendEmailJS(cfg.adminTemplateId, adminParams);
+                        adminOk = true;
+                        console.log('✅ Admin notification sent');
+                    } catch(e) {
+                        console.error('❌ Admin email failed:', e.message);
+                    }
+
+                    if (customerOk || adminOk) {
+                        setStatus('✅ Confirmation email sent!', 'ok');
+                    } else {
+                        setStatus('⚠️ Confirmation could not be sent. Please contact us!', 'err');
+                    }
+
+                } catch(e) {
+                    console.error('Email error:', e);
+                    setStatus('✅ Order received.', 'ok');
+                }
+
+            } else if (paymentOk) {
+                setStatus('✅ Order received.', 'ok');
+            }
+        })();
+
+        // Cart count bij pagina laden
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = JSON.parse(localStorage.getItem('acoustificCart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = totalItems);
+        });
+    </script>
+</body>
+</html>
